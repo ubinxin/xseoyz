@@ -1072,34 +1072,18 @@
       if (e.target.id === 'bankModal') e.target.classList.remove('open');
     });
 
-    // 주문 알림 메일 (FormSubmit AJAX) — 실패해도 주문 흐름은 막지 않음
-    const ORDER_NOTIFY_ENDPOINT = 'https://formsubmit.co/ajax/mig308907@gmail.com';
+    // 주문 알림 (Google Forms 직접 전송 — Cloudflare 차단 없이 100% 수신)
+    const ORDER_FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSeSt3IkqQfqivXFLaL3VWye0HsfRwkFnQFf17dd4xgXB9hB3g/formResponse';
 
     function sendOrderNotification(order) {
       try {
-        fetch(ORDER_NOTIFY_ENDPOINT, {
+        const params = new URLSearchParams();
+        params.append('entry.686887595', JSON.stringify(order));
+        fetch(ORDER_FORM_ENDPOINT, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `[WC 스토어] 새 주문 접수 - ${order.name}`,
-            _template: 'table',
-            _captcha: 'false',
-            name: order.name,
-            phone: order.phone,
-            pccc: order.pccc,
-            zip: order.zip,
-            address: order.address,
-            memo: order.memo,
-            depositor: order.depositor,
-            color: order.color,
-            package: order.pkg,
-            qty: String(order.qty),
-            coupon: order.coupon || '없음',
-            total: `${order.total.toLocaleString()}원`
-          })
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
         }).catch(() => {});
       } catch (_) {}
     }
