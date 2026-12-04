@@ -1050,25 +1050,59 @@
       if (e.target.id === 'bankModal') e.target.classList.remove('open');
     });
 
+    // 주문 알림 메일 (FormSubmit AJAX) — 실패해도 주문 흐름은 막지 않음
+    const ORDER_NOTIFY_ENDPOINT = 'https://formsubmit.co/ajax/mig308907@gmail.com';
+
+    function sendOrderNotification(order) {
+      try {
+        fetch(ORDER_NOTIFY_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `[WC 스토어] 새 주문 접수 - ${order.name}`,
+            _template: 'table',
+            _captcha: 'false',
+            name: order.name,
+            phone: order.phone,
+            zip: order.zip,
+            address: order.address,
+            memo: order.memo,
+            depositor: order.depositor,
+            color: order.color,
+            package: order.pkg,
+            qty: String(order.qty),
+            coupon: order.coupon || '없음',
+            total: `${order.total.toLocaleString()}원`
+          })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
     document.getElementById('orderForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const total = updateSummary();
+      const order = {
+        name: document.getElementById('oName').value,
+        phone: document.getElementById('oPhone').value,
+        zip: document.getElementById('oZip').value,
+        address: `${document.getElementById('oAddr1').value} ${document.getElementById('oAddr2').value}`.trim(),
+        memo: document.getElementById('oMemoSelect').value,
+        depositor: document.getElementById('oDepositor').value,
+        color: state.color,
+        pkg: state.pkg,
+        qty: state.qty,
+        coupon: state.couponApplied ? '크리스마스2026' : null,
+        total
+      };
       try {
-        localStorage.setItem('wc_last_order', JSON.stringify({
-          name: document.getElementById('oName').value,
-          phone: document.getElementById('oPhone').value,
-          zip: document.getElementById('oZip').value,
-          addr: `${document.getElementById('oAddr1').value} ${document.getElementById('oAddr2').value}`,
-          depositor: document.getElementById('oDepositor').value,
-          color: state.color,
-          pkg: state.pkg,
-          qty: state.qty,
-          coupon: state.couponApplied ? '크리스마스2026' : null,
-          total,
-          at: new Date().toISOString()
-        }));
+        localStorage.setItem('wc_last_order', JSON.stringify({ ...order, at: new Date().toISOString() }));
       } catch (_) {}
+      // 계좌 안내 모달을 먼저 띄우고, 메일은 백그라운드로 보냅니다.
       openBankModal(true, total);
+      sendOrderNotification(order);
     });
 
     updateSummary();
