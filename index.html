@@ -336,6 +336,22 @@
       border-color: var(--mint);
       background: var(--mint-soft);
     }
+    .select-card.soldout {
+      opacity: 0.58;
+      background: #f1f5f9;
+      cursor: not-allowed;
+    }
+    .soldout-badge {
+      display: inline-block;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
     .swatch {
       width: 24px;
       height: 24px;
@@ -736,9 +752,9 @@
               <span class="swatch" style="background:#18181b;"></span>
               <span><strong>블랙 (Black)</strong><small>매트 아노다이징 블랙</small></span>
             </button>
-            <button type="button" class="select-card" data-color="그레이 (Gray)" data-img="prod-grey.jpg">
+            <button type="button" class="select-card soldout" disabled data-color="그레이 (Gray)" data-img="prod-grey.jpg">
               <span class="swatch" style="background:#64748b;"></span>
-              <span><strong>그레이 (Gray)</strong><small>스페이스 메탈 그레이</small></span>
+              <span><strong>그레이 (Gray)<span class="soldout-badge">품절</span></strong><small>일시 품절 · 재입고 예정</small></span>
             </button>
           </div>
 
@@ -980,6 +996,7 @@
 
     document.querySelectorAll('.select-card').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled || btn.classList.contains('soldout')) return;
         document.querySelectorAll('.select-card').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         state.color = btn.dataset.color;
