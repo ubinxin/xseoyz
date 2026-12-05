@@ -1383,7 +1383,7 @@
     }
     syncFloatingBar();
     document.addEventListener('click', (e) => {
-      if (e.target.closest('.swatch, .pkg-btn, #qtyMinus, #qtyPlus, #applyCouponBtn, #fillCouponBtn')) {
+      if (e.target.closest('.select-card, .bundle-card, #qtyMinus, #qtyPlus, #applyCouponBtn, #fillCouponBtn')) {
         setTimeout(syncFloatingBar, 0);
       }
     });
