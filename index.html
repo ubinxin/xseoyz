@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>💧 Water Cigarette (WC)</title>
+  <title>💧 Water Crash (WC)</title>
   <style>
     :root {
       --mint: #10b981;
@@ -538,6 +538,123 @@
       height: 150px;
     }
     .rev-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .rev-card { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .rev-card:hover { border-color: var(--mint-dark); }
+    .rev-summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .rev-summary-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+    .rev-toggle-hint { font-size: 11.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+    .rev-body { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+    .rev-card.open .rev-body { display: block; }
+    .rev-card.open .rev-toggle-hint { color: var(--mint-dark); }
+
+    /* 하단 플로팅 구매 바 */
+    body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+    .floating-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .floating-bar.hidden {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .floating-inner {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--white);
+    }
+    .floating-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .floating-opt {
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .floating-price {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--white);
+    }
+    .floating-price small {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-left: 6px;
+    }
+    .floating-cta {
+      flex-shrink: 0;
+      background: var(--mint);
+      color: var(--black);
+      font-size: 14px;
+      font-weight: 900;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .floating-cta:hover { background: #38bdf8; }
+
+    /* 푸터 약관 링크 & 모달 */
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-links button:hover { color: var(--ink); }
+    .policy-body {
+      text-align: left;
+      max-height: 56vh;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .policy-body h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 12px 0 4px;
+    }
+    .policy-body h4:first-child { margin-top: 0; }
+    .policy-body p { margin-bottom: 6px; }
 
     /* 하단 주문 & 계좌결제 섹션 */
     .checkout-grid {
@@ -692,18 +809,16 @@
 </head>
 <body>
   <div class="top-bar">
-    <span class="top-pill">💧 공식 스토어 혜택</span>
-    <span>전 상품 <strong>무료배송</strong> · 입금 완료 후 사용방법 DM 즉시 안내</span>
-    <span>|</span>
-    <span>쿠폰 코드 <button type="button" class="coupon-tag" id="fillCouponBtn">크리스마스2026</button> 입력 시 10,000원 추가 할인</span>
+    <span class="top-pill">🎄 크리스마스 혜택</span>
+    <span>쿠폰 코드 <button type="button" class="coupon-tag" id="fillCouponBtn">크리스마스2026</button> 입력 시 <strong>10,000원 추가 할인</strong></span>
   </div>
 
   <header>
     <div class="nav-wrap">
       <a href="#top" class="brand-box">
-        <span class="brand-logo-wrap"><img src="logo.png" alt="Water Cigarette" /></span>
+        <span class="brand-logo-wrap"><img src="logo.png" alt="Water Crash" /></span>
         <span>
-          <span class="brand-title" style="display:block;">Water Cigarette™</span>
+          <span class="brand-title" style="display:block;">Water Crash™</span>
           <span class="brand-sub" style="display:block;">WC 공식 한국 스토어</span>
         </span>
       </a>
@@ -713,10 +828,6 @@
         <a href="#reviews">실제 구매자 후기</a>
         <a href="#checkout-section">주문 및 계좌결제</a>
       </nav>
-      <div class="nav-actions">
-        <button type="button" class="btn-ghost" id="showBankBtn">🏦 입금계좌 정보</button>
-        <a href="#checkout-section" class="btn-dark">바로 구매하기</a>
-      </div>
     </div>
   </header>
 
@@ -731,7 +842,7 @@
               <span class="badge-mint" id="editionBadge">블랙 (Black) 에디션</span>
             </div>
             <div class="img-stage">
-              <img id="mainImg" src="prod-black.jpg" alt="Water Cigarette™ Pro (WC)" />
+              <img id="mainImg" src="prod-black.jpg" alt="Water Crash™ Pro (WC)" />
             </div>
             <div class="spec-row">
               <div class="spec-box"><small>외장 소재</small><strong>항공 알루미늄</strong></div>
@@ -750,20 +861,20 @@
         <!-- 우측 상세/옵션 -->
         <div>
           <div class="eyebrow-row">
-            <span class="tag-mint">WATER CIGARETTE (WC)</span>
+            <span class="tag-mint">WATER CRASH (WC)</span>
             <span class="stars">★★★★★</span>
             <span style="color:var(--muted);">(4.9 / 342개 구매 인증 후기)</span>
           </div>
-          <h1 class="prod-h1">Water Cigarette™ Pro (WC)</h1>
+          <h1 class="prod-h1">Water Crash™ Pro (WC)</h1>
           <p class="prod-sub">견고한 아노다이징 알루미늄 외장과 순수 붕규산 유리 챔버의 완벽한 결합. 깔끔하고 부드러운 쿨링감과 하단 히든 스토리지까지 갖춘 WC™ 시그니처 프로 모델입니다.</p>
 
           <div class="price-banner">
             <div class="price-banner-top">
-              <span class="off-badge">38% OFF</span>
-              <span class="price-main">55,000원</span>
-              <span class="price-old">89,000원</span>
+              <span class="off-badge">18% OFF</span>
+              <span class="price-main">45,900원</span>
+              <span class="price-old">55,900원</span>
             </div>
-            <p class="price-banner-sub">● 결제 단계에서 시크릿 쿠폰 <strong>"크리스마스2026"</strong> 입력 시 <strong>45,000원</strong>에 구매 가능!</p>
+            <p class="price-banner-sub">● 결제 단계에서 시크릿 쿠폰 <strong>"크리스마스2026"</strong> 입력 시 <strong>35,900원</strong>에 구매 가능!</p>
           </div>
 
           <div class="step-head">
@@ -813,15 +924,15 @@
             <span>2. 패키지 구성 및 수량</span>
           </div>
           <div class="bundle-grid">
-            <button type="button" class="bundle-card active" data-pkg="기본 단품 1개" data-unit="55000">
-              <div class="bundle-top"><span class="bundle-tag">기본 단품</span><span class="bundle-price">55,000원</span></div>
+            <button type="button" class="bundle-card active" data-pkg="기본 단품 1개" data-unit="45900">
+              <div class="bundle-top"><span class="bundle-tag">기본 단품</span><span class="bundle-price">45,900원</span></div>
               <strong style="font-size:13.5px; display:block;">1개 풀패키지 세트</strong>
               <small style="font-size:11.5px; color:var(--muted);">본품 + 여분 유리 부품 + 청소 솔 포함</small>
             </button>
-            <button type="button" class="bundle-card duo" data-pkg="2개 듀오 번들 세트" data-unit="99000">
-              <div class="bundle-top"><span class="bundle-tag">11,000원 추가 절약</span><span class="bundle-price">99,000원</span></div>
+            <button type="button" class="bundle-card duo" data-pkg="2개 듀오 번들 세트" data-unit="82600">
+              <div class="bundle-top"><span class="bundle-tag">9,200원 추가 절약</span><span class="bundle-price">82,600원</span></div>
               <strong style="font-size:13.5px; display:block;">2개 듀오 번들 세트</strong>
-              <small style="font-size:11.5px; color:var(--muted);">개당 49,500원 · 지인/커플 추천</small>
+              <small style="font-size:11.5px; color:var(--muted);">개당 41,300원 · 지인/커플 추천</small>
             </button>
           </div>
 
@@ -837,7 +948,7 @@
           <div class="included-box">
             <p>박스 기본 포함 풀 구성품 (1세트 기준)</p>
             <ul>
-              <li><span>✓</span> Water Cigarette™ Pro 본품 1개</li>
+              <li><span>✓</span> Water Crash™ Pro 본품 1개</li>
               <li><span>✓</span> 글래스 다운스템 및 볼 2개</li>
               <li><span>✓</span> 여분 교체용 글래스 볼 1개</li>
               <li><span>✓</span> 실리콘 보호 링 1팩</li>
@@ -853,8 +964,8 @@
     <!-- 비교표 -->
     <section class="container" id="compare">
       <div class="sec-head">
-        <div class="sec-eyebrow">WHY WATER CIGARETTE™ (WC)</div>
-        <h2>왜 Water Cigarette™ 인가요?</h2>
+        <div class="sec-eyebrow">WHY WATER CRASH™ (WC)</div>
+        <h2>왜 Water Crash™ 인가요?</h2>
         <p>알루미늄 외장과 글라스 내장으로 안전하고 깔끔한 사용감을 제공합니다.</p>
       </div>
       <div class="compare-card">
@@ -871,7 +982,7 @@
       <div class="sec-head">
         <div class="sec-eyebrow">VERIFIED REVIEWS · 4.9 / 5.0</div>
         <h2>실제 구매자 후기</h2>
-        <p>Water Cigarette™ Pro (WC)를 먼저 경험하신 국내 구매자분들의 솔직한 리뷰입니다.</p>
+        <p>Water Crash™ Pro (WC)를 먼저 경험하신 국내 구매자분들의 솔직한 리뷰입니다.</p>
       </div>
       <div class="reviews-grid">
         <div class="rev-card">
@@ -919,7 +1030,7 @@
             <img src="rev-1b.jpg" alt="블랙 실물 후기 사진 2" style="height:96px;" />
             <img src="rev-1c.jpg" alt="블랙 분리 세척 사진" style="height:96px;" />
           </div>
-          <h3>파이프로도 쓸 수 있고 퀄리티 미쳤음</h3>
+          <h3>분리형 구조라 활용도 좋고 퀄리티 미쳤음</h3>
           <p>기대 이상으로 마감 묵직함ㅋㅋ 처음엔 짧은 파츠 뭐에 쓰는지 몰랐는데 금방 감 잡음. 내부 유리도 통째로 빠져서 세척 개편합니다</p>
           <div class="rev-meta"><strong>이*호 · 구매 인증</strong></div>
         </div>
@@ -965,8 +1076,8 @@
         </div>
         <div class="rev-card">
           <div class="rev-top"><span class="stars">★★★★★</span><span>블랙 (Black)</span></div>
-          <h3>쿠폰 써서 4만원대에 득템</h3>
-          <p>크리스마스2026 쿠폰 먹여서 45,000원 무배로 샀는데 8~9만원대 퀄리티 나옵니다. 알루미늄 쉘이라 튼튼해서 좋아요.</p>
+          <h3>쿠폰 써서 3만원대에 득템</h3>
+          <p>크리스마스2026 쿠폰 먹여서 35,900원 무배로 샀는데 5만원대 퀄리티 나옵니다. 알루미늄 쉘이라 튼튼해서 좋아요.</p>
           <div class="rev-meta"><strong>정*윤 · 구매 인증</strong></div>
         </div>
         <div class="rev-card">
@@ -1034,9 +1145,9 @@
         <div class="summary-card">
           <h3 style="font-size:17px; font-weight:900; margin-bottom:12px;">최종 주문 내역</h3>
           <div style="background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:12px;">
-            <strong style="font-size:14px; display:block;">Water Cigarette™ Pro (WC)</strong>
+            <strong style="font-size:14px; display:block;">Water Crash™ Pro (WC)</strong>
             <div id="sumOptionText" style="font-size:12.5px; color:var(--muted); margin-top:2px;">블랙 (Black) · 기본 단품 1개 × 1세트</div>
-            <div id="sumUnitText" style="font-size:15px; font-weight:900; margin-top:6px;">55,000원</div>
+            <div id="sumUnitText" style="font-size:15px; font-weight:900; margin-top:6px;">45,900원</div>
           </div>
 
           <div style="margin-top:14px; font-size:12.5px; font-weight:800;">할인 쿠폰 코드 <span style="color:var(--muted); font-weight:600;">· 지정 코드 전용</span></div>
@@ -1047,12 +1158,12 @@
           <div id="couponMsg" style="font-size:12px; min-height:18px;"></div>
 
           <div class="sum-lines">
-            <div class="row"><span>상품 금액</span><span id="subTotalText">55,000원</span></div>
+            <div class="row"><span>상품 금액</span><span id="subTotalText">45,900원</span></div>
             <div class="row" id="discountRow" style="display:none; color:var(--mint-dark); font-weight:800;">
               <span>쿠폰 할인 (크리스마스2026)</span><span>-10,000원</span>
             </div>
             <div class="row"><span>배송비</span><span>0원 (전 상품 무료배송)</span></div>
-            <div class="row total"><span>최종 입금금액</span><span id="finalTotalText">55,000원</span></div>
+            <div class="row total"><span>최종 입금금액</span><span id="finalTotalText">45,900원</span></div>
           </div>
 
           <button type="submit" class="cta-big" style="margin-top:14px;">결제하기 (주문 완료)</button>
@@ -1065,8 +1176,33 @@
   </main>
 
   <footer>
-    <p>© 2026 Water Cigarette™ (WC) 공식 한국 스토어. All rights reserved.</p>
+    <div class="footer-links">
+      <button type="button" data-policy="terms">이용약관</button>
+      <button type="button" data-policy="privacy">개인정보처리방침</button>
+      <button type="button" data-policy="refund">교환 · 환불 안내</button>
+    </div>
+    <p>© 2026 Water Crash™ (WC) 공식 한국 스토어. All rights reserved.</p>
   </footer>
+
+  <!-- 약관/안내 모달 -->
+  <div class="modal-backdrop" id="policyModal">
+    <div class="modal-box" style="max-width:460px;">
+      <h3 id="policyTitle" style="font-size:18px; font-weight:900;">이용약관</h3>
+      <div class="policy-body" id="policyBody"></div>
+      <button type="button" id="closePolicyBtn" style="margin-top:14px; width:100%; height:44px; border:none; border-radius:12px; background:var(--black); color:var(--white); font-weight:800; cursor:pointer;">확인</button>
+    </div>
+  </div>
+
+  <!-- 하단 플로팅 구매 바 -->
+  <div class="floating-bar" id="floatingBar">
+    <div class="floating-inner">
+      <div class="floating-info">
+        <span class="floating-opt" id="floatingOptText">블랙 (Black) · 단품 (1개)</span>
+        <span class="floating-price" id="floatingPriceText">45,900원 <small>코드 적용 시 35,900원</small></span>
+      </div>
+      <a href="#checkout-section" class="floating-cta">바로 주문하기</a>
+    </div>
+  </div>
 
   <!-- 입금계좌 & 주문완료 모달 -->
   <div class="modal-backdrop" id="bankModal">
@@ -1092,7 +1228,7 @@
       color: '블랙 (Black)',
       img: 'prod-black.jpg',
       pkg: '기본 단품 1개',
-      unitPrice: 55000,
+      unitPrice: 45900,
       qty: 1,
       couponApplied: false
     };
@@ -1180,7 +1316,6 @@
       document.getElementById('bankModal').classList.add('open');
     }
 
-    document.getElementById('showBankBtn').addEventListener('click', () => openBankModal(false, null));
     document.getElementById('closeModalBtn').addEventListener('click', () => {
       document.getElementById('bankModal').classList.remove('open');
     });
@@ -1230,6 +1365,116 @@
     });
 
     updateSummary();
+
+    // 플로팅 바: 선택 옵션·가격 동기화 + 주문서 영역 도달 시 자동 숨김
+    const floatingBar = document.getElementById('floatingBar');
+    const floatingOptText = document.getElementById('floatingOptText');
+    const floatingPriceText = document.getElementById('floatingPriceText');
+    function syncFloatingBar() {
+      const subTotal = state.unitPrice * state.qty;
+      const total = Math.max(0, subTotal - (state.couponApplied ? 10000 : 0));
+      const pkgShort = state.pkg.includes('듀오') ? '듀오' : '단품';
+      floatingOptText.textContent = `${state.color} · ${pkgShort} × ${state.qty}`;
+      if (state.couponApplied) {
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>쿠폰 적용됨</small>`;
+      } else {
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>코드 적용 시 ${(Math.max(0, total - 10000)).toLocaleString()}원</small>`;
+      }
+    }
+    syncFloatingBar();
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.swatch, .pkg-btn, #qtyMinus, #qtyPlus, #applyCouponBtn, #fillCouponBtn')) {
+        setTimeout(syncFloatingBar, 0);
+      }
+    });
+    const checkoutEl = document.getElementById('checkout-section');
+    if (checkoutEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        floatingBar.classList.toggle('hidden', entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(checkoutEl);
+    }
+
+    // 푸터 약관 모달
+    const POLICIES = {
+      terms: {
+        title: '📜 이용약관',
+        html: `
+          <h4>1. 운영 주체</h4>
+          <p>Water Crash™ (WC) 공식 한국 스토어 (문의: 인스타그램 @watercrash_store DM)</p>
+          <h4>2. 주문 및 결제</h4>
+          <p>주문 접수 후 안내되는 계좌로 입금이 확인되면 순차적으로 해외 발주가 진행됩니다. 입금자명이 주문서와 다를 경우 확인이 지연될 수 있습니다.</p>
+          <h4>3. 배송 기간</h4>
+          <p>해외 직구 발송 상품으로 입금 확인 후 영업일 기준 평균 7~14일 정도 소요되며, 통관 및 현지 택배 사정에 따라 변동될 수 있습니다.</p>
+        `
+      },
+      privacy: {
+        title: '🔒 개인정보처리방침',
+        html: `
+          <h4>1. 수집 항목</h4>
+          <p>수령인 성함, 연락처, 배송지 주소, 개인통관고유부호, 입금자명</p>
+          <h4>2. 이용 목적</h4>
+          <p>상품 주문 접수, 해외 배송 및 국내 통관 처리, 배송·교환 관련 고객 안내</p>
+          <h4>3. 보관 및 파기</h4>
+          <p>배송 및 CS 처리가 완료된 후 관련 법령에 따른 보관 기간이 지나면 지체 없이 파기합니다. (제3자 마케팅 제공 없음)</p>
+        `
+      },
+      refund: {
+        title: '📦 교환 · 환불 안내',
+        html: `
+          <h4>1. 파손 및 오배송</h4>
+          <p>배송 중 파손 또는 초기 불량·오배송 시 수령 후 7일 이내에 제품 사진을 @watercrash_store DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다.</p>
+          <h4>2. 주문 취소 및 단순 변심</h4>
+          <p>해외 발주 진행 전에는 전액 취소가 가능하며, 해외 출고 이후 단순 변심에 의한 반품·교환 시에는 왕복 국제 배송비가 발생할 수 있습니다.</p>
+          <h4>3. 반품 제한</h4>
+          <p>상품 포장 훼손 또는 사용 흔적이 있는 경우 단순 변심 반품이 어렵습니다.</p>
+        `
+      }
+    };
+    const policyModal = document.getElementById('policyModal');
+    const policyTitle = document.getElementById('policyTitle');
+    const policyBody = document.getElementById('policyBody');
+    document.querySelectorAll('.footer-links button[data-policy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = POLICIES[btn.dataset.policy];
+        if (!p) return;
+        policyTitle.textContent = p.title;
+        policyBody.innerHTML = p.html;
+        policyModal.classList.add('open');
+      });
+    });
+    document.getElementById('closePolicyBtn').addEventListener('click', () => {
+      policyModal.classList.remove('open');
+    });
+    policyModal.addEventListener('click', (e) => {
+      if (e.target === policyModal) policyModal.classList.remove('open');
+    });
+
+    // 후기 카드: 기본은 별점 + 이름만 보이고 클릭 시 상세 내용·사진 펼침
+    document.querySelectorAll('.rev-card').forEach((card) => {
+      const top = card.querySelector('.rev-top');
+      const meta = card.querySelector('.rev-meta');
+      if (!top || !meta) return;
+      const stars = top.querySelector('.stars')?.textContent || '★★★★★';
+      const rightLabel = top.children[1]?.textContent || '';
+      const nameText = meta.textContent.replace('· 구매 인증', '').trim();
+      const bodyNodes = Array.from(card.children).filter(el => el !== top && el !== meta);
+
+      const summary = document.createElement('div');
+      summary.className = 'rev-summary';
+      summary.innerHTML = `<div class="rev-summary-left"><span class="stars">${stars}</span><strong>${nameText}</strong><span style="color:var(--muted); font-size:12px;">${rightLabel}</span></div><span class="rev-toggle-hint">자세히 ▾</span>`;
+
+      const body = document.createElement('div');
+      body.className = 'rev-body';
+      bodyNodes.forEach(n => body.appendChild(n));
+
+      card.innerHTML = '';
+      card.appendChild(summary);
+      card.appendChild(body);
+      card.addEventListener('click', () => {
+        const isOpen = card.classList.toggle('open');
+        summary.querySelector('.rev-toggle-hint').textContent = isOpen ? '접기 ▴' : '자세히 ▾';
+      });
+    });
   </script>
 </body>
 </html>
