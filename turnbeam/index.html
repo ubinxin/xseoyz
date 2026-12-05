@@ -178,6 +178,7 @@
       pointer-events: none;
     }
     .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 10px; }
+    #wheelThumbs { grid-template-columns: repeat(4, 1fr); }
     .thumb {
       border: 1px solid var(--line);
       background: #07080c;
@@ -1125,12 +1126,10 @@
                 <img id="wheelMainImg" src="wheel-hero.jpg" alt="턴빔 휠 네온 라이트 야간 주행" />
               </div>
               <div class="thumbs" id="wheelThumbs">
-                <button type="button" class="thumb active" data-img="wheel-hero.jpg" aria-label="야간 주행"><img src="wheel-hero.jpg" alt="야간 주행" /></button>
-                <button type="button" class="thumb" data-img="wheel-ring.jpg" aria-label="휠 네온 링"><img src="wheel-ring.jpg" alt="휠 네온 링" /></button>
-                <button type="button" class="thumb" data-img="wheel-rain.jpg" aria-label="비 오는 밤 주행"><img src="wheel-rain.jpg" alt="비 오는 밤" /></button>
+                <button type="button" class="thumb active" data-img="wheel-hero.jpg" aria-label="야간 그린 네온 주행"><img src="wheel-hero.jpg" alt="야간 그린 네온 주행" /></button>
+                <button type="button" class="thumb" data-img="wheel-ring.jpg" aria-label="블루 네온 링"><img src="wheel-ring.jpg" alt="블루 네온 링" /></button>
                 <button type="button" class="thumb" data-img="wheel-colors.jpg" aria-label="4가지 색상"><img src="wheel-colors.jpg" alt="컬러 라인업" /></button>
                 <button type="button" class="thumb" data-img="wheel-tire.jpg" aria-label="밸브 장착 모습"><img src="wheel-tire.jpg" alt="밸브 장착" /></button>
-                <button type="button" class="thumb" data-img="wheel-install.jpg" aria-label="장착 방법"><img src="wheel-install.jpg" alt="장착" /></button>
               </div>
               <div class="spec-row">
                 <div class="spec-box wheel-hl"><small>점등 방식</small><strong>진동 센서</strong></div>
