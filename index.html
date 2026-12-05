@@ -614,6 +614,91 @@
     }
     .floating-cta:hover { background: #38bdf8; }
 
+    /* 실시간 주문 알림 토스트 (플로팅 바 위에 떠서 절대 겹치지 않음) */
+    .order-toast {
+      position: fixed;
+      z-index: 55;
+      left: 20px;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      width: 344px;
+      max-width: calc(100vw - 40px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px 11px 11px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.34);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.42s;
+      pointer-events: none;
+    }
+    .order-toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+    .order-toast-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .order-toast-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      word-break: keep-all;
+    }
+    .order-toast-text strong { color: #ffffff; font-weight: 800; }
+    .order-toast-text b { color: #6ee7b7; font-weight: 800; }
+    .order-toast-text .ot-time { display: block; margin-top: 1px; color: #94a3b8; font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+    .order-toast-close {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .order-toast-close:hover { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
+    @media (max-width: 639px) {
+      .order-toast {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+        bottom: calc(86px + env(safe-area-inset-bottom));
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .order-toast, .order-toast.show { transform: none; transition: opacity 0.25s linear, visibility 0s linear 0.25s; }
+      .order-toast.show { transition: opacity 0.25s linear, visibility 0s linear 0s; }
+    }
+
     /* 푸터 약관 링크 & 모달 */
     .footer-links {
       display: flex;
@@ -1332,6 +1417,18 @@
     </div>
   </div>
 
+  <!-- 실시간 주문 알림 토스트 -->
+  <div class="order-toast" id="orderToast" role="status" aria-live="polite" aria-hidden="true">
+    <span class="order-toast-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 3.2c3.55 4.18 5.6 7.02 5.6 9.6a5.6 5.6 0 1 1-11.2 0c0-2.58 2.05-5.42 5.6-9.6Z" stroke="#6ee7b7" stroke-width="1.7" stroke-linejoin="round" />
+        <path d="M9.7 13.7a2.6 2.6 0 0 0 2.6 2.6" stroke="#6ee7b7" stroke-width="1.7" stroke-linecap="round" />
+      </svg>
+    </span>
+    <div class="order-toast-text" id="orderToastText"></div>
+    <button type="button" class="order-toast-close" id="orderToastClose" aria-label="주문 알림 닫기">×</button>
+  </div>
+
   <!-- 입금계좌 & 주문완료 모달 -->
   <div class="modal-backdrop" id="bankModal">
     <div class="modal-box">
@@ -1963,6 +2060,97 @@
         summary.querySelector('.rev-toggle-hint').textContent = isOpen ? '접기 ▴' : '자세히 ▾';
       });
     });
+
+    // ── 실시간 주문 알림 토스트 ─────────────────────────
+    // 하단 플로팅 구매 바(z-index 45)보다 위(z-index 55)에 떠서 겹치지 않습니다.
+    (function initOrderToast() {
+      const toast = document.getElementById('orderToast');
+      const textEl = document.getElementById('orderToastText');
+      const closeBtn = document.getElementById('orderToastClose');
+      if (!toast || !textEl || !closeBtn) return;
+
+      // ×를 누르면 이번 세션에서는 다시 뜨지 않습니다.
+      const CLOSED_KEY = 'wcOrderToastClosed';
+      let closed = false;
+      try { closed = sessionStorage.getItem(CLOSED_KEY) === '1'; } catch (e) { closed = false; }
+      if (closed) return;
+
+      const ORDERS = [
+        { region: '서울', name: '김**', item: '블랙 단품', particle: '을', time: '방금 전' },
+        { region: '부산', name: '박**', item: '1+1 듀오 (그린)', particle: '를', time: '2분 전' },
+        { region: '경기', name: '이**', item: '실버 단품', particle: '을', time: '4분 전' },
+        { region: '대구', name: '최**', item: '블루 단품', particle: '을', time: '7분 전' },
+        { region: '인천', name: '정**', item: '레드 단품', particle: '을', time: '11분 전' },
+        { region: '광주', name: '한**', item: '1+1 듀오 (블랙)', particle: '를', time: '14분 전' },
+        { region: '대전', name: '윤**', item: '골드 단품', particle: '을', time: '18분 전' },
+        { region: '울산', name: '강**', item: '핑크 단품', particle: '을', time: '24분 전' },
+        { region: '세종', name: '조**', item: '1+1 듀오 (실버)', particle: '를', time: '29분 전' },
+        { region: '제주', name: '오**', item: '퍼플 단품', particle: '을', time: '35분 전' }
+      ];
+
+      const rand = (min, max) => min + Math.random() * (max - min);
+      let queue = [];
+      function nextOrder() {
+        if (!queue.length) {
+          queue = ORDERS.slice();
+          for (let i = queue.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [queue[i], queue[j]] = [queue[j], queue[i]];
+          }
+        }
+        return queue.pop();
+      }
+
+      let cycleTimer = null;
+      let hideTimer = null;
+
+      function isModalOpen() {
+        return !!document.querySelector('.modal-backdrop.open');
+      }
+
+      function hideToast() {
+        toast.classList.remove('show');
+        toast.setAttribute('aria-hidden', 'true');
+      }
+
+      function showToast() {
+        if (closed) return;
+        // 계좌 안내·주문 완료 모달이 열려 있으면 잠시 미룹니다.
+        if (isModalOpen()) {
+          cycleTimer = setTimeout(showToast, 4000);
+          return;
+        }
+        const o = nextOrder();
+        textEl.innerHTML = `<strong>${o.region} ${o.name}님</strong>이 <b>${o.item}</b>${o.particle} 주문했습니다<span class="ot-time">${o.time}</span>`;
+        toast.setAttribute('aria-hidden', 'false');
+        toast.classList.add('show');
+
+        const visible = rand(4200, 5000);
+        hideTimer = setTimeout(() => {
+          hideToast();
+          // 다음 알림은 시작 기준 약 12~18초 간격
+          schedule(rand(12000, 18000) - visible);
+        }, visible);
+      }
+
+      function schedule(delay) {
+        clearTimeout(cycleTimer);
+        cycleTimer = setTimeout(showToast, Math.max(1200, delay));
+      }
+
+      closeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closed = true;
+        try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch (err) {}
+        clearTimeout(cycleTimer);
+        clearTimeout(hideTimer);
+        hideToast();
+      });
+
+      // 페이지 진입 3~4초 뒤 첫 알림
+      schedule(rand(3200, 4000));
+    })();
   </script>
 </body>
 </html>
