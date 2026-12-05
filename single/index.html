@@ -771,6 +771,9 @@
       border-radius: 20px;
       padding: 22px;
       text-align: center;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .bank-card {
       background: var(--mint-soft);
@@ -795,6 +798,131 @@
       font-size: 13.5px;
       font-weight: 700;
       margin-bottom: 14px;
+    }
+
+    /* 주문 영수증(주문확인서) */
+    .receipt-card {
+      background: #ffffff;
+      border: 1px solid #d7dee8;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+      margin: 0 0 14px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    }
+    .receipt-head {
+      background: #0b0d11;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .receipt-brand { font-size: 15px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; }
+    .receipt-brand small {
+      display: block;
+      font-size: 10.5px;
+      color: #6ee7b7;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-top: 3px;
+    }
+    .receipt-kind {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: right;
+      line-height: 1.3;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .receipt-kind strong { display: block; color: #ffffff; font-size: 12.5px; letter-spacing: 0; }
+    .receipt-body { padding: 14px 16px 10px; }
+    .receipt-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .receipt-meta strong {
+      color: var(--ink);
+      font-weight: 800;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.01em;
+    }
+    .receipt-sec { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cfd8e3; }
+    .receipt-sec h5 {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--mint-dark);
+      letter-spacing: 0.07em;
+      margin-bottom: 7px;
+    }
+    .receipt-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; margin-bottom: 4px; align-items: baseline; }
+    .receipt-row > span:first-child { color: var(--muted); flex-shrink: 0; }
+    .receipt-row > span:last-child { color: var(--ink); font-weight: 700; text-align: right; word-break: break-all; }
+    .receipt-row.block { display: block; }
+    .receipt-row.block > span:last-child { display: block; text-align: left; font-weight: 600; line-height: 1.5; margin-top: 3px; }
+    .receipt-row.disc > span { color: var(--mint-dark); font-weight: 800; }
+    .receipt-total {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1.5px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .receipt-total span:first-child { font-size: 12.5px; font-weight: 800; }
+    .receipt-total span:last-child { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .receipt-status {
+      display: inline-block;
+      background: #fff7ed;
+      color: #b45309;
+      border: 1px solid #fed7aa;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .receipt-foot {
+      padding: 10px 16px 12px;
+      background: #f8fafc;
+      border-top: 1px solid #eef2f7;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .receipt-foot strong { color: var(--ink-2); font-weight: 800; }
+    .receipt-actions { margin-bottom: 10px; }
+    .btn-receipt {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-receipt:hover { background: var(--mint-soft); border-color: var(--mint-dark); }
+    .btn-copy-account {
+      background: #ffffff;
+      border: 1px solid var(--mint);
+      color: var(--mint-dark);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
     }
 
     footer {
@@ -1212,8 +1340,15 @@
       <div class="bank-card">
         <div style="font-size:13px; font-weight:800; color:var(--mint-dark);">국민은행</div>
         <div class="bank-num">6349-9074-5044-13</div>
-        <div style="font-size:11.5px; color:var(--muted);">계좌번호를 길게 눌러 복사하세요</div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <button type="button" class="btn-copy-account" id="copyAccountBtn">계좌번호 복사</button>
+          <span style="font-size:11px; color:var(--muted);">계좌번호를 길게 눌러도 복사됩니다</span>
+        </div>
         <div id="modalPayRow" style="margin-top:10px; font-size:16px; font-weight:900; color:var(--ink);"></div>
+      </div>
+      <div id="receiptSlot" style="display:none;"></div>
+      <div class="receipt-actions" id="receiptActions" style="display:none;">
+        <button type="button" class="btn-receipt" id="saveReceiptBtn">🧾 영수증 이미지 저장</button>
       </div>
       <div class="dm-box">
         💬 주문이 완료되었습니다!<br />
@@ -1232,6 +1367,343 @@
       qty: 1,
       couponApplied: false
     };
+
+    // ── 주문 영수증(주문확인서) ────────────────────────
+    const WC_STORE = {
+      name: 'Water Crash (WC)',
+      handle: '@watercrash_store',
+      bank: '국민은행',
+      account: '6349-9074-5044-13'
+    };
+    let lastOrder = null;
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function won(n) { return `${Number(n).toLocaleString('ko-KR')}원`; }
+    function makeOrderNo(date) {
+      const d = date || new Date();
+      const stamp = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+      const rand = String(Math.floor(Math.random() * 9000) + 1000);
+      return `WC-${stamp}-${rand}`;
+    }
+    function formatDateTime(d) {
+      return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    function escapeHtml(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderReceipt(o) {
+      const slot = document.getElementById('receiptSlot');
+      if (!slot || !o) return;
+      const discLine = o.discount > 0
+        ? `<div class="receipt-row disc"><span>쿠폰 할인 (${escapeHtml(o.coupon)})</span><span>-${won(o.discount)}</span></div>`
+        : `<div class="receipt-row"><span>쿠폰 할인</span><span>적용 없음</span></div>`;
+      slot.innerHTML = `
+        <div class="receipt-card" id="receiptCard">
+          <div class="receipt-head">
+            <div class="receipt-brand">${WC_STORE.name}<small>${WC_STORE.handle} · 공식 한국 스토어</small></div>
+            <div class="receipt-kind"><strong>주문확인서</strong>ORDER RECEIPT</div>
+          </div>
+          <div class="receipt-body">
+            <div class="receipt-meta"><span>주문번호</span><strong>${escapeHtml(o.orderNo)}</strong></div>
+            <div class="receipt-meta"><span>주문일시</span><strong>${escapeHtml(o.orderedAtLabel)}</strong></div>
+            <div class="receipt-sec">
+              <h5>주문자 정보</h5>
+              <div class="receipt-row"><span>주문자</span><span>${escapeHtml(o.name)}</span></div>
+              <div class="receipt-row"><span>연락처</span><span>${escapeHtml(o.phone)}</span></div>
+              <div class="receipt-row block"><span>배송지</span><span>(우) ${escapeHtml(o.zip)}<br />${escapeHtml(o.address)}</span></div>
+            </div>
+            <div class="receipt-sec">
+              <h5>주문 상품</h5>
+              <div class="receipt-row"><span>상품</span><span>Water Crash™ Pro (WC)</span></div>
+              <div class="receipt-row"><span>옵션</span><span>${escapeHtml(o.color)} · ${escapeHtml(o.pkg)}</span></div>
+              <div class="receipt-row"><span>수량</span><span>${o.qty}세트</span></div>
+            </div>
+            <div class="receipt-sec">
+              <h5>결제 금액</h5>
+              <div class="receipt-row"><span>상품 금액</span><span>${won(o.subTotal)}</span></div>
+              ${discLine}
+              <div class="receipt-row"><span>배송비</span><span>0원 (무료배송)</span></div>
+              <div class="receipt-total"><span>최종 입금 금액</span><span>${won(o.total)}</span></div>
+            </div>
+            <div class="receipt-sec">
+              <h5>입금 안내</h5>
+              <div class="receipt-row"><span>입금 계좌</span><span>${WC_STORE.bank} ${WC_STORE.account}</span></div>
+              <div class="receipt-row"><span>입금자명</span><span>${escapeHtml(o.depositor)}</span></div>
+              <div class="receipt-row"><span>입금 상태</span><span><span class="receipt-status">입금 대기 · 입금자명 확인 후 발송</span></span></div>
+            </div>
+          </div>
+          <div class="receipt-foot">
+            <strong>입금 안내</strong> · 위 계좌로 <strong>${won(o.total)}</strong>을 입금하시면 입금자명 확인 후 순차 발송됩니다.<br />
+            문의 시 주문번호 <strong>${escapeHtml(o.orderNo)}</strong>를 알려 주세요.
+          </div>
+        </div>`;
+      slot.style.display = 'block';
+      document.getElementById('receiptActions').style.display = 'block';
+    }
+
+    // 캔버스로 영수증 PNG를 그립니다(외부 라이브러리 없이).
+    function receiptCanvas(o) {
+      const S = 2;
+      const W = 760;
+      const PAD = 46;
+      const INK = '#0f172a', INK2 = '#334155', MUTED = '#64748b', MINT = '#059669', LINE = '#cfd8e3';
+      const FONT = '"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+      const tmp = document.createElement('canvas');
+      tmp.width = W * S;
+      tmp.height = 2000 * S;
+      const ctx = tmp.getContext('2d');
+      ctx.scale(S, S);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, 2000);
+      const setFont = (weight, size) => { ctx.font = `${weight} ${size}px ${FONT}`; };
+      const dashes = (yy) => {
+        ctx.save();
+        ctx.strokeStyle = LINE;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(PAD, yy + 0.5);
+        ctx.lineTo(W - PAD, yy + 0.5);
+        ctx.stroke();
+        ctx.restore();
+      };
+      const wrapText = (text, maxW) => {
+        const lines = [];
+        let line = '';
+        for (const ch of String(text)) {
+          const test = line + ch;
+          if (ctx.measureText(test).width > maxW && line) {
+            lines.push(line);
+            line = ch === ' ' ? '' : ch;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines.length ? lines : [''];
+      };
+
+      // 헤더 밴드
+      const BAND = 104;
+      ctx.fillStyle = '#0b0d11';
+      ctx.fillRect(0, 0, W, BAND);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#ffffff';
+      setFont(900, 27);
+      ctx.fillText('WATER CRASH (WC)', PAD, 52);
+      ctx.fillStyle = '#6ee7b7';
+      setFont(600, 14);
+      ctx.fillText('@watercrash_store · 공식 한국 스토어', PAD, 77);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffffff';
+      setFont(800, 16);
+      ctx.fillText('주문확인서', W - PAD, 48);
+      ctx.fillStyle = '#94a3b8';
+      setFont(600, 10.5);
+      ctx.fillText('ORDER RECEIPT', W - PAD, 68);
+
+      let yy = BAND + 38;
+
+      const kv = (label, value, opt = {}) => {
+        const size = opt.size || 14;
+        setFont(500, size);
+        ctx.fillStyle = opt.labelColor || MUTED;
+        ctx.textAlign = 'left';
+        ctx.fillText(label, PAD, yy);
+        setFont(700, size);
+        ctx.fillStyle = opt.color || INK;
+        ctx.textAlign = 'right';
+        ctx.fillText(value, W - PAD, yy);
+        yy += Math.round(size * 1.75);
+      };
+      const blockRow = (label, value) => {
+        setFont(500, 12);
+        ctx.fillStyle = MUTED;
+        ctx.textAlign = 'left';
+        ctx.fillText(label, PAD, yy);
+        yy += 21;
+        setFont(600, 14);
+        ctx.fillStyle = INK;
+        wrapText(value, W - PAD * 2).forEach((line) => {
+          ctx.fillText(line, PAD, yy);
+          yy += 21;
+        });
+        yy += 2;
+      };
+      const section = (title) => {
+        yy += 14;
+        dashes(yy - 7);
+        yy += 16;
+        setFont(900, 11);
+        ctx.fillStyle = MINT;
+        ctx.textAlign = 'left';
+        ctx.fillText(title, PAD, yy);
+        yy += 21;
+      };
+
+      // 주문번호/일시
+      setFont(750, 20);
+      ctx.fillStyle = INK;
+      ctx.textAlign = 'left';
+      ctx.fillText(o.orderNo, PAD, yy);
+      yy += 22;
+      setFont(500, 12);
+      ctx.fillStyle = MUTED;
+      ctx.fillText(`주문일시 ${o.orderedAtLabel}`, PAD, yy);
+      yy += 6;
+
+      section('주문자 정보');
+      kv('주문자', o.name);
+      kv('연락처', o.phone);
+      blockRow('배송지', `(우) ${o.zip}  ${o.address}`);
+
+      section('주문 상품');
+      kv('상품', 'Water Crash™ Pro (WC)');
+      blockRow('옵션', `${o.color} · ${o.pkg} × ${o.qty}세트`);
+
+      section('결제 금액');
+      kv('상품 금액', won(o.subTotal));
+      if (o.discount > 0) {
+        kv(`쿠폰 할인 (${o.coupon})`, `-${won(o.discount)}`, { color: MINT });
+      } else {
+        kv('쿠폰 할인', '적용 없음');
+      }
+      kv('배송비', '0원 (전 상품 무료배송)');
+
+      // 최종 금액
+      yy += 6;
+      ctx.save();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(PAD, yy);
+      ctx.lineTo(W - PAD, yy);
+      ctx.stroke();
+      ctx.restore();
+      yy += 30;
+      setFont(800, 14);
+      ctx.fillStyle = INK;
+      ctx.textAlign = 'left';
+      ctx.fillText('최종 입금 금액', PAD, yy);
+      setFont(900, 25);
+      ctx.textAlign = 'right';
+      ctx.fillText(won(o.total), W - PAD, yy);
+      yy += 8;
+
+      section('입금 안내');
+      kv('입금 계좌', `${WC_STORE.bank} ${WC_STORE.account}`);
+      kv('입금자명', o.depositor);
+
+      // 입금 상태 배지
+      const label = '입금 대기 · 입금자명 확인 후 발송';
+      setFont(500, 12);
+      ctx.fillStyle = MUTED;
+      ctx.textAlign = 'left';
+      ctx.fillText('입금 상태', PAD, yy);
+      setFont(800, 11.5);
+      const tw = ctx.measureText(label).width;
+      ctx.textAlign = 'right';
+      const bx = W - PAD - tw - 20;
+      ctx.fillStyle = '#fff7ed';
+      if (ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(bx, yy - 15, tw + 20, 22, 6);
+        ctx.fill();
+        ctx.strokeStyle = '#fed7aa';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#b45309';
+      ctx.fillText(label, W - PAD - 10, yy);
+      yy += 16;
+
+      // 푸터
+      yy += 20;
+      dashes(yy);
+      yy += 24;
+      setFont(700, 11.5);
+      ctx.fillStyle = INK2;
+      ctx.textAlign = 'left';
+      ctx.fillText('※ 입금자명 확인 후 순차 발송됩니다. 문의 시 주문번호를 알려 주세요.', PAD, yy);
+      yy += 19;
+      setFont(500, 11);
+      ctx.fillStyle = MUTED;
+      ctx.fillText('문의 · 인스타그램 @watercrash_store DM', PAD, yy);
+      yy += 17;
+      ctx.fillText(`${WC_STORE.name} · 본 영수증은 주문 확인용으로 발급되었습니다.`, PAD, yy);
+      yy += 34;
+
+      const H = Math.ceil(yy);
+      const out = document.createElement('canvas');
+      out.width = W * S;
+      out.height = H * S;
+      out.getContext('2d').drawImage(tmp, 0, 0, W * S, H * S, 0, 0, W * S, H * S);
+      return out;
+    }
+
+    function saveReceiptImage() {
+      if (!lastOrder) return;
+      const btn = document.getElementById('saveReceiptBtn');
+      const reset = () => { btn.textContent = '🧾 영수증 이미지 저장'; };
+      try {
+        const canvas = receiptCanvas(lastOrder);
+        const filename = `water-crash-receipt-${lastOrder.orderNo}.png`;
+        const trigger = (href, revoke) => {
+          const a = document.createElement('a');
+          a.href = href;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (revoke) setTimeout(() => URL.revokeObjectURL(href), 8000);
+        };
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (!blob) { trigger(canvas.toDataURL('image/png'), false); }
+            else { trigger(URL.createObjectURL(blob), true); }
+            btn.textContent = '✅ 영수증 이미지를 저장했습니다';
+            setTimeout(reset, 2200);
+          }, 'image/png');
+        } else {
+          trigger(canvas.toDataURL('image/png'), false);
+          btn.textContent = '✅ 영수증 이미지를 저장했습니다';
+          setTimeout(reset, 2200);
+        }
+      } catch (err) {
+        btn.textContent = '⚠️ 저장에 실패했습니다. 다시 시도해 주세요';
+        setTimeout(reset, 2600);
+      }
+    }
+
+    function copyAccountNumber() {
+      const btn = document.getElementById('copyAccountBtn');
+      const done = () => {
+        btn.textContent = '✅ 복사되었습니다';
+        setTimeout(() => { btn.textContent = '계좌번호 복사'; }, 1800);
+      };
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = WC_STORE.account;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (_) {}
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(WC_STORE.account).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    document.getElementById('copyAccountBtn').addEventListener('click', copyAccountNumber);
+    document.getElementById('saveReceiptBtn').addEventListener('click', saveReceiptImage);
 
     function updateSummary() {
       const sub = state.unitPrice * state.qty;
@@ -1310,9 +1782,12 @@
     function openBankModal(isOrderDone, totalAmount) {
       document.getElementById('modalTitle').textContent = isOrderDone ? '✅ 주문이 완료되었습니다!' : '🏦 입금 계좌 안내';
       document.getElementById('modalDesc').textContent = isOrderDone
-        ? '아래 국민은행 계좌로 입금해 주시면 확인 후 바로 발송해 드립니다.'
+        ? '아래 국민은행 계좌로 입금해 주시면 확인 후 바로 발송해 드립니다. 주문확인서는 이미지로 저장해 두실 수 있어요.'
         : '결제 시 아래 국민은행 계좌로 입금하실 수 있습니다.';
       document.getElementById('modalPayRow').textContent = totalAmount ? `입금 금액: ${totalAmount.toLocaleString()}원` : '';
+      const showReceipt = Boolean(isOrderDone && lastOrder);
+      document.getElementById('receiptSlot').style.display = showReceipt ? 'block' : 'none';
+      document.getElementById('receiptActions').style.display = showReceipt ? 'block' : 'none';
       document.getElementById('bankModal').classList.add('open');
     }
 
@@ -1342,24 +1817,37 @@
     document.getElementById('orderForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const total = updateSummary();
+      const subTotal = state.unitPrice * state.qty;
+      const discount = state.couponApplied ? Math.min(10000, subTotal) : 0;
+      const now = new Date();
+      const addr1 = document.getElementById('oAddr1').value.trim();
+      const addr2 = document.getElementById('oAddr2').value.trim();
       const order = {
-        name: document.getElementById('oName').value,
-        phone: document.getElementById('oPhone').value,
+        orderNo: makeOrderNo(now),
+        orderedAt: now.toISOString(),
+        orderedAtLabel: formatDateTime(now),
+        name: document.getElementById('oName').value.trim(),
+        phone: document.getElementById('oPhone').value.trim(),
         pccc: document.getElementById('oPccc').value.trim().toUpperCase(),
-        zip: document.getElementById('oZip').value,
-        address: `${document.getElementById('oAddr1').value} ${document.getElementById('oAddr2').value}`.trim(),
+        zip: document.getElementById('oZip').value.trim(),
+        address: `${addr1} ${addr2}`.trim(),
         memo: document.getElementById('oMemoSelect').value,
-        depositor: document.getElementById('oDepositor').value,
+        depositor: document.getElementById('oDepositor').value.trim(),
         color: state.color,
         pkg: state.pkg,
         qty: state.qty,
+        unitPrice: state.unitPrice,
+        subTotal,
+        discount,
         coupon: state.couponApplied ? '크리스마스2026' : null,
         total
       };
+      lastOrder = order;
       try {
-        localStorage.setItem('wc_last_order', JSON.stringify({ ...order, at: new Date().toISOString() }));
+        localStorage.setItem('wc_last_order', JSON.stringify(order));
       } catch (_) {}
-      // 계좌 안내 모달을 먼저 띄우고, 메일은 백그라운드로 보냅니다.
+      // 주문 확인서를 먼저 그리고(화면·이미지 저장), 계좌 안내 모달을 띄운 뒤 메일은 백그라운드로 보냅니다.
+      renderReceipt(order);
       openBankModal(true, total);
       sendOrderNotification(order);
     });
