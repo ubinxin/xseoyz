@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>🚴 TurnBeam 턴빔 — 자전거 레이저 방향지시등</title>
+  <title>🚴 TurnBeam 턴빔 — 레이저 방향지시등 · 휠 네온 라이트</title>
   <style>
     :root {
       --amber: #ffb01f;
@@ -813,12 +813,159 @@
       .price-main { font-size: 24px; }
       .sec-head h2 { font-size: 21px; }
     }
+
+    /* ══ 2상품 전환 탭 ══ */
+    :root {
+      --neon: #38e8ff;
+      --neon-2: #b44dff;
+      --neon-soft: rgba(56, 232, 255, 0.12);
+      --neon-line: rgba(56, 232, 255, 0.42);
+    }
+    .prod-switch-wrap {
+      position: sticky;
+      top: 57px;
+      z-index: 39;
+      background: rgba(6, 7, 10, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .prod-switch {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .prod-tab {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line-2);
+      border-radius: 13px;
+      padding: 8px 10px;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .prod-tab .pt-emoji { font-size: 17px; line-height: 1; flex: none; }
+    .prod-tab .pt-text { min-width: 0; display: block; }
+    .prod-tab .pt-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+    .prod-tab .pt-price { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+    .prod-tab[aria-selected="true"] {
+      border-color: var(--amber);
+      background: linear-gradient(160deg, rgba(255, 176, 31, 0.16), rgba(255, 138, 0, 0.05));
+      box-shadow: 0 0 0 1px var(--amber);
+    }
+    .prod-tab[aria-selected="true"] .pt-price { color: #ffd88c; }
+    .prod-tab.wheel[aria-selected="true"] {
+      border-color: var(--neon);
+      background: linear-gradient(160deg, rgba(56, 232, 255, 0.14), rgba(180, 77, 255, 0.07));
+      box-shadow: 0 0 0 1px var(--neon);
+    }
+    .prod-tab.wheel[aria-selected="true"] .pt-price { color: #9df1ff; }
+
+    /* 상품별 패널 전환 */
+    .pane { display: none; }
+    body[data-product="beam"] .p-beam { display: block; }
+    body[data-product="wheel"] .p-wheel { display: block; }
+    main section[id] { scroll-margin-top: 122px; }
+
+    /* 휠 네온 포인트 컬러 */
+    .wheel-badge { color: #9df1ff !important; border-color: var(--neon-line) !important; background: var(--neon-soft) !important; }
+    .spec-box.wheel-hl { border-color: var(--neon-line) !important; background: var(--neon-soft) !important; }
+    .spec-box.wheel-hl strong { color: #9df1ff !important; }
+    .tag-neon {
+      background: var(--neon-soft);
+      color: #9df1ff;
+      border: 1px solid var(--neon-line);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .prod-h1 em.neon-em { color: var(--neon); }
+    .cta-wheel {
+      background: linear-gradient(135deg, #5cecff, #3aa8ff) !important;
+      box-shadow: 0 10px 30px rgba(56, 200, 255, 0.26) !important;
+      color: #04141c !important;
+    }
+
+    /* 색상 선택 */
+    .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .color-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      padding: 10px 4px 8px;
+      text-align: center;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .color-card .dot {
+      display: block;
+      width: 24px; height: 24px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      background: var(--dot);
+      box-shadow: 0 0 13px var(--dot-glow), inset 0 0 5px rgba(255, 255, 255, 0.6);
+    }
+    .color-card strong { display: block; font-size: 11.5px; font-weight: 800; }
+    .color-card small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+    .color-card.active { border-color: var(--neon); background: rgba(56, 232, 255, 0.1); box-shadow: 0 0 0 1px var(--neon); }
+    .color-card.sold { opacity: 0.42; cursor: not-allowed; }
+    .color-card .sold-tag,
+    .bundle-card .sold-tag {
+      position: absolute;
+      top: -6px; right: -5px;
+      background: #6b1d1d;
+      color: #ffd9d9;
+      border: 1px solid #a33;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 5px;
+      letter-spacing: 0.02em;
+    }
+    .bundle-card { position: relative; }
+    .bundle-card.sold { opacity: 0.45; cursor: not-allowed; border-style: dashed; }
+    .stock-note { font-size: 10.5px; color: #ffb4a8; font-weight: 700; }
+    .stock-note.ok { color: #7ee0a1; }
+
+    /* 휠 전용 배지 색 */
+    .bundle-card.wheel-p .bundle-tag { color: #9df1ff; background: rgba(56, 232, 255, 0.13); border-color: var(--neon-line); }
+    .bundle-card.wheel-p.duo .bundle-tag { color: #ffb4f0; background: rgba(180, 77, 255, 0.14); border-color: rgba(200, 120, 255, 0.45); }
+    .bundle-card.wheel-p.club .bundle-tag { color: #ffe58f; background: rgba(255, 214, 102, 0.12); border-color: rgba(255, 214, 102, 0.4); }
+
+    @media (max-width: 480px) {
+      .prod-tab { padding: 7px 8px; gap: 7px; }
+      .prod-tab .pt-name { font-size: 11px; }
+      .prod-tab .pt-price { font-size: 9.5px; }
+      .color-card { padding: 9px 2px 7px; }
+      .color-card strong { font-size: 10.5px; }
+    }
   </style>
 </head>
-<body>
+<body data-product="beam">
   <div class="top-bar">
     <span class="top-pill">🎄 크리스마스 혜택</span>
-    <span>쿠폰 코드 <button type="button" class="coupon-tag" id="fillCouponBtn">크리스마스2026</button> 입력 시 <strong>10,000원 추가 할인</strong></span>
+    <span>쿠폰 코드 <button type="button" class="coupon-tag" id="fillCouponBtn">크리스마스2026</button> 입력 시 <strong>10,000원 추가 할인</strong> <span style="opacity:.75;">(25,000원 이상 구매)</span></span>
   </div>
 
   <header>
@@ -840,8 +987,28 @@
     </div>
   </header>
 
+  <div class="prod-switch-wrap">
+    <div class="prod-switch" role="tablist" aria-label="상품 선택">
+      <button type="button" class="prod-tab beam" role="tab" data-product="beam" aria-selected="true">
+        <span class="pt-emoji" aria-hidden="true">🚴</span>
+        <span class="pt-text">
+          <span class="pt-name">턴빔 레이저 후미등</span>
+          <span class="pt-price">45,900원 · 쿠폰가 35,900원</span>
+        </span>
+      </button>
+      <button type="button" class="prod-tab wheel" role="tab" data-product="wheel" aria-selected="false">
+        <span class="pt-emoji" aria-hidden="true">⭕</span>
+        <span class="pt-text">
+          <span class="pt-name">턴빔 휠 네온 라이트</span>
+          <span class="pt-price">14,900원~ · NEW</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
   <main id="top">
-    <section class="container">
+    <section class="container" id="product-top">
+      <div class="pane p-beam">
       <div class="product-grid">
         <!-- 좌측 갤러리 -->
         <div>
@@ -902,17 +1069,17 @@
             <span class="step-sel" id="pkgSelLabel">선택됨: 기본 단품 1세트</span>
           </div>
           <div class="bundle-grid">
-            <button type="button" class="bundle-card active" data-pkg="기본 단품 1세트" data-unit="45900" data-list="55900" data-off="18% OFF" data-per="개당 45,900원">
+            <button type="button" class="bundle-card active" data-prod="beam" data-id="b1" data-pkg="기본 단품 1세트" data-unit="45900" data-list="55900" data-off="18% OFF" data-per="개당 45,900원">
               <div class="bundle-top"><span class="bundle-tag">18% OFF</span><span class="bundle-price">45,900원</span></div>
               <strong>기본 단품 (1세트)</strong>
               <small>1대 · 첫 장착 추천<br />쿠폰 적용 시 35,900원</small>
             </button>
-            <button type="button" class="bundle-card duo" data-pkg="1+1 듀오 세트 (2세트)" data-unit="82600" data-list="111800" data-off="26% OFF" data-per="개당 41,300원">
+            <button type="button" class="bundle-card duo" data-prod="beam" data-id="b2" data-pkg="1+1 듀오 세트 (2세트)" data-unit="82600" data-list="111800" data-off="26% OFF" data-per="개당 41,300원">
               <div class="bundle-top"><span class="bundle-tag">가장 인기</span><span class="bundle-price">82,600원</span></div>
               <strong>1+1 듀오 세트 (2세트)</strong>
               <small>부부·친구·가족 자전거 2대<br />쿠폰 적용 시 72,600원</small>
             </button>
-            <button type="button" class="bundle-card club" data-pkg="동호회 3개 세트 (3세트)" data-unit="115000" data-list="167700" data-off="31% OFF" data-per="개당 38,333원">
+            <button type="button" class="bundle-card club" data-prod="beam" data-id="b3" data-pkg="동호회 3개 세트 (3세트)" data-unit="115000" data-list="167700" data-off="31% OFF" data-per="개당 38,333원">
               <div class="bundle-top"><span class="bundle-tag">최대 할인</span><span class="bundle-price">115,000원</span></div>
               <strong>동호회 3개 세트 (3세트)</strong>
               <small>라이딩 크루·동호회 단체<br />쿠폰 적용 시 105,000원</small>
@@ -942,10 +1109,134 @@
           <a href="#checkout-section" class="cta-big">선택 옵션으로 주문서 작성하기</a>
         </div>
       </div>
+
+      </div><!-- /p-beam -->
+
+      <!-- ══════════ 휠 네온 라이트 ══════════ -->
+      <div class="pane p-wheel">
+        <div class="product-grid">
+          <div>
+            <div class="visual-card">
+              <div class="visual-top">
+                <span class="badge-neon wheel-badge">● 턴빔 공식 스토어 · 당일 출고</span>
+                <span class="badge-ghost" id="wheelEditionBadge">4가지 색 · 진동 센서</span>
+              </div>
+              <div class="img-stage">
+                <img id="wheelMainImg" src="wheel-hero.jpg" alt="턴빔 휠 네온 라이트 야간 주행" />
+              </div>
+              <div class="thumbs" id="wheelThumbs">
+                <button type="button" class="thumb active" data-img="wheel-hero.jpg" aria-label="야간 주행"><img src="wheel-hero.jpg" alt="야간 주행" /></button>
+                <button type="button" class="thumb" data-img="wheel-ring.jpg" aria-label="휠 네온 링"><img src="wheel-ring.jpg" alt="휠 네온 링" /></button>
+                <button type="button" class="thumb" data-img="wheel-rain.jpg" aria-label="비 오는 밤 주행"><img src="wheel-rain.jpg" alt="비 오는 밤" /></button>
+                <button type="button" class="thumb" data-img="wheel-colors.jpg" aria-label="4가지 색상"><img src="wheel-colors.jpg" alt="컬러 라인업" /></button>
+                <button type="button" class="thumb" data-img="wheel-tire.jpg" aria-label="밸브 장착 모습"><img src="wheel-tire.jpg" alt="밸브 장착" /></button>
+                <button type="button" class="thumb" data-img="wheel-install.jpg" aria-label="장착 방법"><img src="wheel-install.jpg" alt="장착" /></button>
+              </div>
+              <div class="spec-row">
+                <div class="spec-box wheel-hl"><small>점등 방식</small><strong>진동 센서</strong></div>
+                <div class="spec-box"><small>장착</small><strong>10초 · 공구 X</strong></div>
+                <div class="spec-box"><small>배터리</small><strong>LR41 × 3</strong></div>
+              </div>
+            </div>
+            <div class="trust-row">
+              <div class="trust-chip">🚚 전 상품 무료배송</div>
+              <div class="trust-chip">💧 생활방수</div>
+              <div class="trust-chip">🌈 4가지 색상</div>
+              <div class="trust-chip">📦 파손 시 100% 재발송</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow-row">
+              <span class="tag-neon">TURNBEAM (턴빔)</span>
+              <span class="stars">★★★★★</span>
+              <span>(4.5 / 413개 구매 후기)</span>
+            </div>
+            <h1 class="prod-h1">달릴 때만 빛나는<br /><em class="neon-em">휠 네온</em> 밸브 라이트</h1>
+            <p class="prod-sub">
+              밸브 캡만 돌려 끼우면 끝. 달리기 시작하면 바퀴가 <strong style="color:#9df1ff;">네온 링</strong>으로 빛나고, 멈추면 스스로 꺼집니다.
+              옆에서 오는 차는 헤드라이트도, 반사판도 못 보지만 돌아가는 내 바퀴는 봅니다.
+            </p>
+
+            <div class="price-banner">
+              <div class="price-banner-top">
+                <span class="off-badge" id="wheelOffBadge">25% OFF</span>
+                <span class="price-main" id="wheelPriceMain">14,900원</span>
+                <span class="price-old" id="wheelPriceOld">19,900원</span>
+              </div>
+              <p class="price-banner-sub">● 쿠폰 <strong>"크리스마스2026"</strong> <span id="wheelCouponPhrase">적용 시 <b>17,900원</b>에 구매 가능!</span></p>
+            </div>
+
+            <div class="step-head">
+              <span>색상 선택 *</span>
+              <span class="step-sel" id="colorSelLabel">선택됨: 블루</span>
+            </div>
+            <div class="color-grid" id="colorGrid">
+              <button type="button" class="color-card active" data-color="블루" style="--dot:#2f6bff; --dot-glow:rgba(47,107,255,.6);">
+                <span class="dot" aria-hidden="true"></span><strong>블루</strong><small data-stock>재고 확인</small>
+              </button>
+              <button type="button" class="color-card" data-color="레드" style="--dot:#ff3a4e; --dot-glow:rgba(255,58,78,.6);">
+                <span class="dot" aria-hidden="true"></span><strong>레드</strong><small data-stock>재고 확인</small>
+              </button>
+              <button type="button" class="color-card" data-color="그린" style="--dot:#37f08a; --dot-glow:rgba(55,240,138,.6);">
+                <span class="dot" aria-hidden="true"></span><strong>그린</strong><small data-stock>재고 확인</small>
+              </button>
+              <button type="button" class="color-card" data-color="옐로우" style="--dot:#ffd23a; --dot-glow:rgba(255,210,58,.6);">
+                <span class="dot" aria-hidden="true"></span><strong>옐로우</strong><small data-stock>재고 확인</small>
+              </button>
+            </div>
+
+            <div class="step-head">
+              <span>세트 구성 선택 *</span>
+              <span class="step-sel" id="wheelPkgSelLabel">선택됨: 2개 1세트 (한 바퀴)</span>
+            </div>
+            <div class="bundle-grid">
+              <button type="button" class="bundle-card wheel-p active" data-prod="wheel" data-id="p2" data-pkg="2개 1세트 (한 바퀴)" data-unit="14900" data-list="19900" data-off="25% OFF" data-per="개당 7,450원">
+                <div class="bundle-top"><span class="bundle-tag">가볍게 시작</span><span class="bundle-price">14,900원</span></div>
+                <strong>2개 1세트 (한 바퀴)</strong>
+                <small>바퀴 한 쪽에 2개<br />쿠폰은 25,000원 이상</small>
+              </button>
+              <button type="button" class="bundle-card wheel-p duo" data-prod="wheel" data-id="p4" data-pkg="4개 세트 (앞뒤 2바퀴 + 여분)" data-unit="27900" data-list="34900" data-off="20% OFF" data-per="개당 6,975원">
+                <div class="bundle-top"><span class="bundle-tag">가장 인기</span><span class="bundle-price">27,900원</span></div>
+                <strong>4개 세트 (앞뒤 + 여분)</strong>
+                <small>앞·뒤 바퀴에 4개<br />쿠폰 적용 시 17,900원</small>
+              </button>
+              <button type="button" class="bundle-card wheel-p club" data-prod="wheel" data-id="p8" data-pkg="8개 가족 세트 (4+4)" data-unit="44900" data-list="59900" data-off="25% OFF" data-per="개당 5,613원">
+                <div class="bundle-top"><span class="bundle-tag">최대 할인</span><span class="bundle-price">44,900원</span></div>
+                <strong>8개 가족 세트 (4+4)</strong>
+                <small>가족·친구 자전거까지<br />쿠폰 적용 시 34,900원</small>
+              </button>
+            </div>
+
+            <div class="qty-bar">
+              <span style="font-size:12.5px; font-weight:700;">세트 수량 <span class="stock-note" id="wheelStockNote"></span></span>
+              <div class="qty-ctrl">
+                <button type="button" id="wheelQtyMinus" aria-label="수량 줄이기">-</button>
+                <strong id="wheelQtyVal">1</strong>
+                <button type="button" id="wheelQtyPlus" aria-label="수량 늘리기">+</button>
+              </div>
+            </div>
+
+            <div class="included-box">
+              <p>박스 기본 포함 구성 (2개 1세트 기준)</p>
+              <ul>
+                <li><span>✓</span> 네온 밸브 라이트 <b id="wheelIncludedColor">블루</b> 2개 (6cm × 1cm · 개당 9g)</li>
+                <li><span>✓</span> LR41 버튼 배터리 6개 (제품 1개당 3개, 이미 장착)</li>
+                <li><span>✓</span> 절연 필름 (빼면 바로 작동)</li>
+                <li><span>✓</span> 미국식·영국식 밸브 호환 (프랑스식은 어댑터 필요)</li>
+                <li><span>✓</span> 한글 사용 안내 카드</li>
+              </ul>
+            </div>
+
+            <a href="#checkout-section" class="cta-big cta-wheel">선택 옵션으로 주문서 작성하기</a>
+          </div>
+        </div>
+      </div><!-- /p-wheel -->
     </section>
 
     <!-- 특장점 -->
     <section class="container" id="features">
+      <div class="pane p-beam">
       <div class="sec-head">
         <div class="sec-eyebrow">WHY TURNBEAM</div>
         <h2>밤길에서 "저 사람 어디로 가지?"<br />이제 화살표로 대답합니다</h2>
@@ -983,10 +1274,52 @@
           <p>비 오는 출근길, 젖은 노면의 물튀김 정도는 문제없습니다. ABS + 실리콘 하우징으로 충격에도 강합니다.</p>
         </div>
       </div>
+      </div><!-- /p-beam features -->
+
+      <div class="pane p-wheel">
+        <div class="sec-head">
+          <div class="sec-eyebrow">WHY WHEEL NEON</div>
+          <h2>밤길에서 옆에서 오는 차가<br />내 바퀴를 먼저 봅니다</h2>
+          <p>헤드라이트는 앞만 비추고, 반사판은 빛이 닿아야 보입니다. 돌아가는 바퀴는 옆에서도 보입니다.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <img src="wheel-ring.jpg" alt="휠 네온 링 야간" />
+            <h3>달리면 켜지고, 멈추면 꺼집니다</h3>
+            <p>진동 센서가 바퀴의 움직임을 감지합니다. 스위치를 누를 일이 없고, 서 있을 때는 스스로 꺼져 배터리를 아낍니다.</p>
+          </div>
+          <div class="feature-card">
+            <img src="wheel-rain.jpg" alt="비 오는 밤 주행" />
+            <h3>비 오는 밤에도 그대로</h3>
+            <p>생활방수라 빗방울과 물튀김 정도는 문제없습니다. 다만 물에 담그거나 고압 세척기를 직접 대지는 마세요.</p>
+          </div>
+          <div class="feature-card">
+            <img src="wheel-colors.jpg" alt="네온 밸브 라이트 컬러 라인업" />
+            <h3>블루 · 레드 · 그린 · 옐로우</h3>
+            <p>자전거 색에 맞춰 고르거나, 앞뒤를 다른 색으로 섞어도 됩니다. 같은 색 4개를 한 바퀴에 몰아도 예쁩니다.</p>
+          </div>
+          <div class="feature-card">
+            <img src="wheel-tire.jpg" alt="밸브에 장착한 모습" />
+            <h3>공구 없이 10초</h3>
+            <p>기존 밸브 캡을 돌려 빼고, 라이트를 손으로 돌려 끼우면 끝입니다. 자전거를 바꿔도 그대로 옮겨 쓸 수 있습니다.</p>
+          </div>
+          <div class="feature-card">
+            <img src="wheel-adapter.jpg" alt="밸브 어댑터" />
+            <h3>미국식·영국식 밸브에 그대로</h3>
+            <p>슈레이더(미국식)와 던롭(영국식) 밸브에 바로 맞습니다. 프레스타(프랑스식)는 얇아서 어댑터를 따로 끼워야 합니다.</p>
+          </div>
+          <div class="feature-card">
+            <div class="f-ico">🔋</div>
+            <h3>LR41 배터리 3개, 교체형</h3>
+            <p>제품 하나에 버튼 배터리 3개가 들어 있고, 다 닳으면 직접 갈아 끼우면 됩니다. 켜지지 않으면 절연 필름부터 확인하세요.</p>
+          </div>
+        </div>
+      </div><!-- /p-wheel features -->
     </section>
 
     <!-- 비교표 -->
     <section class="container" id="compare">
+      <div class="pane p-beam">
       <div class="sec-head">
         <div class="sec-eyebrow">TURNBEAM VS. 일반 후미등</div>
         <h2>왜 턴빔인가요?</h2>
@@ -1003,10 +1336,29 @@
         <div class="c-row"><div><strong>IPX5 생활방수</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
         <div class="c-row"><div><strong>6가지 라이트 모드</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
       </div>
+      </div><!-- /p-beam compare -->
+
+      <div class="pane p-wheel">
+        <div class="sec-head">
+          <div class="sec-eyebrow">WHEEL NEON VS. 반사판·일반 밸브캡</div>
+          <h2>왜 휠 네온인가요?</h2>
+          <p>반사판은 빛이 정면으로 닿아야 보입니다. 휠 네온은 내가 직접 빛을 냅니다.</p>
+        </div>
+        <div class="compare-card">
+          <div class="c-row head"><div>비교 항목</div><div>Wheel Neon</div><div>반사판·일반 캡</div></div>
+          <div class="c-row"><div><strong>옆에서도 보임</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
+          <div class="c-row"><div><strong>달리면 자동 점등</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
+          <div class="c-row"><div><strong>공구 없이 장착</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
+          <div class="c-row"><div><strong>색상 선택 (4색)</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
+          <div class="c-row"><div><strong>배터리 교체 가능</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
+          <div class="c-row"><div><strong>생활방수</strong></div><div class="yes">✓</div><div class="yes">✓</div></div>
+        </div>
+      </div><!-- /p-wheel compare -->
     </section>
 
     <!-- 장착 가이드 -->
     <section class="container" id="install">
+      <div class="pane p-beam">
       <div class="sec-head">
         <div class="sec-eyebrow">SETUP IN 3 MINUTES</div>
         <h2>장착 3단계</h2>
@@ -1035,10 +1387,43 @@
           </div>
         </div>
       </div>
+      </div><!-- /p-beam install -->
+
+      <div class="pane p-wheel">
+        <div class="sec-head">
+          <div class="sec-eyebrow">SET UP IN 10 SECONDS</div>
+          <h2>장착 10초</h2>
+          <p>공구도, 설명서 읽을 일도 없습니다. 받자마자 바로 끼우세요.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <img src="wheel-install.jpg" alt="밸브 캡 풀기" />
+            <div class="step-body">
+              <h3><span class="step-num">1</span>기존 밸브 캡 빼기</h3>
+              <p>바퀴 공기 넣는 밸브에 끼워져 있는 캡을 손으로 돌려 빼둡니다. 버리지 말고 챙겨 두세요.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="wheel-tire.jpg" alt="밸브에 라이트 장착" />
+            <div class="step-body">
+              <h3><span class="step-num">2</span>라이트 돌려 끼우기</h3>
+              <p>네온 라이트를 밸브에 손으로 돌려 끼웁니다. 렌치가 필요 없고, 너무 세게 조이지 않아도 됩니다.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <img src="wheel-ring.jpg" alt="네온 링 점등 확인" />
+            <div class="step-body">
+              <h3><span class="step-num">3</span>절연 필름 빼고 달리기</h3>
+              <p>처음엔 켜지지 않는 게 정상입니다. 몸체 안 절연 필름을 빼고 바퀴를 돌리면 바로 불이 들어옵니다.</p>
+            </div>
+          </div>
+        </div>
+      </div><!-- /p-wheel install -->
     </section>
 
     <!-- 후기 -->
     <section class="container" id="reviews">
+      <div class="pane p-beam">
       <div class="sec-head">
         <div class="sec-eyebrow">VERIFIED REVIEWS · 4.8 / 5.0</div>
         <h2>실제 구매자 후기</h2>
@@ -1102,6 +1487,59 @@
           <div class="rev-meta"><strong>김*진</strong> · 2026.12.04 · 구매 인증</div>
         </div>
       </div>
+      </div><!-- /p-beam reviews -->
+
+      <div class="pane p-wheel">
+        <div class="sec-head">
+          <div class="sec-eyebrow">VERIFIED REVIEWS · 평균 4.5 / 5.0</div>
+          <h2>실제 구매자 후기</h2>
+          <p>알리익스프레스 판매 페이지에 구매자가 직접 올린 사진 후기입니다. 카드를 누르면 사진과 전체 내용이 펼쳐집니다.</p>
+        </div>
+        <div class="reviews-grid">
+          <div class="rev-card">
+            <div class="rev-top"><span class="stars">★★★★★</span><span>2개 · 포토후기</span></div>
+            <div class="rev-photos one"><img src="wheel-rev-01.jpg" alt="밤에 바퀴를 돌려본 사진" /></div>
+            <h3>밤에 진짜 바퀴가 파래져요</h3>
+            <p>처음엔 장난감인가 했는데, 밤에 끌고 나가서 한 바퀴 돌려보니 바퀴가 통째로 파랗게 휘어 보입니다. 멈추면 알아서 꺼지니까 배터리도 덜 먹을 것 같아요.</p>
+            <div class="rev-meta"><strong>김*현</strong> · 2026.11.29 · 구매 인증</div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-top"><span class="stars">★★★★★</span><span>4개 · 포토후기</span></div>
+            <div class="rev-photos one"><img src="wheel-rev-02.jpg" alt="네온 링이 그려진 바퀴" /></div>
+            <h3>골목에서 나오는 차가 서행해요</h3>
+            <p>골목에서 차가 나올 때마다 아슬아슬했는데 이거 달고 나서는 확실히 속도를 줄이더라고요. 장착은 캡 빼고 돌려 끼우면 끝, 30초도 안 걸렸습니다.</p>
+            <div class="rev-meta"><strong>이*석</strong> · 2026.12.01 · 구매 인증</div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-top"><span class="stars">★★★★☆</span><span>2개 · 포토후기</span></div>
+            <div class="rev-photos one"><img src="wheel-rev-03.jpg" alt="낮에 장착한 모습" /></div>
+            <h3>낮에는 잘 안 보이는 게 맞아요</h3>
+            <p>낮에 찍으면 이 정도예요. 원래 밤에 보라고 만든 물건이라 그렇고, 캡 자체에 색이 있어서 자전거 꾸미는 맛은 있습니다. 밤에는 확실히 밝고요.</p>
+            <div class="rev-meta"><strong>박*지</strong> · 2026.11.27 · 구매 인증</div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-top"><span class="stars">★★★★★</span><span>4개 · 포토후기</span></div>
+            <div class="rev-photos one"><img src="wheel-rev-04.jpg" alt="어두운 곳에서 켜본 사진" /></div>
+            <h3>손에 들고 찍어봤습니다</h3>
+            <p>불 끄고 찍은 사진인데 실제로도 이 정도 나와요. 보정한 것도 아니고 그냥 이 색 그대로입니다. 형광 초록이라 밤에 눈에 확 들어옵니다.</p>
+            <div class="rev-meta"><strong>정*우</strong> · 2026.12.02 · 구매 인증</div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-top"><span class="stars">★★★★★</span><span>2개 · 포토후기</span></div>
+            <div class="rev-photos one"><img src="wheel-rev-05.jpg" alt="포장을 열어본 사진" /></div>
+            <h3>포장은 소박한데 구성은 다 있어요</h3>
+            <p>비닐 파우치에 2개 들어 있고 배터리도 이미 끼워져 와요. 처음에 안 켜져서 불량인 줄 알았는데 절연 필름이 안 빠져 있었더라고요. 그거 빼니까 바로 들어옵니다.</p>
+            <div class="rev-meta"><strong>최*나</strong> · 2026.11.30 · 구매 인증</div>
+          </div>
+          <div class="rev-card">
+            <div class="rev-top"><span class="stars">★★★★☆</span><span>2개 · 포토후기</span></div>
+            <div class="rev-photos one"><img src="wheel-rev-06.jpg" alt="밸브에 장착한 모습" /></div>
+            <h3>프레스타 밸브엔 안 맞아요</h3>
+            <p>제 로드바이크는 프레스타라서 그냥은 안 들어가고 어댑터를 따로 사야 했습니다. MTB랑 생활자전거는 바로 맞아요. 프레스타 쓰시는 분은 미리 확인하세요.</p>
+            <div class="rev-meta"><strong>한*수</strong> · 2026.12.03 · 구매 인증</div>
+          </div>
+        </div>
+      </div><!-- /p-wheel reviews -->
     </section>
 
     <!-- 주문서 -->
@@ -1160,8 +1598,9 @@
         <div class="summary-card">
           <h3 style="font-size:16px; font-weight:900; margin-bottom:12px;">최종 주문 내역</h3>
           <div style="background:#07080c; border:1px solid var(--line-2); border-radius:12px; padding:12px;">
-            <strong style="font-size:13.5px; display:block;">TurnBeam™ 자전거 방향지시등</strong>
+            <strong id="sumProdName" style="font-size:13.5px; display:block;">TurnBeam™ 자전거 레이저 방향지시등</strong>
             <div id="sumOptionText" style="font-size:12px; color:var(--muted); margin-top:3px;">기본 단품 1세트 × 1</div>
+            <div id="sumColorRow" style="display:none; font-size:12px; color:var(--muted); margin-top:2px;">색상: <b id="sumColorText" style="color:var(--ink-2);">블루</b></div>
             <div id="sumUnitText" style="font-size:15px; font-weight:900; margin-top:6px; color:var(--amber);">45,900원</div>
           </div>
 
@@ -1192,6 +1631,7 @@
 
     <!-- FAQ -->
     <section class="container" id="faq">
+      <div class="pane p-beam">
       <div class="sec-head">
         <div class="sec-eyebrow">FAQ</div>
         <h2>자주 묻는 질문</h2>
@@ -1221,7 +1661,45 @@
           <button type="button" class="faq-q">파손되거나 안 될 때는요? <span class="faq-plus">+</span></button>
           <div class="faq-a">수령 후 7일 이내에 제품 사진을 @turnbeamkr DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다. 해외 발주 전에는 전액 취소도 가능합니다.</div>
         </div>
-      </div>
+      </div><!-- /faq-list -->
+      </div><!-- /p-beam faq -->
+
+      <div class="pane p-wheel">
+        <div class="sec-head">
+          <div class="sec-eyebrow">FAQ</div>
+          <h2>자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q">프레스타(프랑스식) 밸브에도 맞나요? <span class="faq-plus">+</span></button>
+            <div class="faq-a">미국식(슈레이더)과 영국식(던롭) 밸브에는 그대로 맞습니다. 프레스타(프랑스식)는 밸브가 얇아서 그대로는 끼워지지 않고, 프레스타→슈레이더 어댑터를 끼운 뒤 장착해야 합니다. 로드바이크를 쓰신다면 어댑터를 함께 준비해 주세요.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">배터리는 얼마나 가나요? <span class="faq-plus">+</span></button>
+            <div class="faq-a">제품 하나에 LR41 버튼 배터리 3개가 들어 있습니다. 한 번에 오래 켜 두기보다 달릴 때만 켜지는 방식이라, 매일 30분~1시간 정도 탄다면 몇 달은 쓰는 정도입니다. 다 닳으면 동네 문구점이나 다이소에서 LR41을 구해 직접 갈아 끼울 수 있습니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">처음 받았는데 불이 안 들어와요. <span class="faq-plus">+</span></button>
+            <div class="faq-a">정상입니다. 배터리가 닳지 않도록 몸체 안에 절연 필름이 끼워져 있습니다. 몸체를 열어 필름을 빼고 다시 닫은 뒤 바퀴를 돌려 보세요. 그래도 안 들어오면 @turnbeamkr DM으로 연락 주시면 교환해 드립니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">멈춰 있을 때는 꺼지나요? <span class="faq-plus">+</span></button>
+            <div class="faq-a">네. 진동 센서 방식이라 바퀴가 돌 때만 점등되고, 멈추면 잠시 뒤 꺼집니다. 자전거를 세워 두고 잊어도 배터리가 계속 나가지 않습니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">자동차나 오토바이에도 쓸 수 있나요? <span class="faq-plus">+</span></button>
+            <div class="faq-a">됩니다. 슈레이더 밸브를 쓰는 자동차·오토바이·전동킥보드에도 장착할 수 있습니다. 다만 고속으로 달리면 링이 흐리게 보이니, 자전거처럼 천천히 달리는 쪽에서 가장 예쁘게 보입니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">비 오는 날에도 써도 되나요? <span class="faq-plus">+</span></button>
+            <div class="faq-a">생활방수라 빗방울과 노면의 물튀김 정도는 괜찮습니다. 다만 물에 담그거나 고압 세척기를 직접 대는 것은 피해 주세요. 장기간 보관하실 때는 밸브에서 빼 두시는 편이 좋습니다.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">배송은 얼마나 걸리나요? <span class="faq-plus">+</span></button>
+            <div class="faq-a">해외 직구 상품으로 입금 확인 후 영업일 기준 평균 7~14일 소요됩니다. 통관 및 현지 택배 사정에 따라 달라질 수 있으며, 개인통관고유부호가 정확해야 통관이 지연되지 않습니다.</div>
+          </div>
+        </div>
+      </div><!-- /p-wheel faq -->
     </section>
   </main>
 
@@ -1295,13 +1773,65 @@
   </div>
 
   <script>
-    let state = {
-      pkg: '기본 단품 1세트',
-      unitPrice: 45900,
-      listPrice: 55900,
-      qty: 1,
-      couponApplied: false
+    // ══════════════════════════════════════════════════════════
+    //  상품 정의 · 재고 · 상태
+    //  · 아래 WHEEL_STOCK 값만 바꾸면 화면의 '매진' 표시가 따라 바뀝니다.
+    // ══════════════════════════════════════════════════════════
+    const COUPON_CODE = '크리스마스2026';
+    const COUPON_AMOUNT = 10000;
+    const COUPON_MIN = 25000;
+
+    // 휠 네온 라이트 옵션별 재고 — 알리익스프레스 소싱 링크 A 실시간 확인값 (2026-12-05 22:44 KST)
+    // inStock:false → 그 색상·세트 버튼이 자동으로 '매진'으로 바뀌고 주문이 막힙니다.
+    // stock = 지금 주문 가능한 세트 수 (링크 B에서 품절인 옵션은 아래 주석 참고)
+    const WHEEL_STOCK = {
+      '블루':   { p2: { inStock: true, stock: 10 },   p4: { inStock: true, stock: 17 }, p8: { inStock: true, stock: 8 } },
+      '레드':   { p2: { inStock: true, stock: 10 },   p4: { inStock: true, stock: 15 }, p8: { inStock: true, stock: 7 } },
+      '그린':   { p2: { inStock: true, stock: 2 },    p4: { inStock: true, stock: 12 }, p8: { inStock: true, stock: 6 } },
+      '옐로우': { p2: { inStock: true, stock: 6012 }, p4: { inStock: true, stock: 5826 }, p8: { inStock: true, stock: 2913 } }
     };
+    // 링크 B(3256805786864484)는 2개 옐로우 · 4개 옐로우 · 2개 그린이 품절 → 주문은 링크 A에서 넣습니다.
+
+    const PRODUCTS = {
+      beam: {
+        key: 'beam', prefix: 'TB', hasColor: false,
+        name: 'TurnBeam™ 자전거 레이저 방향지시등',
+        orderName: 'TurnBeam 레이저 방향지시등',
+        packs: [
+          { id: 'b1', label: '기본 단품 1세트', price: 45900, list: 55900, off: '18% OFF', per: '개당 45,900원' },
+          { id: 'b2', label: '1+1 듀오 세트 (2세트)', price: 82600, list: 111800, off: '26% OFF', per: '개당 41,300원' },
+          { id: 'b3', label: '동호회 3개 세트 (3세트)', price: 115000, list: 167700, off: '31% OFF', per: '개당 38,333원' }
+        ]
+      },
+      wheel: {
+        key: 'wheel', prefix: 'TW', hasColor: true,
+        name: 'TurnBeam™ 휠 네온 밸브 라이트',
+        orderName: 'TurnBeam 휠 네온 라이트',
+        colors: ['블루', '레드', '그린', '옐로우'],
+        packs: [
+          { id: 'p2', label: '2개 1세트 (한 바퀴)', price: 14900, list: 19900, off: '25% OFF', per: '개당 7,450원' },
+          { id: 'p4', label: '4개 세트 (앞뒤 2바퀴 + 여분)', price: 27900, list: 34900, off: '20% OFF', per: '개당 6,975원' },
+          { id: 'p8', label: '8개 가족 세트 (4+4)', price: 44900, list: 59900, off: '25% OFF', per: '개당 5,613원' }
+        ]
+      }
+    };
+
+    let state = { product: 'beam', packId: 'b1', color: null, qty: 1, couponApplied: false };
+
+    function cur() { return PRODUCTS[state.product]; }
+    function curPack() { const p = cur(); return p.packs.find((x) => x.id === state.packId) || p.packs[0]; }
+    function stockOf(color, packId) {
+      const row = WHEEL_STOCK[color];
+      return (row && row[packId]) ? row[packId] : { inStock: true, stock: 0 };
+    }
+    function maxQty() {
+      if (!cur().hasColor) return 99;
+      const s = stockOf(state.color, state.packId);
+      return Math.max(1, Math.min(99, s.stock || 1));
+    }
+    function isSoldOut() {
+      return cur().hasColor && !stockOf(state.color, state.packId).inStock;
+    }
 
     // ── 주문 영수증(주문확인서) ────────────────────────
     const TB_STORE = {
@@ -1319,7 +1849,7 @@
       const d = date || new Date();
       const stamp = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
       const rand = String(Math.floor(Math.random() * 9000) + 1000);
-      return `TB-${stamp}-${rand}`;
+      return `${cur().prefix}-${stamp}-${rand}`;
     }
     function formatDateTime(d) {
       return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
@@ -1351,7 +1881,8 @@
             </div>
             <div class="receipt-sec">
               <h5>주문 상품</h5>
-              <div class="receipt-row"><span>상품</span><span>${TB_STORE.product}</span></div>
+              <div class="receipt-row"><span>상품</span><span>${escapeHtml(o.product)}</span></div>
+              ${o.color ? `<div class="receipt-row"><span>색상</span><span>${escapeHtml(o.color)}</span></div>` : ''}
               <div class="receipt-row"><span>옵션</span><span>${escapeHtml(o.pkg)}</span></div>
               <div class="receipt-row"><span>수량</span><span>${o.qty}세트</span></div>
             </div>
@@ -1496,8 +2027,8 @@
       blockRow('배송지', `(우) ${o.zip}  ${o.address}`);
 
       section('주문 상품');
-      kv('상품', 'TurnBeam™ 자전거 방향지시등');
-      blockRow('옵션', `${o.pkg} × ${o.qty}세트`);
+      kv('상품', o.product);
+      blockRow('옵션', `${o.color ? o.color + ' · ' : ''}${o.pkg} × ${o.qty}세트`);
 
       section('결제 금액');
       kv('상품 금액', won(o.subTotal));
@@ -1645,77 +2176,253 @@
     document.getElementById('saveReceiptBtn').addEventListener('click', saveReceiptImage);
 
     function updateSummary() {
-      const sub = state.unitPrice * state.qty;
-      const disc = state.couponApplied ? 10000 : 0;
+      const p = cur();
+      const pack = curPack();
+      const sub = pack.price * state.qty;
+      const eligible = sub >= COUPON_MIN;
+      const disc = (state.couponApplied && eligible) ? COUPON_AMOUNT : 0;
       const total = Math.max(0, sub - disc);
-      const saved = state.listPrice * state.qty - total;
+      const saved = pack.list * state.qty - total;
 
-      document.getElementById('sumOptionText').textContent = `${state.pkg} × ${state.qty}`;
+      document.getElementById('sumProdName').textContent = p.name;
+      document.getElementById('sumOptionText').textContent = `${pack.label} × ${state.qty}`;
+      const colorRow = document.getElementById('sumColorRow');
+      if (state.color) {
+        colorRow.style.display = 'flex';
+        document.getElementById('sumColorText').textContent = state.color;
+      } else {
+        colorRow.style.display = 'none';
+      }
       document.getElementById('sumUnitText').textContent = `${sub.toLocaleString()}원`;
       document.getElementById('subTotalText').textContent = `${sub.toLocaleString()}원`;
       document.getElementById('saveText').textContent = `${Math.max(0, saved).toLocaleString()}원`;
-      document.getElementById('discountRow').style.display = state.couponApplied ? 'flex' : 'none';
+      document.getElementById('discountRow').style.display = disc ? 'flex' : 'none';
       document.getElementById('finalTotalText').textContent = `${total.toLocaleString()}원`;
       return total;
     }
 
-    // 갤러리 썸네일
+    // 색상별 재고 표시 · 매진 처리
+    function updateWheelStockUI() {
+      if (!cur().hasColor) return;
+      document.querySelectorAll('#colorGrid .color-card').forEach((card) => {
+        const s = stockOf(card.dataset.color, state.packId);
+        const small = card.querySelector('[data-stock]');
+        const sold = !s.inStock;
+        card.classList.toggle('sold', sold);
+        card.setAttribute('aria-disabled', sold ? 'true' : 'false');
+        if (sold) {
+          small.textContent = '매진';
+          small.style.color = '#ff9b9b';
+        } else if (s.stock <= 20) {
+          small.textContent = `잔여 ${s.stock}세트`;
+          small.style.color = '#ffb4a8';
+        } else {
+          small.textContent = '재고 충분';
+          small.style.color = '';
+        }
+        let tag = card.querySelector('.sold-tag');
+        if (sold && !tag) {
+          tag = document.createElement('span');
+          tag.className = 'sold-tag';
+          tag.textContent = '매진';
+          card.appendChild(tag);
+        } else if (!sold && tag) {
+          tag.remove();
+        }
+      });
+      document.querySelectorAll('.bundle-card[data-prod="wheel"]').forEach((card) => {
+        const s = stockOf(state.color, card.dataset.id);
+        const sold = !s.inStock;
+        card.classList.toggle('sold', sold);
+        card.setAttribute('aria-disabled', sold ? 'true' : 'false');
+        let tag = card.querySelector('.sold-tag');
+        if (sold && !tag) {
+          tag = document.createElement('span');
+          tag.className = 'sold-tag';
+          tag.textContent = '매진';
+          card.appendChild(tag);
+        } else if (!sold && tag) {
+          tag.remove();
+        }
+      });
+      const s = stockOf(state.color, state.packId);
+      const note = document.getElementById('wheelStockNote');
+      note.className = 'stock-note' + (s.stock > 20 ? ' ok' : '');
+      note.textContent = s.inStock
+        ? (s.stock <= 20 ? `· ${state.color} 잔여 ${s.stock}세트` : `· ${state.color} 재고 충분`)
+        : `· ${state.color} 매진`;
+    }
+
+    function renderAll() {
+      const p = cur();
+      const pack = curPack();
+      // 금액이 최소 구매 조건 아래로 내려가면 쿠폰 자동 해제
+      if (state.couponApplied && pack.price * state.qty < COUPON_MIN) {
+        state.couponApplied = false;
+        const msgEl = document.getElementById('couponMsg');
+        if (msgEl) {
+          msgEl.style.color = '#ffb4a8';
+          msgEl.textContent = '주문 금액이 25,000원 미만이라 쿠폰이 해제되었습니다.';
+        }
+      }
+      if (state.product === 'beam') {
+        document.getElementById('pkgSelLabel').textContent = `선택됨: ${pack.label}`;
+        document.getElementById('offBadge').textContent = pack.off;
+        document.getElementById('priceMain').textContent = won(pack.price);
+        document.getElementById('priceOld').textContent = won(pack.list);
+        document.getElementById('couponPrice').textContent = won(Math.max(0, pack.price - COUPON_AMOUNT));
+        document.getElementById('qtyVal').textContent = state.qty;
+      } else {
+        document.getElementById('wheelPkgSelLabel').textContent = `선택됨: ${pack.label}`;
+        document.getElementById('wheelOffBadge').textContent = pack.off;
+        document.getElementById('wheelPriceMain').textContent = won(pack.price);
+        document.getElementById('wheelPriceOld').textContent = won(pack.list);
+        const phrase = document.getElementById('wheelCouponPhrase');
+        if (pack.price >= COUPON_MIN) {
+          phrase.innerHTML = `적용 시 <b>${won(pack.price - COUPON_AMOUNT)}</b>에 구매 가능!`;
+        } else {
+          phrase.innerHTML = `· 25,000원 이상 구매 시 10,000원 할인 <span style="opacity:.8;">(2개 단품은 해당 없음)</span>`;
+        }
+        document.getElementById('colorSelLabel').textContent = `선택됨: ${state.color}`;
+        document.getElementById('wheelQtyVal').textContent = state.qty;
+        document.getElementById('wheelIncludedColor').textContent = state.color;
+        updateWheelStockUI();
+      }
+      const sold = isSoldOut();
+      const submitBtn = document.querySelector('#orderForm button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = !!sold;
+        submitBtn.style.opacity = sold ? '0.45' : '';
+        submitBtn.textContent = sold ? '선택한 옵션이 매진되었습니다' : '결제하기 (주문 완료)';
+      }
+      updateSummary();
+      syncFloatingBar();
+    }
+
+    function selectProduct(key) {
+      const p = PRODUCTS[key];
+      if (!p) return;
+      state.product = key;
+      state.packId = p.packs[0].id;
+      state.color = p.hasColor ? p.colors[0] : null;
+      state.qty = 1;
+      document.body.dataset.product = key;
+      document.querySelectorAll('.prod-tab').forEach((b) => {
+        b.setAttribute('aria-selected', String(b.dataset.product === key));
+      });
+      const pane = document.querySelector('.pane.p-' + key);
+      if (pane) {
+        pane.querySelectorAll('.bundle-card').forEach((c) => c.classList.toggle('active', c.dataset.id === state.packId));
+        pane.querySelectorAll('#colorGrid .color-card').forEach((c) => c.classList.toggle('active', c.dataset.color === state.color));
+        const mainImg = pane.querySelector('.img-stage img');
+        const firstThumb = pane.querySelector('.thumb');
+        if (mainImg && firstThumb) {
+          const firstImg = firstThumb.querySelector('img');
+          if (firstImg) mainImg.src = firstImg.src;
+          pane.querySelectorAll('.thumb').forEach((b) => b.classList.toggle('active', b === firstThumb));
+        }
+      }
+      renderAll();
+    }
+
+    // ── 상품 탭 전환
+    document.querySelectorAll('.prod-tab').forEach((tab) => {
+      tab.addEventListener('click', () => selectProduct(tab.dataset.product));
+    });
+
+    // ── 갤러리 썸네일 (상품별)
     document.querySelectorAll('.thumb').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('active'));
+        const pane = btn.closest('.pane');
+        if (!pane) return;
+        pane.querySelectorAll('.thumb').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        document.getElementById('mainImg').src = btn.dataset.img;
+        const stage = pane.querySelector('.img-stage img');
+        const thumbImg = btn.querySelector('img');
+        if (stage && thumbImg) stage.src = thumbImg.src;
       });
     });
 
-    // 세트 구성 선택
+    // ── 세트 구성 선택
     document.querySelectorAll('.bundle-card').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.bundle-card').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.pkg = btn.dataset.pkg;
-        state.unitPrice = Number(btn.dataset.unit);
-        state.listPrice = Number(btn.dataset.list);
-        document.getElementById('pkgSelLabel').textContent = `선택됨: ${state.pkg}`;
-        document.getElementById('offBadge').textContent = btn.dataset.off;
-        document.getElementById('priceMain').textContent = won(state.unitPrice);
-        document.getElementById('priceOld').textContent = won(state.listPrice);
-        document.getElementById('couponPrice').textContent = won(Math.max(0, state.unitPrice - 10000));
-        updateSummary();
+        if (btn.dataset.prod !== state.product) return;
+        const p = cur();
+        const pack = p.packs.find((x) => x.id === btn.dataset.id);
+        if (!pack) return;
+        if (p.hasColor && !stockOf(state.color, pack.id).inStock) return;
+        state.packId = pack.id;
+        state.qty = Math.min(state.qty, maxQty());
+        const pane = btn.closest('.pane');
+        if (pane) pane.querySelectorAll('.bundle-card').forEach((b) => b.classList.toggle('active', b === btn));
+        renderAll();
       });
     });
 
-    document.getElementById('qtyMinus').addEventListener('click', () => {
-      if (state.qty > 1) {
-        state.qty -= 1;
-        document.getElementById('qtyVal').textContent = state.qty;
-        updateSummary();
-      }
-    });
-    document.getElementById('qtyPlus').addEventListener('click', () => {
-      state.qty += 1;
-      document.getElementById('qtyVal').textContent = state.qty;
-      updateSummary();
+    // ── 색상 선택
+    document.querySelectorAll('#colorGrid .color-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const color = btn.dataset.color;
+        const s = stockOf(color, state.packId);
+        if (!s.inStock) {
+          // 이 세트에서는 품절 → 같은 색의 다른 세트로 자동 전환
+          const alt = cur().packs.find((pk) => stockOf(color, pk.id).inStock);
+          if (!alt) return;
+          state.packId = alt.id;
+        }
+        state.color = color;
+        state.qty = Math.min(state.qty, maxQty());
+        document.querySelectorAll('#colorGrid .color-card').forEach((b) => b.classList.toggle('active', b.dataset.color === color));
+        const pane = btn.closest('.pane');
+        if (pane) pane.querySelectorAll('.bundle-card').forEach((b) => b.classList.toggle('active', b.dataset.id === state.packId));
+        renderAll();
+      });
     });
 
+    // ── 수량
+    function setQty(delta) {
+      const next = state.qty + delta;
+      if (next < 1) return;
+      if (next > maxQty()) return;
+      state.qty = next;
+      if (state.product !== 'beam' && state.couponApplied && curPack().price * state.qty < COUPON_MIN) {
+        state.couponApplied = false;
+        const msg = document.getElementById('couponMsg');
+        msg.style.color = '#ffb4a8';
+        msg.textContent = '쿠폰은 25,000원 이상 구매 시 사용할 수 있어요.';
+      }
+      renderAll();
+    }
+    document.getElementById('qtyMinus').addEventListener('click', () => setQty(-1));
+    document.getElementById('qtyPlus').addEventListener('click', () => setQty(1));
+    document.getElementById('wheelQtyMinus').addEventListener('click', () => setQty(-1));
+    document.getElementById('wheelQtyPlus').addEventListener('click', () => setQty(1));
+
     document.getElementById('fillCouponBtn').addEventListener('click', () => {
-      document.getElementById('couponInput').value = '크리스마스2026';
+      document.getElementById('couponInput').value = COUPON_CODE;
       document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' });
     });
 
     document.getElementById('applyCouponBtn').addEventListener('click', () => {
       const code = document.getElementById('couponInput').value.trim();
       const msg = document.getElementById('couponMsg');
-      if (code === '크리스마스2026') {
-        state.couponApplied = true;
-        msg.style.color = '#4ade80';
-        msg.textContent = '쿠폰이 적용되었습니다! (-10,000원 할인)';
+      const sub = curPack().price * state.qty;
+      if (code === COUPON_CODE) {
+        if (sub < COUPON_MIN) {
+          state.couponApplied = false;
+          msg.style.color = '#ffb4a8';
+          msg.textContent = `쿠폰은 25,000원 이상 구매 시 사용할 수 있어요. (지금 주문 금액 ${won(sub)})`;
+        } else {
+          state.couponApplied = true;
+          msg.style.color = '#4ade80';
+          msg.textContent = `쿠폰이 적용되었습니다! (-${won(COUPON_AMOUNT)} 할인)`;
+        }
       } else {
         state.couponApplied = false;
         msg.style.color = '#ff6b60';
         msg.textContent = '유효한 쿠폰 코드가 아닙니다. (크리스마스2026 전용)';
       }
-      updateSummary();
+      renderAll();
     });
 
     document.getElementById('sameNameBtn').addEventListener('click', () => {
@@ -1760,9 +2467,16 @@
 
     document.getElementById('orderForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (isSoldOut()) {
+        const msg = document.getElementById('couponMsg');
+        msg.style.color = '#ffb4a8';
+        msg.textContent = '선택한 색상·세트가 매진되었습니다. 다른 옵션을 골라 주세요.';
+        return;
+      }
+      const pack = curPack();
       const total = updateSummary();
-      const subTotal = state.unitPrice * state.qty;
-      const discount = state.couponApplied ? Math.min(10000, subTotal) : 0;
+      const subTotal = pack.price * state.qty;
+      const discount = (state.couponApplied && subTotal >= COUPON_MIN) ? Math.min(COUPON_AMOUNT, subTotal) : 0;
       const now = new Date();
       const addr1 = document.getElementById('oAddr1').value.trim();
       const addr2 = document.getElementById('oAddr2').value.trim();
@@ -1778,13 +2492,14 @@
         address: `${addr1} ${addr2}`.trim(),
         memo: document.getElementById('oMemoSelect').value,
         depositor: document.getElementById('oDepositor').value.trim(),
-        product: 'TurnBeam 자전거 방향지시등',
-        pkg: state.pkg,
+        product: cur().orderName,
+        color: state.color,
+        pkg: pack.label,
         qty: state.qty,
-        unitPrice: state.unitPrice,
+        unitPrice: pack.price,
         subTotal,
         discount,
-        coupon: state.couponApplied ? '크리스마스2026' : null,
+        coupon: (state.couponApplied && subTotal >= COUPON_MIN) ? COUPON_CODE : null,
         total
       };
       lastOrder = order;
@@ -1796,25 +2511,27 @@
       sendOrderNotification(order);
     });
 
-    updateSummary();
-
     // 플로팅 바: 선택 옵션·가격 동기화 + 주문서 영역 도달 시 자동 숨김
     const floatingBar = document.getElementById('floatingBar');
     const floatingOptText = document.getElementById('floatingOptText');
     const floatingPriceText = document.getElementById('floatingPriceText');
     function syncFloatingBar() {
-      const subTotal = state.unitPrice * state.qty;
-      const total = Math.max(0, subTotal - (state.couponApplied ? 10000 : 0));
-      floatingOptText.textContent = `${state.pkg} × ${state.qty}`;
-      if (state.couponApplied) {
+      const pack = curPack();
+      const subTotal = pack.price * state.qty;
+      const eligible = subTotal >= COUPON_MIN;
+      const total = Math.max(0, subTotal - ((state.couponApplied && eligible) ? COUPON_AMOUNT : 0));
+      floatingOptText.textContent = (state.color ? `${state.color} · ` : '') + `${pack.label} × ${state.qty}`;
+      if (state.couponApplied && eligible) {
         floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>쿠폰 적용됨</small>`;
+      } else if (eligible) {
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>코드 적용 시 ${Math.max(0, total - COUPON_AMOUNT).toLocaleString()}원</small>`;
       } else {
-        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>코드 적용 시 ${Math.max(0, total - 10000).toLocaleString()}원</small>`;
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>25,000원 이상 쿠폰</small>`;
       }
     }
     syncFloatingBar();
     document.addEventListener('click', (e) => {
-      if (e.target.closest('.bundle-card, #qtyMinus, #qtyPlus, #applyCouponBtn, #fillCouponBtn')) {
+      if (e.target.closest('.bundle-card, #qtyMinus, #qtyPlus, #wheelQtyMinus, #wheelQtyPlus, #applyCouponBtn, #fillCouponBtn, .color-card, .prod-tab')) {
         setTimeout(syncFloatingBar, 0);
       }
     });
@@ -1937,7 +2654,11 @@
         { region: '대전', name: '윤**', item: '1+1 듀오 세트', particle: '를', time: '21분 전' },
         { region: '수원', name: '강**', item: '기본 단품', particle: '을', time: '26분 전' },
         { region: '청주', name: '조**', item: '동호회 3개 세트', particle: '를', time: '31분 전' },
-        { region: '제주', name: '오**', item: '기본 단품', particle: '을', time: '38분 전' }
+        { region: '제주', name: '오**', item: '기본 단품', particle: '을', time: '38분 전' },
+        { region: '서울', name: '임**', item: '휠 네온 블루 4개 세트', particle: '를', time: '3분 전' },
+        { region: '경기', name: '신**', item: '휠 네온 그린 2개 세트', particle: '를', time: '7분 전' },
+        { region: '부산', name: '배**', item: '휠 네온 레드 8개 세트', particle: '를', time: '11분 전' },
+        { region: '대전', name: '문**', item: '휠 네온 옐로우 4개 세트', particle: '를', time: '19분 전' }
       ];
 
       const rand = (min, max) => min + Math.random() * (max - min);
@@ -2000,6 +2721,44 @@
 
       // 페이지 진입 3~4초 뒤 첫 알림
       schedule(rand(3200, 4000));
+    })();
+
+    // 최초 화면 그리기 (모든 const 초기화가 끝난 뒤)
+    renderAll();
+
+    // 영수증 미리보기(검수용): 주소 끝에 ?preview=receipt 를 붙이면 샘플 주문으로 주문확인서만 그립니다.
+    // 실제 주문 접수(구글 폼 전송)는 하지 않습니다.
+    (function receiptPreview() {
+      let want = '';
+      try { want = new URLSearchParams(location.search).get('preview') || ''; } catch (e) { want = ''; }
+      if (want !== 'receipt') return;
+      selectProduct('wheel');
+      const pack = curPack();
+      const sample = {
+        store: 'turnbeam',
+        orderNo: makeOrderNo(new Date()),
+        orderedAt: new Date().toISOString(),
+        orderedAtLabel: formatDateTime(new Date()),
+        name: '홍길동',
+        phone: '010-0000-0000',
+        pccc: 'P123456789012',
+        zip: '52300',
+        address: '경상남도 하동군 옥종면 예시로 1',
+        memo: '문 앞에 놓아주세요.',
+        depositor: '홍길동',
+        product: cur().orderName,
+        color: state.color,
+        pkg: pack.label,
+        qty: 1,
+        unitPrice: pack.price,
+        subTotal: pack.price,
+        discount: 0,
+        coupon: null,
+        total: pack.price
+      };
+      lastOrder = sample;
+      renderReceipt(sample);
+      openBankModal(true, sample.total);
     })();
   </script>
 </body>
