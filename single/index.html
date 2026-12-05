@@ -614,6 +614,48 @@
     }
     .floating-cta:hover { background: #38bdf8; }
 
+    /* 푸터 약관 링크 & 모달 */
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-links button:hover { color: var(--ink); }
+    .policy-body {
+      text-align: left;
+      max-height: 56vh;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .policy-body h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 12px 0 4px;
+    }
+    .policy-body h4:first-child { margin-top: 0; }
+    .policy-body p { margin-bottom: 6px; }
+
     /* 하단 주문 & 계좌결제 섹션 */
     .checkout-grid {
       display: grid;
@@ -1134,8 +1176,22 @@
   </main>
 
   <footer>
+    <div class="footer-links">
+      <button type="button" data-policy="terms">이용약관</button>
+      <button type="button" data-policy="privacy">개인정보처리방침</button>
+      <button type="button" data-policy="refund">교환 · 환불 안내</button>
+    </div>
     <p>© 2026 Water Crash™ (WC) 공식 한국 스토어. All rights reserved.</p>
   </footer>
+
+  <!-- 약관/안내 모달 -->
+  <div class="modal-backdrop" id="policyModal">
+    <div class="modal-box" style="max-width:460px;">
+      <h3 id="policyTitle" style="font-size:18px; font-weight:900;">이용약관</h3>
+      <div class="policy-body" id="policyBody"></div>
+      <button type="button" id="closePolicyBtn" style="margin-top:14px; width:100%; height:44px; border:none; border-radius:12px; background:var(--black); color:var(--white); font-weight:800; cursor:pointer;">확인</button>
+    </div>
+  </div>
 
   <!-- 하단 플로팅 구매 바 -->
   <div class="floating-bar" id="floatingBar">
@@ -1338,6 +1394,61 @@
         floatingBar.classList.toggle('hidden', entries[0].isIntersecting);
       }, { threshold: 0.15 }).observe(checkoutEl);
     }
+
+    // 푸터 약관 모달
+    const POLICIES = {
+      terms: {
+        title: '📜 이용약관',
+        html: `
+          <h4>1. 운영 주체</h4>
+          <p>Water Crash™ (WC) 공식 한국 스토어 (문의: 인스타그램 @watercrash_store DM)</p>
+          <h4>2. 주문 및 결제</h4>
+          <p>주문 접수 후 안내되는 계좌로 입금이 확인되면 순차적으로 해외 발주가 진행됩니다. 입금자명이 주문서와 다를 경우 확인이 지연될 수 있습니다.</p>
+          <h4>3. 배송 기간</h4>
+          <p>해외 직구 발송 상품으로 입금 확인 후 영업일 기준 평균 7~14일 정도 소요되며, 통관 및 현지 택배 사정에 따라 변동될 수 있습니다.</p>
+        `
+      },
+      privacy: {
+        title: '🔒 개인정보처리방침',
+        html: `
+          <h4>1. 수집 항목</h4>
+          <p>수령인 성함, 연락처, 배송지 주소, 개인통관고유부호, 입금자명</p>
+          <h4>2. 이용 목적</h4>
+          <p>상품 주문 접수, 해외 배송 및 국내 통관 처리, 배송·교환 관련 고객 안내</p>
+          <h4>3. 보관 및 파기</h4>
+          <p>배송 및 CS 처리가 완료된 후 관련 법령에 따른 보관 기간이 지나면 지체 없이 파기합니다. (제3자 마케팅 제공 없음)</p>
+        `
+      },
+      refund: {
+        title: '📦 교환 · 환불 안내',
+        html: `
+          <h4>1. 파손 및 오배송</h4>
+          <p>배송 중 파손 또는 초기 불량·오배송 시 수령 후 7일 이내에 제품 사진을 @watercrash_store DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다.</p>
+          <h4>2. 주문 취소 및 단순 변심</h4>
+          <p>해외 발주 진행 전에는 전액 취소가 가능하며, 해외 출고 이후 단순 변심에 의한 반품·교환 시에는 왕복 국제 배송비가 발생할 수 있습니다.</p>
+          <h4>3. 반품 제한</h4>
+          <p>상품 포장 훼손 또는 사용 흔적이 있는 경우 단순 변심 반품이 어렵습니다.</p>
+        `
+      }
+    };
+    const policyModal = document.getElementById('policyModal');
+    const policyTitle = document.getElementById('policyTitle');
+    const policyBody = document.getElementById('policyBody');
+    document.querySelectorAll('.footer-links button[data-policy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = POLICIES[btn.dataset.policy];
+        if (!p) return;
+        policyTitle.textContent = p.title;
+        policyBody.innerHTML = p.html;
+        policyModal.classList.add('open');
+      });
+    });
+    document.getElementById('closePolicyBtn').addEventListener('click', () => {
+      policyModal.classList.remove('open');
+    });
+    policyModal.addEventListener('click', (e) => {
+      if (e.target === policyModal) policyModal.classList.remove('open');
+    });
 
     // 후기 카드: 기본은 별점 + 이름만 보이고 클릭 시 상세 내용·사진 펼침
     document.querySelectorAll('.rev-card').forEach((card) => {
