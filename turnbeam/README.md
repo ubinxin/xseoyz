@@ -4,4 +4,4 @@
 
 - 라이브: https://turnbeam-kr.vercel.app
 - GitHub Pages: https://ubinxin.github.io/turnbeam/
-- 주문 문의: 인스타그램 @turnbeam_kr
+- 주문 문의: 인스타그램 @turnbeamkr
