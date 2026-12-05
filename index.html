@@ -317,9 +317,12 @@
 
     .color-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .color-grid { grid-template-columns: 1fr 1fr; }
     }
     .select-card {
       background: var(--white);
@@ -770,11 +773,39 @@
           <div class="color-grid">
             <button type="button" class="select-card active" data-color="블랙 (Black)" data-img="prod-black.jpg">
               <span class="swatch" style="background:#18181b;"></span>
-              <span><strong>블랙 (Black)</strong><small>매트 아노다이징 블랙</small></span>
+              <span><strong>블랙 (Black)</strong><small>매트 블랙</small></span>
             </button>
-            <button type="button" class="select-card soldout" disabled data-color="그레이 (Gray)" data-img="prod-grey.jpg">
+            <button type="button" class="select-card" data-color="그레이 (Gray)" data-img="prod-grey-new.jpg">
               <span class="swatch" style="background:#64748b;"></span>
-              <span><strong>그레이 (Gray)<span class="soldout-badge">품절</span></strong><small>일시 품절 · 재입고 예정</small></span>
+              <span><strong>그레이 (Gray)</strong><small>다크 그레이</small></span>
+            </button>
+            <button type="button" class="select-card" data-color="실버 (Silver)" data-img="prod-silver.jpg">
+              <span class="swatch" style="background:#cbd5e1;"></span>
+              <span><strong>실버 (Silver)</strong><small>퓨어 실버</small></span>
+            </button>
+            <button type="button" class="select-card" data-color="골드 (Gold)" data-img="prod-gold.jpg">
+              <span class="swatch" style="background:#eab308;"></span>
+              <span><strong>골드 (Gold)</strong><small>샴페인 골드</small></span>
+            </button>
+            <button type="button" class="select-card" data-color="레드 (Red)" data-img="prod-red.jpg">
+              <span class="swatch" style="background:#dc2626;"></span>
+              <span><strong>레드 (Red)</strong><small>루비 레드</small></span>
+            </button>
+            <button type="button" class="select-card" data-color="블루 (Blue)" data-img="prod-blue.jpg">
+              <span class="swatch" style="background:#0284c7;"></span>
+              <span><strong>블루 (Blue)</strong><small>메탈릭 블루</small></span>
+            </button>
+            <button type="button" class="select-card" data-color="그린 (Green)" data-img="prod-green.jpg">
+              <span class="swatch" style="background:#16a34a;"></span>
+              <span><strong>그린 (Green)</strong><small>에메랄드 그린</small></span>
+            </button>
+            <button type="button" class="select-card" data-color="핑크 (Pink)" data-img="prod-pink.jpg">
+              <span class="swatch" style="background:#f472b6;"></span>
+              <span><strong>핑크 (Pink)</strong><small>로즈 핑크</small></span>
+            </button>
+            <button type="button" class="select-card" data-color="퍼플 (Purple)" data-img="prod-purple.jpg">
+              <span class="swatch" style="background:#a855f7;"></span>
+              <span><strong>퍼플 (Purple)</strong><small>바이올렛 퍼플</small></span>
             </button>
           </div>
 
@@ -843,6 +874,44 @@
         <p>Water Cigarette™ Pro (WC)를 먼저 경험하신 국내 구매자분들의 솔직한 리뷰입니다.</p>
       </div>
       <div class="reviews-grid">
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>골드 (Gold) · 포토후기</span></div>
+          <div class="rev-photos" style="grid-template-columns: 1fr;">
+            <img src="rev-4a.jpg" alt="골드 실물 후기 사진" style="height:140px;" />
+          </div>
+          <h3>골드 실물 색감 진짜 영롱하네요</h3>
+          <p>반신반의하면서 주문했는데 배송 생각보다 금방 왔어요. 손에 딱 들어오는 사이즈에 알루미늄 광택이 고급져서 볼 때마다 만족스럽습니다.</p>
+          <div class="rev-meta"><strong>조*민 · 구매 인증</strong></div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>실버 (Silver) · 포토후기</span></div>
+          <div class="rev-photos">
+            <img src="rev-5a.jpg" alt="실버 패키지 후기 사진" />
+            <img src="rev-5b.jpg" alt="실버 실물 그립 사진" />
+          </div>
+          <h3>여분 튜브랑 세척솔까지 다 들어있음</h3>
+          <p>스펀지 틀에 딱 맞춰 와서 파손 1도 없었고, 손으로 잡았을 때 묵직한 메탈 느낌이 장난 아님. 가성비 진짜 미쳤네요</p>
+          <div class="rev-meta"><strong>한*우 · 구매 인증</strong></div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>그레이 (Gray) · 포토후기</span></div>
+          <div class="rev-photos" style="grid-template-columns: 1fr;">
+            <img src="rev-6a.jpg" alt="그레이 전체 구성품 분해 사진" style="height:140px;" />
+          </div>
+          <h3>완전 분해 세척돼서 위생적이에요</h3>
+          <p>유리 챔버랑 여분 오링, 전용 브러시까지 풀구성으로 다 챙겨주셔서 바로 쓸 수 있었어요. 마감 깔끔하고 기대 이상입니다!</p>
+          <div class="rev-meta"><strong>윤*재 · 구매 인증</strong></div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>블랙 (Black) · 포토후기</span></div>
+          <div class="rev-photos">
+            <img src="rev-7a.jpg" alt="블랙 전체 분해 구성 사진" />
+            <img src="rev-7b.jpg" alt="블랙 야외 거치 실물 사진" />
+          </div>
+          <h3>플라스틱일 줄 알았는데 풀메탈 ㄷㄷ</h3>
+          <p>솔직히 사진만 보고 가벼울 줄 알았는데 묵직한 아노다이징 알루미늄이라 내구성 탄탄함. 세워두기도 편하고 휴대성 최고</p>
+          <div class="rev-meta"><strong>서*원 · 구매 인증</strong></div>
+        </div>
         <div class="rev-card">
           <div class="rev-top"><span class="stars">★★★★★</span><span>블랙 (Black) · 포토후기</span></div>
           <div class="rev-photos" style="grid-template-columns: repeat(3, 1fr);">
