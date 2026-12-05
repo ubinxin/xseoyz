@@ -547,6 +547,73 @@
     .rev-card.open .rev-body { display: block; }
     .rev-card.open .rev-toggle-hint { color: var(--mint-dark); }
 
+    /* 하단 플로팅 구매 바 */
+    body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+    .floating-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .floating-bar.hidden {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .floating-inner {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--white);
+    }
+    .floating-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .floating-opt {
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .floating-price {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--white);
+    }
+    .floating-price small {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-left: 6px;
+    }
+    .floating-cta {
+      flex-shrink: 0;
+      background: var(--mint);
+      color: var(--black);
+      font-size: 14px;
+      font-weight: 900;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .floating-cta:hover { background: #38bdf8; }
+
     /* 하단 주문 & 계좌결제 섹션 */
     .checkout-grid {
       display: grid;
@@ -1073,6 +1140,17 @@
     <p>© 2026 Water Crash™ (WC) 공식 한국 스토어. All rights reserved.</p>
   </footer>
 
+  <!-- 하단 플로팅 구매 바 -->
+  <div class="floating-bar" id="floatingBar">
+    <div class="floating-inner">
+      <div class="floating-info">
+        <span class="floating-opt" id="floatingOptText">블랙 (Black) · 단품 (1개)</span>
+        <span class="floating-price" id="floatingPriceText">55,000원 <small>코드 적용 시 45,000원</small></span>
+      </div>
+      <a href="#checkout-section" class="floating-cta">바로 주문하기</a>
+    </div>
+  </div>
+
   <!-- 입금계좌 & 주문완료 모달 -->
   <div class="modal-backdrop" id="bankModal">
     <div class="modal-box">
@@ -1234,6 +1312,35 @@
     });
 
     updateSummary();
+
+    // 플로팅 바: 선택 옵션·가격 동기화 + 주문서 영역 도달 시 자동 숨김
+    const floatingBar = document.getElementById('floatingBar');
+    const floatingOptText = document.getElementById('floatingOptText');
+    const floatingPriceText = document.getElementById('floatingPriceText');
+    function syncFloatingBar() {
+      const unitPrice = state.pkg === '1' ? 55000 : 99000;
+      const subTotal = unitPrice * state.qty;
+      const total = Math.max(0, subTotal - (state.couponApplied ? 10000 : 0));
+      const pkgShort = state.pkg === '1' ? '단품' : '듀오';
+      floatingOptText.textContent = `${state.color} · ${pkgShort} × ${state.qty}`;
+      if (state.couponApplied) {
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>쿠폰 적용됨</small>`;
+      } else {
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>코드 적용 시 ${(Math.max(0, total - 10000)).toLocaleString()}원</small>`;
+      }
+    }
+    syncFloatingBar();
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.swatch, .pkg-btn, #qtyMinus, #qtyPlus, #applyCouponBtn, #fillCouponBtn')) {
+        setTimeout(syncFloatingBar, 0);
+      }
+    });
+    const checkoutEl = document.getElementById('checkout-section');
+    if (checkoutEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        floatingBar.classList.toggle('hidden', entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(checkoutEl);
+    }
 
     // 후기 카드: 기본은 별점 + 이름만 보이고 클릭 시 상세 내용·사진 펼침
     document.querySelectorAll('.rev-card').forEach((card) => {
