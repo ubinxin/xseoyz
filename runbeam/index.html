@@ -6,7 +6,7 @@
 <title>RunBeam 런빔 | LED 신발 클립 — 밤에 뛰어도 차가 먼저 봅니다</title>
 <meta name="description" content="신발 뒤꿈치에 1초 만에 끼우는 LED 클립. 야간 러닝·라이딩·산책에서 멀리서도 눈에 띄게. 3단 점등, 버튼 건전지 포함, 무료배송." />
 <meta property="og:title" content="RunBeam 런빔 — 밤에 뛰어도, 차가 먼저 봅니다" />
-<meta property="og:description" content="신발 뒤꿈치 LED 클립. 1쌍 19,900원 · 크리스마스 특가 · 무료배송" />
+<meta property="og:description" content="신발 뒤꿈치 LED 클립. 1쌍 19,900원 · 무료배송" />
 <meta property="og:image" content="hero.jpg" />
 <link rel="icon" href="logo.png" />
 <style>
@@ -382,8 +382,7 @@
 <body>
 
 <div class="topbar">
-  🎄 <b>크리스마스 특가</b> · 전 상품 무료배송 · <b>12/25 23:59</b>까지
-  <span class="cd" id="countdown">--:--:--</span>
+  🚚 <b>전 상품 무료배송</b> · 버튼 건전지 2개 포함
 </div>
 
 <header>
@@ -442,7 +441,7 @@
             <span class="price-main" id="priceMain">19,900원</span>
             <span class="price-old" id="priceOld">29,900원</span>
           </div>
-          <p class="price-note">● 주문서에서 쿠폰 <b>"크리스마스2026"</b> 입력 시 <b id="couponPrice">14,900원</b>에 구매 가능! <span style="color:#7d8b99;">(15,000원 이상)</span></p>
+          <p class="price-note">● 전 상품 무료배송 · 버튼 건전지 2개 포함</p>
         </div>
 
         <div class="step-head">
@@ -794,7 +793,7 @@
         </div>
         <hr class="sep" />
         <div class="coupon-box">
-          <input type="text" id="couponInput" placeholder="쿠폰 코드 입력 (예: 크리스마스2026)" />
+          <input type="text" id="couponInput" placeholder="비밀 할인 쿠폰 코드를 입력하세요" />
           <button type="button" id="applyCouponBtn">적용</button>
         </div>
         <div id="couponMsg" style="font-size:11.5px;min-height:18px;margin-top:4px;color:#8fa0b0;"></div>
@@ -904,7 +903,7 @@
   <div class="fb-in">
     <div>
       <span class="floating-opt" id="floatingOptText">그린 · 1쌍 (2개) × 1</span>
-      <span class="floating-price" id="floatingPriceText">19,900원 <small>코드 적용 시 14,900원</small></span>
+      <span class="floating-price" id="floatingPriceText">19,900원</span>
     </div>
     <button type="button" class="fb-btn" id="floatingCta">주문하기</button>
   </div>
@@ -951,18 +950,13 @@
   //  RUNBEAM · 상품 정의 · 가격 · 재고 · 상태
   // ══════════════════════════════════════════════════════════
   const COUPON_MIN = 15000;
-  const COUPON_CODE = '크리스마스2026';
-  const COUPON_AMOUNT = 5000;
   const COUPONS = {
-    '크리스마스2026': { code: '크리스마스2026', amount: 5000 },
     'GIFT4U': { code: 'GIFT4U', amount: 8000 }
   };
   function findCoupon(raw) {
     const key = String(raw == null ? '' : raw).trim().toUpperCase();
     if (!key) return null;
-    if (key === 'GIFT4U') return COUPONS['GIFT4U'];
-    if (key === COUPON_CODE.toUpperCase()) return COUPONS['크리스마스2026'];
-    return null;
+    return COUPONS[key] || null;
   }
 
   // 색상 · 재고(개수). 2026-12-06 17:00 KST 알리 링크 B(3256811489850855) 실측
@@ -1086,8 +1080,6 @@
     document.getElementById('priceOld').textContent = won(listNow());
     const off = Math.round((1 - p / listNow()) * 100);
     document.getElementById('offBadge').textContent = `${off}% OFF`;
-    const cp = Math.max(0, p - COUPON_AMOUNT);
-    document.getElementById('couponPrice').textContent = won(cp);
 
     document.getElementById('sumOptionText').textContent = `${state.color} · ${pack.name} (${pack.pieces}개) × ${state.qty}`;
     document.getElementById('subTotalText').textContent = won(sub);
@@ -1104,7 +1096,7 @@
     document.getElementById('finalTotalText').textContent = won(total);
 
     document.getElementById('floatingOptText').textContent = `${state.color} · ${pack.name} (${pack.pieces}개) × ${state.qty}`;
-    document.getElementById('floatingPriceText').innerHTML = `${won(total)} ${disc > 0 ? '' : `<small>코드 적용 시 ${won(Math.max(0, sub - COUPON_AMOUNT))}</small>`}`;
+    document.getElementById('floatingPriceText').innerHTML = `${won(total)}`;
 
     document.getElementById('qtyVal').textContent = state.qty;
     document.getElementById('qtyPlus').disabled = state.qty >= maxQty();
@@ -1434,23 +1426,6 @@
     });
   });
 
-  // ── 크리스마스 카운트다운 ────────────────────
-  (function countdown() {
-    const el = document.getElementById('countdown');
-    if (!el) return;
-    const end = new Date('2026-12-25T23:59:59+09:00').getTime();
-    function tick() {
-      const diff = end - Date.now();
-      if (diff <= 0) { el.textContent = '종료'; return; }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      el.textContent = d > 0 ? `${d}일 ${pad2(h)}:${pad2(m)}` : `${pad2(h)}:${pad2(m)}:${pad2(Math.floor((diff % 60000) / 1000))}`;
-      setTimeout(tick, 1000);
-    }
-    tick();
-  })();
-
   // ── 실시간 주문 알림 ─────────────────────────
   (function initOrderToast() {
     const toast = document.getElementById('orderToast');
@@ -1519,7 +1494,7 @@
       name: '홍길동', phone: '010-0000-0000', pccc: 'P123456789012', zip: '52300',
       address: '경상남도 하동군 옥종면 예시로 1', memo: '문 앞에 놓아주세요.', depositor: '홍길동',
       product: RB_STORE.product, color: '그린', pkg: '1쌍 (2개)', qty: 1, pieces: 2,
-      unitPrice: 19900, subTotal: 19900, discount: 5000, coupon: '크리스마스2026', total: 14900
+      unitPrice: 19900, subTotal: 19900, discount: 0, coupon: null, total: 19900
     };
     renderReceipt(lastOrder);
     openBankModal(true, lastOrder.total);
