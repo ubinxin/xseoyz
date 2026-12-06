@@ -124,7 +124,7 @@
   .opt-grid.cols3{grid-template-columns:repeat(3,1fr);}
   .opt-card{
     background:var(--card);border:1.5px solid var(--line);border-radius:12px;
-    padding:10px 6px 9px;color:#cfd8e3;cursor:pointer;text-align:center;
+    padding:14px 6px 9px;color:#cfd8e3;cursor:pointer;text-align:center;
     transition:.15s;position:relative;font-size:12px;font-weight:700;
   }
   .opt-card:hover{border-color:#33415230;}
@@ -197,7 +197,17 @@
   .sec-head p{color:var(--muted);font-size:13.5px;margin:7px 0 0;}
 
   .features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
-  @media(max-width:900px){ .features{grid-template-columns:repeat(2,1fr);} }
+  .features.cols3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:900px){ .features{grid-template-columns:repeat(2,1fr);} .features.cols3{grid-template-columns:1fr;} }
+  @media(max-width:560px){
+    .opt-grid.bundle{gap:6px;}
+    .opt-card.pack{padding:10px 7px 9px;}
+    .opt-card.pack .pk-name{font-size:12px;}
+    .opt-card.pack .pk-price{font-size:12.5px;}
+    .opt-card.pack .pk-sub{font-size:9.5px;}
+    .opt-grid{gap:6px;}
+    h1{font-size:27px;}
+  }
   .fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 15px;}
   .fcard .ico{font-size:20px;margin-bottom:9px;}
   .fcard strong{display:block;font-size:14px;margin-bottom:5px;letter-spacing:-.3px;}
@@ -302,7 +312,8 @@
   .total-line b{font-size:24px;font-weight:900;color:var(--volt);letter-spacing:-1px;}
   .bank-card{background:#0c1118;border:1px solid #263140;border-radius:12px;padding:12px 13px;margin-top:13px;}
   .bank-card .bk{font-size:11px;color:#8ea0b1;}
-  .bank-card .ac{font-size:15.5px;font-weight:900;letter-spacing:.3px;margin-top:2px;}
+  .bank-card .ac{font-size:15.5px;font-weight:900;letter-spacing:.3px;margin-top:2px;user-select:text;-webkit-user-select:text;}
+  .copy-status{display:block;font-size:10.5px;color:#8fa0b0;margin-top:5px;min-height:14px;user-select:text;}
   .bank-card .cp{margin-top:7px;background:#1d2836;border:none;border-radius:8px;color:#cfdbe8;font-size:11px;padding:5px 9px;cursor:pointer;}
 
   /* ── FAQ ─────────────────────────────────── */
@@ -793,6 +804,7 @@
           <div class="bk">입금 계좌 (국민은행)</div>
           <div class="ac" id="acctText">6349-9074-5044-13</div>
           <button type="button" class="cp" id="copyAccountBtn">계좌번호 복사</button>
+          <span class="copy-status" id="copyStatus1"></span>
         </div>
       </div>
     </form>
@@ -804,7 +816,7 @@
       <div class="sec-kicker">SHIPPING &amp; RETURN</div>
       <h2>배송 · 교환 · 환불</h2>
     </div>
-    <div class="features" style="grid-template-columns:repeat(3,1fr);">
+    <div class="features cols3">
       <div class="fcard">
         <div class="ico">🚚</div>
         <strong>배송 안내</strong>
@@ -923,6 +935,7 @@
       <div class="bk">국민은행 · 입금 계좌</div>
       <div class="ac">6349-9074-5044-13</div>
       <button type="button" class="cp" id="copyAccountBtn2">계좌번호 복사</button>
+      <span class="copy-status" id="copyStatus2"></span>
     </div>
     <div id="modalPayRow" style="margin-top:10px;font-size:15px;font-weight:900;color:#fff;"></div>
     <div id="receiptSlot" style="display:none;"></div>
@@ -1168,12 +1181,14 @@
   document.getElementById('copyAccountBtn2').addEventListener('click', copyAccountNumber);
   function copyAccountNumber() {
     const txt = RB_STORE.account;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(txt).then(() => {
-        alert('계좌번호를 복사했습니다.\n' + txt);
-      }).catch(() => alert('계좌번호: ' + txt));
+    const status = [document.getElementById('copyStatus1'), document.getElementById('copyStatus2')];
+    const say = (t, color) => status.forEach(s => { if (s) { s.textContent = t; s.style.color = color; } });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt)
+        .then(() => say('복사되었습니다. ' + txt, '#c8ff3d'))
+        .catch(() => say('복사가 안 되면 계좌번호를 길게 눌러 선택하세요.', '#e9d9a8'));
     } else {
-      alert('계좌번호: ' + txt);
+      say('계좌번호를 길게 눌러 복사하세요: ' + txt, '#e9d9a8');
     }
   }
 
