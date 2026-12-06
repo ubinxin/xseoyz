@@ -1614,7 +1614,7 @@
             <div class="row"><span>상품 금액</span><span id="subTotalText">45,900원</span></div>
             <div class="row"><span>정가 대비 절약</span><span id="saveText" style="color:#4ade80;">10,000원</span></div>
             <div class="row" id="discountRow" style="display:none; color:#ffc85e; font-weight:800;">
-              <span>쿠폰 할인 (크리스마스2026)</span><span>-10,000원</span>
+              <span id="discountLabel">쿠폰 할인</span><span id="discountAmount">-0원</span>
             </div>
             <div class="row"><span>배송비</span><span>0원 (전 상품 무료배송)</span></div>
             <div class="row total"><span>최종 입금금액</span><span id="finalTotalText">45,900원</span></div>
@@ -1776,9 +1776,28 @@
     //  상품 정의 · 재고 · 상태
     //  · 아래 WHEEL_STOCK 값만 바꾸면 화면의 '매진' 표시가 따라 바뀝니다.
     // ══════════════════════════════════════════════════════════
+    const COUPON_MIN = 25000;
+    // 화면에 노출되는 공개 쿠폰 — 배너·안내 문구는 모두 이 값(10,000원)을 씁니다.
     const COUPON_CODE = '크리스마스2026';
     const COUPON_AMOUNT = 10000;
-    const COUPON_MIN = 25000;
+    // ── 시크릿 쿠폰 테이블 ───────────────────────────────
+    // GIFT4U(15,000원 할인)는 사이트 화면 어디에도 표시하지 않고 이 객체 안에서만 처리합니다.
+    // 쿠폰 입력창은 1개뿐이므로 한 번에 1개만 적용되고, 다른 코드를 넣으면 교체됩니다.
+    const COUPONS = {
+      '크리스마스2026': { code: '크리스마스2026', amount: 10000 },
+      'GIFT4U': { code: 'GIFT4U', amount: 15000 }
+    };
+    function findCoupon(raw) {
+      const key = String(raw == null ? '' : raw).trim().toUpperCase();
+      if (!key) return null;
+      if (key === 'GIFT4U') return COUPONS['GIFT4U'];
+      if (key === COUPON_CODE.toUpperCase()) return COUPONS['크리스마스2026'];
+      return null;
+    }
+    function couponDiscount(sub) {
+      if (!state.coupon || sub < COUPON_MIN) return 0;
+      return Math.max(0, Math.min(state.coupon.amount, sub));
+    }
 
     // 휠 네온 라이트 옵션별 재고 — 알리익스프레스 소싱 링크 A 실시간 확인값 (2026-12-05 22:44 KST)
     // inStock:false → 그 색상·세트 버튼이 자동으로 '매진'으로 바뀌고 주문이 막힙니다.
@@ -1815,7 +1834,7 @@
       }
     };
 
-    let state = { product: 'beam', packId: 'b1', color: null, qty: 1, couponApplied: false };
+    let state = { product: 'beam', packId: 'b1', color: null, qty: 1, coupon: null };
 
     function cur() { return PRODUCTS[state.product]; }
     function curPack() { const p = cur(); return p.packs.find((x) => x.id === state.packId) || p.packs[0]; }
@@ -2178,8 +2197,7 @@
       const p = cur();
       const pack = curPack();
       const sub = pack.price * state.qty;
-      const eligible = sub >= COUPON_MIN;
-      const disc = (state.couponApplied && eligible) ? COUPON_AMOUNT : 0;
+      const disc = couponDiscount(sub);
       const total = Math.max(0, sub - disc);
       const saved = pack.list * state.qty - total;
 
@@ -2196,6 +2214,10 @@
       document.getElementById('subTotalText').textContent = `${sub.toLocaleString()}원`;
       document.getElementById('saveText').textContent = `${Math.max(0, saved).toLocaleString()}원`;
       document.getElementById('discountRow').style.display = disc ? 'flex' : 'none';
+      if (disc) {
+        document.getElementById('discountLabel').textContent = `쿠폰 할인 (${state.coupon.code})`;
+        document.getElementById('discountAmount').textContent = `-${disc.toLocaleString('ko-KR')}원`;
+      }
       document.getElementById('finalTotalText').textContent = `${total.toLocaleString()}원`;
       return total;
     }
@@ -2256,8 +2278,8 @@
       const p = cur();
       const pack = curPack();
       // 금액이 최소 구매 조건 아래로 내려가면 쿠폰 자동 해제
-      if (state.couponApplied && pack.price * state.qty < COUPON_MIN) {
-        state.couponApplied = false;
+      if (state.coupon && pack.price * state.qty < COUPON_MIN) {
+        state.coupon = null;
         const msgEl = document.getElementById('couponMsg');
         if (msgEl) {
           msgEl.style.color = '#ffb4a8';
@@ -2384,8 +2406,8 @@
       if (next < 1) return;
       if (next > maxQty()) return;
       state.qty = next;
-      if (state.product !== 'beam' && state.couponApplied && curPack().price * state.qty < COUPON_MIN) {
-        state.couponApplied = false;
+      if (state.product !== 'beam' && state.coupon && curPack().price * state.qty < COUPON_MIN) {
+        state.coupon = null;
         const msg = document.getElementById('couponMsg');
         msg.style.color = '#ffb4a8';
         msg.textContent = '쿠폰은 25,000원 이상 구매 시 사용할 수 있어요.';
@@ -2403,23 +2425,25 @@
     });
 
     document.getElementById('applyCouponBtn').addEventListener('click', () => {
-      const code = document.getElementById('couponInput').value.trim();
+      const raw = document.getElementById('couponInput').value;
       const msg = document.getElementById('couponMsg');
       const sub = curPack().price * state.qty;
-      if (code === COUPON_CODE) {
+      const coupon = findCoupon(raw);
+      if (coupon) {
         if (sub < COUPON_MIN) {
-          state.couponApplied = false;
+          state.coupon = null;
           msg.style.color = '#ffb4a8';
           msg.textContent = `쿠폰은 25,000원 이상 구매 시 사용할 수 있어요. (지금 주문 금액 ${won(sub)})`;
         } else {
-          state.couponApplied = true;
+          // 한 번에 쿠폰 1개만 — 이전 할인은 해제되고 새 코드로 교체됩니다.
+          state.coupon = coupon;
           msg.style.color = '#4ade80';
-          msg.textContent = `쿠폰이 적용되었습니다! (-${won(COUPON_AMOUNT)} 할인)`;
+          msg.textContent = `쿠폰이 적용되었습니다! (-${won(coupon.amount)} 할인)`;
         }
       } else {
-        state.couponApplied = false;
+        state.coupon = null;
         msg.style.color = '#ff6b60';
-        msg.textContent = '유효한 쿠폰 코드가 아닙니다. (크리스마스2026 전용)';
+        msg.textContent = '유효한 쿠폰 코드가 아닙니다. (지정 코드 전용)';
       }
       renderAll();
     });
@@ -2475,7 +2499,7 @@
       const pack = curPack();
       const total = updateSummary();
       const subTotal = pack.price * state.qty;
-      const discount = (state.couponApplied && subTotal >= COUPON_MIN) ? Math.min(COUPON_AMOUNT, subTotal) : 0;
+      const discount = couponDiscount(subTotal);
       const now = new Date();
       const addr1 = document.getElementById('oAddr1').value.trim();
       const addr2 = document.getElementById('oAddr2').value.trim();
@@ -2498,7 +2522,7 @@
         unitPrice: pack.price,
         subTotal,
         discount,
-        coupon: (state.couponApplied && subTotal >= COUPON_MIN) ? COUPON_CODE : null,
+        coupon: discount > 0 ? state.coupon.code : null,
         total
       };
       lastOrder = order;
@@ -2518,9 +2542,10 @@
       const pack = curPack();
       const subTotal = pack.price * state.qty;
       const eligible = subTotal >= COUPON_MIN;
-      const total = Math.max(0, subTotal - ((state.couponApplied && eligible) ? COUPON_AMOUNT : 0));
+      const applied = couponDiscount(subTotal);
+      const total = Math.max(0, subTotal - applied);
       floatingOptText.textContent = (state.color ? `${state.color} · ` : '') + `${pack.label} × ${state.qty}`;
-      if (state.couponApplied && eligible) {
+      if (applied > 0) {
         floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>쿠폰 적용됨</small>`;
       } else if (eligible) {
         floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>코드 적용 시 ${Math.max(0, total - COUPON_AMOUNT).toLocaleString()}원</small>`;
