@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>RunBeam 런빔 | LED 신발 클립 — 밤에 뛰어도 차가 먼저 봅니다</title>
+<meta name="description" content="신발 뒤꿈치에 1초 만에 끼우는 LED 클립. 야간 러닝·라이딩·산책에서 멀리서도 눈에 띄게. 3단 점등, 버튼 건전지 포함, 무료배송." />
+<meta property="og:title" content="RunBeam 런빔 — 밤에 뛰어도, 차가 먼저 봅니다" />
+<meta property="og:description" content="신발 뒤꿈치 LED 클립. 1쌍 29,900원 · 크리스마스 특가 · 무료배송" />
+<meta property="og:image" content="hero.jpg" />
+<link rel="icon" href="logo.png" />
+<style>
+  :root{
+    --bg:#07090d;
+    --bg2:#0b0f15;
+    --card:#11161e;
+    --card2:#151b24;
+    --line:#202834;
+    --volt:#c8ff3d;
+    --volt-dim:#9ad61f;
+    --cyan:#3fd8ff;
+    --text:#eef2f6;
+    --muted:#9aa6b4;
+    --red:#ff5a4d;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+  .wrap{max-width:1120px;padding:0 18px;margin:0 auto;}
+
+  /* ── 상단 특가 바 ─────────────────────────── */
+  .topbar{
+    background:linear-gradient(90deg,#c8ff3d,#a8f01e 60%,#7fe000);
+    color:#0a1200;font-weight:800;font-size:12.5px;
+    text-align:center;padding:9px 12px;letter-spacing:-.2px;
+    position:relative;z-index:40;
+  }
+  .topbar b{font-weight:900;}
+  .topbar .cd{
+    display:inline-flex;gap:3px;align-items:center;margin-left:8px;
+    background:rgba(0,0,0,.14);border-radius:6px;padding:1px 7px;font-variant-numeric:tabular-nums;
+  }
+
+  /* ── 헤더 ─────────────────────────────────── */
+  header{
+    position:sticky;top:0;z-index:35;
+    background:rgba(7,9,13,.86);
+    backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;justify-content:space-between;height:62px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand img{width:34px;height:34px;border-radius:9px;}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.05;}
+  .brand-txt strong{font-size:16px;letter-spacing:.4px;}
+  .brand-txt span{font-size:10.5px;color:var(--muted);letter-spacing:.12em;margin-top:2px;}
+  .nav{display:flex;gap:20px;font-size:13px;color:#c6cfda;font-weight:600;}
+  .nav a:hover{color:var(--volt);}
+  @media(max-width:760px){ .nav{display:none;} }
+
+  /* ── 히어로 ───────────────────────────────── */
+  .hero{display:grid;grid-template-columns:1.02fr 1fr;gap:38px;padding:30px 0 12px;align-items:start;}
+  @media(max-width:900px){ .hero{grid-template-columns:1fr;gap:22px;padding-top:18px;} }
+
+  .gallery{position:relative;}
+  .main-img{
+    width:100%;aspect-ratio:1/.92;object-fit:cover;border-radius:18px;
+    border:1px solid var(--line);background:var(--card);
+  }
+  .g-badge{
+    position:absolute;top:12px;left:12px;z-index:2;
+    background:rgba(10,14,20,.82);border:1px solid rgba(200,255,61,.5);
+    color:var(--volt);font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;
+    letter-spacing:-.2px;
+  }
+  .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:8px;}
+  .thumbs button{
+    padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;
+    opacity:.72;transition:.15s;
+  }
+  .thumbs button.active{border-color:var(--volt);opacity:1;}
+  .thumbs img{aspect-ratio:1/1;object-fit:cover;}
+
+  .info{padding-top:2px;}
+  .rate{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#cfd8e3;}
+  .stars{color:#ffc93c;letter-spacing:1px;font-size:13px;}
+  .rate b{color:#fff;font-size:13px;}
+  .rate i{font-style:normal;color:var(--muted);}
+  h1{font-size:31px;line-height:1.24;letter-spacing:-1.1px;margin:11px 0 8px;font-weight:900;}
+  h1 em{font-style:normal;color:var(--volt);}
+  .sub{color:#b9c4d0;font-size:14px;margin:0 0 15px;}
+  .bullets{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;}
+  .bullets li{font-size:13.5px;color:#d5dde7;display:flex;gap:8px;}
+  .bullets li span{color:var(--volt);font-weight:900;}
+
+  .price-box{
+    background:linear-gradient(180deg,#131a23,#0e131a);
+    border:1px solid #243041;border-radius:14px;padding:14px 15px 13px;margin-bottom:16px;
+  }
+  .price-row{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+  .off{background:#ff4d3d;color:#fff;font-size:12px;font-weight:900;border-radius:6px;padding:2px 7px;letter-spacing:-.3px;}
+  .price-main{font-size:30px;font-weight:900;letter-spacing:-1.4px;}
+  .price-old{color:#71808f;text-decoration:line-through;font-size:14px;}
+  .price-note{margin-top:6px;font-size:12px;color:#9fb0c0;}
+  .price-note b{color:var(--volt);}
+
+  .step-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px;}
+  .step-head strong{font-size:13.5px;font-weight:800;}
+  .step-sel{font-size:11.5px;color:var(--muted);}
+  .step-sel b{color:#fff;}
+
+  .opt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .opt-grid.cols3{grid-template-columns:repeat(3,1fr);}
+  .opt-card{
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+    padding:10px 6px 9px;color:#cfd8e3;cursor:pointer;text-align:center;
+    transition:.15s;position:relative;font-size:12px;font-weight:700;
+  }
+  .opt-card:hover{border-color:#33415230;}
+  .opt-card.active{border-color:var(--volt);background:#171f14;color:#fff;box-shadow:0 0 0 1px rgba(200,255,61,.25) inset;}
+  .opt-card .dot{width:16px;height:16px;border-radius:50%;margin:0 auto 5px;border:2px solid rgba(255,255,255,.22);}
+  .opt-card small{display:block;font-size:10.5px;color:#8494a4;font-weight:600;margin-top:2px;}
+  .opt-card.active small{color:#b9cf9a;}
+  .opt-card .stock-tag{
+    position:absolute;top:-7px;right:-4px;background:#ff5a4d;color:#fff;font-size:9.5px;
+    font-weight:900;padding:1px 5px;border-radius:5px;letter-spacing:-.3px;
+  }
+  .opt-card.sold{opacity:.4;cursor:not-allowed;}
+  .opt-card.sold::after{
+    content:"매진";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(7,9,13,.62);border-radius:10px;font-size:11px;font-weight:900;color:#ffb4a8;
+  }
+
+  .opt-grid.bundle{grid-template-columns:repeat(3,1fr);}
+  .opt-card.pack{text-align:left;padding:11px 10px 10px;}
+  .opt-card.pack .pk-top{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px;}
+  .opt-card.pack .pk-tag{font-size:9.5px;background:#22301a;color:var(--volt);border-radius:4px;padding:1px 5px;font-weight:900;}
+  .opt-card.pack .pk-name{font-size:13px;font-weight:900;color:#fff;display:block;margin-bottom:2px;}
+  .opt-card.pack .pk-price{font-size:13.5px;font-weight:900;color:var(--volt);}
+  .opt-card.pack .pk-sub{font-size:10.5px;color:#8ea0b2;font-weight:600;line-height:1.35;}
+  .opt-card.pack small{color:#7f8fa0;}
+  .opt-card.pack.active small{color:#b9cf9a;}
+
+  .qty-row{display:flex;align-items:center;justify-content:space-between;margin:16px 0 6px;}
+  .qty-box{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .qty-num{width:38px;text-align:center;font-weight:800;font-size:14px;}
+  .qty-box button{width:36px;height:36px;background:var(--card2);border:none;color:#fff;font-size:17px;cursor:pointer;}
+  .qty-box button:active{background:#1d2632;}
+  .stock-note{font-size:11.5px;color:#ff9a8f;font-weight:700;}
+  .stock-note.calm{color:var(--muted);font-weight:600;}
+
+  .cta-big{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;height:54px;border:none;border-radius:14px;cursor:pointer;
+    background:linear-gradient(135deg,#d6ff57,#a7ef1c);
+    color:#0a1200;font-weight:900;font-size:16px;letter-spacing:-.4px;
+    box-shadow:0 10px 24px rgba(168,240,30,.18);
+  }
+  .cta-big:active{transform:translateY(1px);}
+  .cta-sub{display:flex;justify-content:center;gap:14px;margin-top:9px;font-size:11.5px;color:#8494a4;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .chip{font-size:11px;color:#b7c3d0;background:#121821;border:1px solid var(--line);border-radius:999px;padding:4px 9px;}
+
+  /* ── 배너 ─────────────────────────────────── */
+  .banner-sec{position:relative;margin:34px 0 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);}
+  .banner-sec img{width:100%;height:340px;object-fit:cover;object-position:center 55%;}
+  .banner-sec .veil{
+    position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,10,.92) 8%,rgba(4,6,10,.6) 46%,rgba(4,6,10,.15) 76%);
+    display:flex;flex-direction:column;justify-content:center;padding:0 42px;
+  }
+  .banner-sec h2{font-size:26px;line-height:1.35;margin:0 0 9px;font-weight:900;letter-spacing:-.9px;max-width:430px;}
+  .banner-sec h2 em{font-style:normal;color:var(--volt);}
+  .banner-sec p{color:#c2ccd8;font-size:13.5px;max-width:400px;margin:0;}
+  @media(max-width:760px){
+    .banner-sec img{height:400px;}
+    .banner-sec .veil{padding:0 22px;background:linear-gradient(180deg,rgba(4,6,10,.55),rgba(4,6,10,.92));justify-content:flex-end;padding-bottom:28px;}
+    .banner-sec h2{font-size:21px;}
+    .banner-sec p{font-size:12.5px;}
+  }
+
+  /* ── 섹션 공통 ────────────────────────────── */
+  section{padding:46px 0 6px;}
+  .sec-head{margin-bottom:20px;}
+  .sec-kicker{font-size:11px;letter-spacing:.18em;color:var(--volt);font-weight:800;margin-bottom:7px;}
+  .sec-head h2{font-size:24px;letter-spacing:-.9px;margin:0;font-weight:900;}
+  .sec-head p{color:var(--muted);font-size:13.5px;margin:7px 0 0;}
+
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media(max-width:900px){ .features{grid-template-columns:repeat(2,1fr);} }
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 15px;}
+  .fcard .ico{font-size:20px;margin-bottom:9px;}
+  .fcard strong{display:block;font-size:14px;margin-bottom:5px;letter-spacing:-.3px;}
+  .fcard p{margin:0;font-size:12.5px;color:#9fadbb;line-height:1.55;}
+
+  .compare{overflow-x:auto;border:1px solid var(--line);border-radius:16px;}
+  table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;}
+  th,td{padding:12px 13px;text-align:left;border-bottom:1px solid var(--line);}
+  thead th{background:#0f141b;font-size:12px;color:#a8b6c4;font-weight:800;letter-spacing:-.2px;}
+  tbody tr:last-child td{border-bottom:none;}
+  td:first-child,th:first-child{font-weight:800;color:#dfe7ef;}
+  .col-us{background:rgba(200,255,61,.06);}
+  thead th.col-us{color:var(--volt);}
+  .yes{color:var(--volt);font-weight:900;}
+  .no{color:#7b8896;}
+
+  .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  @media(max-width:900px){ .steps3{grid-template-columns:1fr;} }
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .scard img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+  .scard .sc-body{padding:14px 15px 16px;}
+  .scard .num{font-size:11px;color:var(--volt);font-weight:900;letter-spacing:.1em;}
+  .scard strong{display:block;margin:3px 0 5px;font-size:14.5px;letter-spacing:-.3px;}
+  .scard p{margin:0;font-size:12.5px;color:#9fadbb;}
+
+  .specs{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);}
+  .spec-row{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid var(--line);}
+  .spec-row:last-child{border-bottom:none;}
+  .spec-row dt{padding:11px 15px;font-size:12.5px;color:#93a1af;background:#0e131a;font-weight:700;}
+  .spec-row dd{margin:0;padding:11px 15px;font-size:13px;color:#e2e9f0;}
+  @media(max-width:560px){ .spec-row{grid-template-columns:112px 1fr;} .spec-row dt{font-size:11.5px;} .spec-row dd{font-size:12.5px;} }
+
+  /* ── 후기 ─────────────────────────────────── */
+  .rev-sum-head{
+    display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:16px 18px;margin-bottom:16px;flex-wrap:wrap;
+  }
+  .rev-score{font-size:34px;font-weight:900;letter-spacing:-1.5px;line-height:1;}
+  .rev-score small{font-size:13px;color:var(--muted);font-weight:700;}
+  .rev-bars{flex:1;min-width:190px;}
+  .rev-bar{display:flex;align-items:center;gap:8px;font-size:11px;color:#8b99a7;margin:2px 0;}
+  .rev-bar .track{flex:1;height:5px;background:#1b232d;border-radius:99px;overflow:hidden;}
+  .rev-bar .fill{height:100%;background:linear-gradient(90deg,#c8ff3d,#9ad61f);}
+
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:900px){ .rev-grid{grid-template-columns:repeat(2,1fr);gap:9px;} }
+  .rev-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 13px 14px;cursor:pointer;}
+  .rev-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+  .rev-top .stars{font-size:12px;}
+  .rev-top .rdate{font-size:10.5px;color:#6e7c8a;}
+  .rev-meta{font-size:10.5px;color:#8494a4;margin-top:3px;}
+  .rev-card p{margin:8px 0 0;font-size:12.5px;color:#c8d3de;line-height:1.55;}
+  .rev-card img{margin-top:9px;border-radius:9px;width:100%;aspect-ratio:1/1;object-fit:cover;}
+  .rev-summary{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;}
+  .rev-summary-left{display:flex;flex-direction:column;gap:1px;}
+  .rev-summary-left .stars{font-size:12.5px;}
+  .rev-name{font-size:11.5px;color:#cfd8e3;font-weight:700;}
+  .rev-date{font-size:10.5px;color:#6e7c8a;}
+  .rev-toggle-hint{display:none;font-size:10.5px;color:var(--volt);font-weight:800;white-space:nowrap;}
+  .rev-body{display:block;}
+  @media(max-width:900px){
+    .rev-body{display:none;}
+    .rev-card.open .rev-body{display:block;}
+    .rev-toggle-hint{display:inline;}
+  }
+
+  /* ── 주문서 ───────────────────────────────── */
+  .checkout-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:20px;align-items:start;}
+  @media(max-width:900px){ .checkout-grid{grid-template-columns:1fr;} }
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;}
+  .panel h3{font-size:15px;margin:0 0 3px;font-weight:900;letter-spacing:-.3px;}
+  .panel .ph{font-size:12px;color:var(--muted);margin:0 0 15px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+  .form-grid .full{grid-column:1 / -1;}
+  @media(max-width:560px){ .form-grid{grid-template-columns:1fr;} }
+  .field label{display:block;font-size:11.5px;color:#a9b7c5;font-weight:700;margin-bottom:5px;}
+  .field input,.field select,.field textarea{
+    width:100%;height:42px;background:#0c1118;border:1px solid #263140;border-radius:10px;
+    color:#eef3f8;font-size:13.5px;padding:0 11px;font-family:inherit;outline:none;
+  }
+  .field textarea{height:64px;padding:10px 11px;resize:vertical;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--volt);}
+  .field .hint{font-size:10.5px;color:#7c8b9a;margin-top:4px;line-height:1.4;}
+  .inline-btn{
+    background:none;border:1px solid #2c3948;color:#a9b7c5;font-size:10.5px;
+    border-radius:7px;padding:3px 7px;cursor:pointer;margin-top:5px;
+  }
+  .notice{
+    background:#1a1408;border:1px solid #4a3a10;border-radius:10px;padding:10px 12px;
+    font-size:11.5px;color:#e9d9a8;margin-top:13px;line-height:1.5;
+  }
+
+  .sum-line{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#c3cedb;padding:5px 0;}
+  .sum-line b{color:#fff;font-weight:800;}
+  .sum-opt{font-size:11.5px;color:#8fa0b0;margin-top:2px;}
+  hr.sep{border:none;border-top:1px dashed #28323f;margin:12px 0;}
+  .coupon-box{display:flex;gap:7px;}
+  .coupon-box input{flex:1;height:40px;background:#0c1118;border:1px solid #263140;border-radius:10px;color:#fff;padding:0 11px;font-size:13px;font-family:inherit;}
+  .coupon-box button{height:40px;padding:0 15px;border:none;border-radius:10px;background:#243040;color:#dbe4ee;font-weight:800;font-size:12.5px;cursor:pointer;}
+  .total-line{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;}
+  .total-line span{font-size:12.5px;color:#b6c3d1;}
+  .total-line b{font-size:24px;font-weight:900;color:var(--volt);letter-spacing:-1px;}
+  .bank-card{background:#0c1118;border:1px solid #263140;border-radius:12px;padding:12px 13px;margin-top:13px;}
+  .bank-card .bk{font-size:11px;color:#8ea0b1;}
+  .bank-card .ac{font-size:15.5px;font-weight:900;letter-spacing:.3px;margin-top:2px;}
+  .bank-card .cp{margin-top:7px;background:#1d2836;border:none;border-radius:8px;color:#cfdbe8;font-size:11px;padding:5px 9px;cursor:pointer;}
+
+  /* ── FAQ ─────────────────────────────────── */
+  .faq-item{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px;overflow:hidden;}
+  .faq-q{width:100%;background:none;border:none;color:#e6edf4;text-align:left;padding:14px 16px;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px;}
+  .faq-q span{color:var(--volt);font-weight:900;}
+  .faq-a{display:none;padding:0 16px 15px;font-size:12.8px;color:#a8b6c4;line-height:1.65;}
+  .faq-item.open .faq-a{display:block;}
+  .faq-item.open .faq-q{color:var(--volt);}
+
+  /* ── 푸터 ─────────────────────────────────── */
+  footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 110px;color:#7f8d9b;font-size:12px;}
+  .foot-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .foot-top img{width:30px;height:30px;border-radius:8px;}
+  .foot-top strong{color:#dfe7ef;font-size:14px;letter-spacing:.3px;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 12px;}
+  .foot-links button{background:none;border:none;color:#93a2b1;font-size:11.5px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px;}
+  .foot-small{font-size:11px;line-height:1.7;color:#66727f;}
+
+  /* ── 플로팅 바 ─────────────────────────────── */
+  .floating-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;
+    background:rgba(9,12,17,.96);border-top:1px solid var(--line);
+    padding:9px 14px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(10px);
+  }
+  .floating-bar .fb-in{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1120px;margin:0 auto;}
+  .floating-opt{font-size:10.5px;color:#93a2b1;line-height:1.35;}
+  .floating-price{font-size:14px;font-weight:900;color:#fff;letter-spacing:-.4px;}
+  .floating-price small{display:block;font-size:10px;color:var(--volt);font-weight:800;}
+  .fb-btn{height:44px;padding:0 18px;border:none;border-radius:11px;background:linear-gradient(135deg,#d6ff57,#a7ef1c);color:#0a1200;font-weight:900;font-size:13.5px;white-space:nowrap;}
+  @media(max-width:900px){ .floating-bar{display:block;} footer{padding-bottom:96px;} }
+
+  /* ── 모달 ─────────────────────────────────── */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(3,5,8,.76);z-index:60;display:none;
+    align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px);
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal{
+    width:100%;max-width:430px;max-height:88vh;overflow:auto;
+    background:#0f141b;border:1px solid #243041;border-radius:18px;padding:20px;
+  }
+  .policy-body{font-size:12.5px;color:#a9b7c5;line-height:1.7;}
+  .policy-body h4{color:#fff;font-size:13.5px;margin:14px 0 5px;}
+  .receipt-card{border:1px solid #243041;border-radius:10px;padding:12px;margin-top:6px;background:#0b1016;font-size:11.5px;}
+  .receipt-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;color:#b7c4d1;}
+  .receipt-row.disc{color:#c8ff3d;}
+  .receipt-row.tot{border-top:1px dashed #2b3745;margin-top:6px;padding-top:7px;color:#fff;font-weight:900;font-size:13px;}
+
+  /* ── 주문 토스트 ───────────────────────────── */
+  .order-toast{
+    position:fixed;left:14px;bottom:78px;z-index:50;display:flex;gap:9px;align-items:flex-start;
+    max-width:300px;background:rgba(13,18,25,.97);border:1px solid #2a3746;border-radius:12px;
+    padding:10px 11px;box-shadow:0 14px 30px rgba(0,0,0,.45);
+    transform:translateY(14px);opacity:0;pointer-events:none;transition:.32s;
+  }
+  .order-toast.show{transform:none;opacity:1;pointer-events:auto;}
+  .order-toast-dot{width:8px;height:8px;border-radius:50%;background:var(--volt);margin-top:5px;flex:none;box-shadow:0 0 0 4px rgba(200,255,61,.14);}
+  .order-toast-text{font-size:11.5px;color:#c9d4df;line-height:1.45;}
+  .order-toast-text b{color:#fff;}
+  .ot-time{display:block;font-size:10px;color:#788797;margin-top:2px;}
+  .order-toast-close{background:none;border:none;color:#697786;font-size:15px;line-height:1;padding:0 2px;cursor:pointer;}
+  @media(max-width:900px){ .order-toast{bottom:82px;max-width:250px;} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  🎄 <b>크리스마스 특가</b> · 전 상품 무료배송 · <b>12/25 23:59</b>까지
+  <span class="cd" id="countdown">--:--:--</span>
+</div>
+
+<header>
+  <div class="wrap head-in">
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="RunBeam 로고" />
+      <span class="brand-txt"><strong>RUNBEAM</strong><span>런빔 · 나이트 러닝 기어</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#product-top">제품</a>
+      <a href="#compare">비교</a>
+      <a href="#reviews">후기</a>
+      <a href="#shipping">배송·교환</a>
+      <a href="#faq">FAQ</a>
+      <a href="#checkout-section">주문서</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ══════════ 상품 상단 ══════════ -->
+  <section class="wrap" id="product-top" style="padding-top:0;">
+    <div class="hero">
+      <div class="gallery">
+        <span class="g-badge" id="editionBadge">1쌍 = 클립 2개 · 4가지 색</span>
+        <img class="main-img" id="mainImg" src="hero.jpg" alt="런빔 LED 신발 클립을 착용한 러닝화" />
+        <div class="thumbs" id="thumbs">
+          <button type="button" class="active" data-src="hero.jpg"><img src="hero.jpg" alt="야간 착용" /></button>
+          <button type="button" data-src="shoe-colors.jpg"><img src="shoe-colors.jpg" alt="운동화와 8가지 색 클립" /></button>
+          <button type="button" data-src="color-lineup.jpg"><img src="color-lineup.jpg" alt="색상 라인업" /></button>
+          <button type="button" data-src="night-run.jpg"><img src="night-run.jpg" alt="야간 러닝" /></button>
+          <button type="button" data-src="street-night.jpg"><img src="street-night.jpg" alt="밤거리 착용" /></button>
+          <button type="button" data-src="product-pair.jpg"><img src="product-pair.jpg" alt="제품 클로즈업" /></button>
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="rate">
+          <span class="stars">★★★★★</span>
+          <b>4.6</b>
+          <i>· 구매 후기 339건 · 누적 5,000+ 판매</i>
+        </div>
+        <h1>밤에 뛰어도,<br /><em>뒤에서 오는 차가 먼저 봅니다.</em></h1>
+        <p class="sub">신발 뒤꿈치에 1초 만에 끼우는 LED 클립. 보행마다 빛이 움직여 운전자 눈에 먼저 들어옵니다.</p>
+
+        <ul class="bullets">
+          <li><span>✓</span> 헤드라이트 높이, 뒤꿈치에서 깜빡이는 빛</li>
+          <li><span>✓</span> 상시 · 점멸 · 끔 3단계, 버튼 하나로</li>
+          <li><span>✓</span> 공구 없이 클립으로 장착 — 신발끈·손목·자전거에도</li>
+          <li><span>✓</span> 버튼 건전지 2개 포함, 받자마자 사용</li>
+        </ul>
+
+        <div class="price-box">
+          <div class="price-row">
+            <span class="off" id="offBadge">25% OFF</span>
+            <span class="price-main" id="priceMain">29,900원</span>
+            <span class="price-old" id="priceOld">39,900원</span>
+          </div>
+          <p class="price-note">● 주문서에서 쿠폰 <b>"크리스마스2026"</b> 입력 시 <b id="couponPrice">19,900원</b>에 구매 가능! <span style="color:#7d8b99;">(25,000원 이상)</span></p>
+        </div>
+
+        <div class="step-head">
+          <strong>색상</strong>
+          <span class="step-sel" id="colorSelLabel">선택됨: <b>그린</b></span>
+        </div>
+        <div class="opt-grid" id="colorGrid"></div>
+
+        <div class="step-head">
+          <strong>구성</strong>
+          <span class="step-sel" id="packSelLabel">선택됨: <b>1쌍 (2개)</b></span>
+        </div>
+        <div class="opt-grid bundle" id="packGrid"></div>
+
+        <div class="qty-row">
+          <span style="font-size:12.5px;font-weight:700;">수량 <span class="stock-note calm" id="stockNote"></span></span>
+          <div class="qty-box">
+            <button type="button" id="qtyMinus" aria-label="수량 줄이기">-</button>
+            <span class="qty-num" id="qtyVal">1</span>
+            <button type="button" id="qtyPlus" aria-label="수량 늘리기">+</button>
+          </div>
+        </div>
+
+        <a href="#checkout-section" class="cta-big" id="heroCta">선택 옵션으로 주문서 작성하기</a>
+        <div class="cta-sub">
+          <span>🚚 무료배송</span><span>⏱ 평균 7~14일</span><span>🔁 불량 시 교환·환불</span>
+        </div>
+        <div class="chips">
+          <span class="chip">1쌍 = 클립 2개 (양발)</span>
+          <span class="chip">버튼 건전지 포함</span>
+          <span class="chip">생활 방수</span>
+          <span class="chip">1개 약 45g</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ 배너 ══════════ -->
+    <div class="banner-sec">
+      <img src="banner-night.jpg" alt="밤길을 달리는 러너의 발" />
+      <div class="veil">
+        <h2>어두운 길, 검은 옷.<br /><em>차는 3초 전에야 당신을 봅니다.</em></h2>
+        <p>해가 6시에 지는 계절, 반사 소재는 빛을 받아야만 빛납니다. 런빔은 스스로 빛나서, 뒤에서 오는 차에 먼저 보입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 특징 ══════════ -->
+  <section class="wrap" id="features">
+    <div class="sec-head">
+      <div class="sec-kicker">WHY RUNBEAM</div>
+      <h2>밤길에서 필요한 것만 담았습니다</h2>
+      <p>비싼 LED 운동화를 새로 살 필요 없이, 지금 신는 신발에.</p>
+    </div>
+    <div class="features">
+      <div class="fcard">
+        <div class="ico">🚗</div>
+        <strong>차가 보는 높이</strong>
+        <p>뒤꿈치에 붙은 빛이 걸음마다 위아래로 움직입니다. 운전자가 가장 먼저 감지하는 움직이는 점광원이에요.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico">🔘</div>
+        <strong>3단계 점등</strong>
+        <p>한 번 누르면 상시 점등, 두 번이면 점멸, 세 번이면 꺼짐. 밝은 대로에서는 끄고 어두운 골목에서 켜세요.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico">⚡</div>
+        <strong>1초 장착</strong>
+        <p>공구도, 접착제도 필요 없습니다. 뒤꿈치에 끼우고 버튼만 누르면 끝. 신발끈이나 손목, 자전거에도 걸 수 있어요.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico">🪶</div>
+        <strong>45g, 거의 안 느껴짐</strong>
+        <p>9 × 6.5 × 3cm, 한 개 약 45g. 오래 달려도 발목에 무게가 걸리지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 비교 ══════════ -->
+  <section class="wrap" id="compare">
+    <div class="sec-head">
+      <div class="sec-kicker">COMPARE</div>
+      <h2>다른 방법과 비교해 봤습니다</h2>
+      <p>반사 스티커, 손전등, LED 운동화 — 각각 아쉬운 점이 있습니다.</p>
+    </div>
+    <div class="compare">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th class="col-us">런빔 LED 클립</th>
+            <th>반사 스티커</th>
+            <th>휴대폰 손전등</th>
+            <th>LED 운동화</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>스스로 빛남</td>
+            <td class="col-us yes">● 스스로 점등</td>
+            <td class="no">빛을 받아야 반짝</td>
+            <td class="yes">●</td>
+            <td class="yes">●</td>
+          </tr>
+          <tr>
+            <td>빛의 위치</td>
+            <td class="col-us yes">뒤꿈치 · 걸음마다 움직임</td>
+            <td class="no">붙인 곳 고정</td>
+            <td class="no">손에 들고 있어야</td>
+            <td>신발에 내장</td>
+          </tr>
+          <tr>
+            <td>장착</td>
+            <td class="col-us yes">1초 클립 · 신발 안 가림</td>
+            <td class="yes">붙이면 끝</td>
+            <td class="no">손이 하나 묶임</td>
+            <td class="no">신발을 새로 사야</td>
+          </tr>
+          <tr>
+            <td>전원</td>
+            <td class="col-us">버튼 건전지 2개 (포함)</td>
+            <td class="no">없음</td>
+            <td>충전 필요</td>
+            <td>충전 필요</td>
+          </tr>
+          <tr>
+            <td>가격</td>
+            <td class="col-us yes">1쌍 29,900원</td>
+            <td>3,000원대</td>
+            <td>무료지만 불편</td>
+            <td class="no">10만 원대</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════ 사용법 ══════════ -->
+  <section class="wrap" id="install">
+    <div class="sec-head">
+      <div class="sec-kicker">HOW TO</div>
+      <h2>끼우고, 누르고, 집에 오면 빼두세요</h2>
+      <p>설명서가 없어도 30초면 압니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="scard">
+        <img src="rev-09.jpg" alt="신발 뒤꿈치에 클립을 장착한 모습" />
+        <div class="sc-body">
+          <span class="num">STEP 01</span>
+          <strong>뒤꿈치에 끼우기</strong>
+          <p>클립 입구를 신발 뒤꿈치에 맞춰 밀어 넣습니다. 두꺼운 부츠는 조금 힘을 줘야 해요. 신발끈에 걸어도 됩니다.</p>
+        </div>
+      </div>
+      <div class="scard">
+        <img src="color-lineup.jpg" alt="색상별 LED 클립" />
+        <div class="sc-body">
+          <span class="num">STEP 02</span>
+          <strong>버튼으로 점등</strong>
+          <p>가운데 버튼을 한 번 누르면 상시, 두 번이면 점멸, 세 번이면 꺼집니다. 밝은 곳에선 꺼 두세요.</p>
+        </div>
+      </div>
+      <div class="scard">
+        <img src="product-pair.jpg" alt="클립 1쌍" />
+        <div class="sc-body">
+          <span class="num">STEP 03</span>
+          <strong>쓰고 나면 빼서 보관</strong>
+          <p>다 쓰면 빼서 서랍에 넣어 두세요. 빛이 약해지면 뒤쪽 버튼형 건전지 2개만 교체하면 됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 사양 ══════════ -->
+  <section class="wrap" id="specs">
+    <div class="sec-head">
+      <div class="sec-kicker">SPEC</div>
+      <h2>제품 사양</h2>
+    </div>
+    <dl class="specs">
+      <div class="spec-row"><dt>구성</dt><dd>LED 클립 1개 + 버튼형 건전지 2개 (1쌍 = 클립 2개)</dd></div>
+      <div class="spec-row"><dt>소재</dt><dd>ABS 플라스틱 + 실리콘 그립 패드, LED</dd></div>
+      <div class="spec-row"><dt>크기 / 무게</dt><dd>9 × 6.5 × 3cm / 약 45g (1개 기준)</dd></div>
+      <div class="spec-row"><dt>점등 모드</dt><dd>상시 점등 · 점멸 · 끔 (3단계)</dd></div>
+      <div class="spec-row"><dt>전원</dt><dd>버튼형 건전지 2개, 교체형 (제품에 포함)</dd></div>
+      <div class="spec-row"><dt>방수</dt><dd>생활 방수 (가벼운 물 튀김 정도) — 폭우·물놀이에는 권장하지 않습니다</dd></div>
+      <div class="spec-row"><dt>색상</dt><dd>그린 · 레드 · 핑크 · 블루</dd></div>
+      <div class="spec-row"><dt>사용처</dt><dd>야간 러닝, 라이딩, 야간 산책, 반려견 산책, 캠핑, 공연·페스티벌</dd></div>
+      <div class="spec-row"><dt>원산지</dt><dd>중국 (해외 직배송)</dd></div>
+    </dl>
+  </section>
+
+  <!-- ══════════ 후기 ══════════ -->
+  <section class="wrap" id="reviews">
+    <div class="sec-head">
+      <div class="sec-kicker">REVIEWS</div>
+      <h2>실제 구매자 후기</h2>
+      <p>해외 구매자 포토후기를 한국어로 옮기고, 단점도 그대로 적었습니다.</p>
+    </div>
+    <div class="rev-sum-head">
+      <div class="rev-score">4.6<small> / 5.0</small></div>
+      <div class="rev-bars">
+        <div class="rev-bar"><span>5점</span><span class="track"><span class="fill" style="width:71%"></span></span><span>71%</span></div>
+        <div class="rev-bar"><span>4점</span><span class="track"><span class="fill" style="width:24%"></span></span><span>24%</span></div>
+        <div class="rev-bar"><span>3점</span><span class="track"><span class="fill" style="width:3%"></span></span><span>3%</span></div>
+        <div class="rev-bar"><span>2점↓</span><span class="track"><span class="fill" style="width:2%"></span></span><span>2%</span></div>
+      </div>
+      <div style="font-size:11.5px;color:#8b99a7;">구매 인증 후기 <b style="color:#fff">339</b>건<br />사진 후기 62건</div>
+    </div>
+
+    <div class="rev-grid" id="revGrid">
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★★</span><span class="rdate">2026.12.04</span></div>
+        <div class="rev-meta">김*연 · 그린 1쌍</div>
+        <p>밤 10시에 강아지 산책할 때 신발에 끼웠는데 진짜 멀리서도 보여요. 골목이라 차가 자주 들어오는데 이거 하고 나서는 차가 먼저 서 주더라고요. 생각보다 밝아서 놀랐습니다.</p>
+        <img src="rev-01.jpg" alt="그린 클립을 끼운 신발" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★☆</span><span class="rdate">2026.12.03</span></div>
+        <div class="rev-meta">이*호 · 그린 1쌍</div>
+        <p>작고 가벼워서 좋아요. 뒤꿈치에 끼우면 흔들리지 않고 잘 붙어 있습니다. 다만 신발이 두꺼우면 입구가 빡빡해서 한참 밀어 넣어야 해요. 얇은 러닝화에는 딱입니다.</p>
+        <img src="rev-02.jpg" alt="그린 클립 클로즈업" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★☆</span><span class="rdate">2026.12.01</span></div>
+        <div class="rev-meta">박*진 · 블루 1쌍</div>
+        <p>포장은 비닐 봉투에 담겨 옵니다. 구성은 클립하고 건전지. 설명서는 없는데 버튼 눌러 보면 바로 알 수 있어요. 배송은 11일 걸렸습니다.</p>
+        <img src="rev-03.jpg" alt="제품 포장" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★★</span><span class="rdate">2026.11.30</span></div>
+        <div class="rev-meta">최*아 · 레드 1쌍</div>
+        <p>자전거 탈 때 발목에 걸어 봤는데 이것도 잘 보여요. 빨간색이 제일 눈에 띄는 것 같아서 남편 거까지 두 개 샀습니다. 버튼도 딱딱하지 않고 적당해요.</p>
+        <img src="rev-04.jpg" alt="레드 클립" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★☆</span><span class="rdate">2026.11.28</span></div>
+        <div class="rev-meta">정*우 · 레드 1쌍</div>
+        <p>밝기는 만족합니다. 한 가지 아쉬운 건 버튼이 조금 뻑뻑해서 두꺼운 장갑 끼고는 누르기 힘들어요. 겨울에 장갑 쓰고 다니면 벗고 눌러야 합니다.</p>
+        <img src="rev-05.jpg" alt="레드 클립 버튼" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★★</span><span class="rdate">2026.11.27</span></div>
+        <div class="rev-meta">한*슬 · 핑크 1쌍</div>
+        <p>핑크색이 화면이랑 똑같이 예뻐요. 새벽에 조깅하는데 옷이 다 검정이라 이거라도 있어야 안심됩니다. 무게도 거의 안 느껴져요.</p>
+        <img src="rev-06.jpg" alt="핑크 클립을 든 손" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★★</span><span class="rdate">2026.11.25</span></div>
+        <div class="rev-meta">오*민 · 그린 2쌍</div>
+        <p>2쌍 주문해서 하나는 제 거 하나는 같이 뛰는 친구 줬어요. 둘 다 만족. 건전지가 들어 있어서 받자마자 쓸 수 있는 게 제일 편했습니다.</p>
+        <img src="rev-07.jpg" alt="그린 클립 두 개" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★★</span><span class="rdate">2026.11.24</span></div>
+        <div class="rev-meta">서*준 · 블루 1쌍</div>
+        <p>흰 운동화에 파란색 끼웠는데 밤에 보면 진짜 예쁩니다. 사진처럼 빛이 부드럽게 퍼져요. 점멸 모드는 처음에만 쓰고 요즘은 상시로 켜 둡니다.</p>
+        <img src="rev-08.jpg" alt="흰 운동화에 파란 클립" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★★</span><span class="rdate">2026.11.22</span></div>
+        <div class="rev-meta">강*희 · 블루 1쌍</div>
+        <p>퇴근하고 밤에 한강 걷는데 이거 하나로 확실히 다릅니다. 뒤에서 오는 자전거도 피해 가요. 발에 뭐 차는 느낌도 없고요.</p>
+        <img src="rev-09.jpg" alt="흰 운동화 파란 불빛" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★★</span><span class="rdate">2026.11.21</span></div>
+        <div class="rev-meta">윤*지 · 그린 1쌍</div>
+        <p>비 오는 날에도 신고 나갔는데 물이 튀는 정도는 괜찮았어요. 다만 완전히 젖으면 안 될 것 같아서 그날은 일찍 들어왔습니다.</p>
+        <img src="rev-10.jpg" alt="파란 클립 착용" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★☆</span><span class="rdate">2026.11.19</span></div>
+        <div class="rev-meta">임*택 · 그린 1쌍</div>
+        <p>생각보다 밝아서 마주 오는 사람 눈을 좀 찌는 것 같아요. 그래서 사람 많은 길에서는 점멸로 쓰고 있어요. 성능은 만족합니다.</p>
+        <img src="rev-11.jpg" alt="그린 클립 불빛" />
+      </article>
+
+      <article class="rev-card">
+        <div class="rev-top"><span class="stars">★★★★★</span><span class="rdate">2026.11.18</span></div>
+        <div class="rev-meta">조*은 · 레드 1쌍</div>
+        <p>아이 학원 데리러 갈 때 씁니다. 검은 코트에 검은 부츠라 밤에 안 보였는데 이제는 아이가 먼저 알아봐요. 부츠에도 들어갑니다.</p>
+        <img src="rev-12.jpg" alt="레드 클립" />
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════ 주문서 ══════════ -->
+  <section class="wrap" id="checkout-section">
+    <div class="sec-head">
+      <div class="sec-kicker">ORDER</div>
+      <h2>주문서 작성</h2>
+      <p>아래 정보를 남겨 주시면 확인 후 입금 안내를 드립니다.</p>
+    </div>
+    <form id="orderForm" class="checkout-grid">
+      <div class="panel">
+        <h3>배송 정보</h3>
+        <p class="ph">해외 직배송이라 개인통관고유부호가 필요합니다.</p>
+        <div class="form-grid">
+          <div class="field"><label>수령인 이름 *</label><input type="text" id="oName" placeholder="홍길동" required /></div>
+          <div class="field"><label>연락처 *</label><input type="tel" id="oPhone" placeholder="010-0000-0000" required /></div>
+          <div class="field"><label>우편번호 *</label><input type="text" id="oZip" placeholder="우편번호 (예: 52300)" required /></div>
+          <div class="field">
+            <label>개인통관고유부호 *</label>
+            <input type="text" id="oPccc" placeholder="예: P123456789012" maxlength="13" pattern="[Pp][0-9]{12}" title="P로 시작하는 13자리 개인통관고유부호를 입력해 주세요." required />
+            <div class="hint">관세청 유니패스에서 무료로 발급됩니다.</div>
+          </div>
+          <div class="field full"><label>주소 *</label><input type="text" id="oAddress" placeholder="도로명 주소 + 상세주소" required /></div>
+          <div class="field full">
+            <label>배송 요청사항</label>
+            <select id="oMemoSelect">
+              <option value="">선택 안 함</option>
+              <option value="문 앞에 놓아주세요.">문 앞에 놓아주세요.</option>
+              <option value="경비실에 맡겨주세요.">경비실에 맡겨주세요.</option>
+              <option value="배송 전 연락주세요.">배송 전 연락주세요.</option>
+              <option value="기타(직접 입력)">기타(직접 입력)</option>
+            </select>
+            <div id="memoCustomWrap" style="display:none;margin-top:7px;">
+              <input type="text" id="oMemoCustom" placeholder="요청사항을 입력해 주세요" />
+            </div>
+          </div>
+          <div class="field full">
+            <label>입금자명 *</label>
+            <input type="text" id="oDepositor" placeholder="실제 입금하실 분 성함" required />
+            <button type="button" class="inline-btn" id="sameNameBtn">수령인 이름과 동일하게 입력</button>
+          </div>
+        </div>
+        <div class="notice">
+          ⓘ 주문 접수 후 <b>국민은행 6349-9074-5044-13</b> 로 입금해 주세요. 입금 확인 후 1~3영업일 안에 발주가 들어갑니다.
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>주문 요약</h3>
+        <p class="ph">쿠폰을 적용하면 금액이 바로 바뀝니다.</p>
+        <div class="sum-line"><span>선택 옵션</span><b id="sumOptionText">그린 · 1쌍 (2개) × 1</b></div>
+        <div class="sum-line"><span>상품 금액</span><span id="subTotalText">29,900원</span></div>
+        <div class="sum-line"><span>정가 대비 절약</span><span id="saveText" style="color:#c8ff3d;">10,000원</span></div>
+        <div class="sum-line" id="discountRow" style="display:none;color:#c8ff3d;font-weight:800;">
+          <span id="discountLabel">쿠폰 할인</span><span id="discountAmount">-0원</span>
+        </div>
+        <hr class="sep" />
+        <div class="coupon-box">
+          <input type="text" id="couponInput" placeholder="쿠폰 코드 입력 (예: 크리스마스2026)" />
+          <button type="button" id="applyCouponBtn">적용</button>
+        </div>
+        <div id="couponMsg" style="font-size:11.5px;min-height:18px;margin-top:4px;color:#8fa0b0;"></div>
+        <div class="total-line"><span>최종 입금금액</span><b id="finalTotalText">29,900원</b></div>
+        <button type="submit" class="cta-big" style="margin-top:14px;height:50px;font-size:15px;" id="submitBtn">주문 완료하기</button>
+        <div class="bank-card">
+          <div class="bk">입금 계좌 (국민은행)</div>
+          <div class="ac" id="acctText">6349-9074-5044-13</div>
+          <button type="button" class="cp" id="copyAccountBtn">계좌번호 복사</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ══════════ 배송·교환 ══════════ -->
+  <section class="wrap" id="shipping">
+    <div class="sec-head">
+      <div class="sec-kicker">SHIPPING &amp; RETURN</div>
+      <h2>배송 · 교환 · 환불</h2>
+    </div>
+    <div class="features" style="grid-template-columns:repeat(3,1fr);">
+      <div class="fcard">
+        <div class="ico">🚚</div>
+        <strong>배송 안내</strong>
+        <p>결제 확인 후 1~3영업일 내 발주, 평균 7~14영업일 소요. 전 상품 무료배송이며, 배송 중 관세가 발생하면 판매자가 부담합니다.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico">🔁</div>
+        <strong>교환 · 환불</strong>
+        <p>수령 후 7일 내 신청 가능. 불량·오배송은 왕복 배송비 판매자 부담으로 교환 또는 전액 환불해 드립니다.</p>
+      </div>
+      <div class="fcard">
+        <div class="ico">💬</div>
+        <strong>문의</strong>
+        <p>인스타그램 <b style="color:#c8ff3d;">@runbeamkr</b> DM으로 주문번호와 함께 남겨 주세요. 영업일 기준 24시간 내 답변드립니다.</p>
+      </div>
+    </div>
+    <div class="notice" style="margin-top:14px;">
+      단순 변심 반품은 수령 후 7일 내 가능하며 왕복 배송비(약 6,000원)가 발생합니다. 사용 흔적이 있거나 포장이 훼손된 경우 교환·환불이 어려울 수 있습니다.
+    </div>
+  </section>
+
+  <!-- ══════════ FAQ ══════════ -->
+  <section class="wrap" id="faq">
+    <div class="sec-head">
+      <div class="sec-kicker">FAQ</div>
+      <h2>자주 묻는 질문</h2>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button">정말 차가 알아보나요? <span>+</span></button>
+      <div class="faq-a">빛이 뒤꿈치, 그러니까 헤드라이트 높이에서 걸음마다 움직입니다. 운전자가 밤에 가장 먼저 인지하는 것이 움직이는 점광원이라, 검은 옷을 입었을 때와 차이가 큽니다. 다만 밝은 대로나 낮에는 효과가 거의 없으니 그럴 땐 꺼 두셔도 됩니다.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">1쌍이면 몇 개인가요? <span>+</span></button>
+      <div class="faq-a">1쌍 = 클립 2개입니다. 양발에 하나씩 끼우시면 됩니다. 2쌍은 4개, 4쌍은 8개예요. 같은 색으로 1쌍을 드리며, 2쌍 이상은 색상을 섞어서 보내드릴 수도 있습니다(주문 메모에 적어 주세요).</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">건전지는 포함인가요? 얼마나 가나요? <span>+</span></button>
+      <div class="faq-a">버튼형 건전지 2개가 클립마다 들어 있어 받자마자 사용할 수 있습니다. 상시 점등으로 오래 켜 두면 며칠 안에 닳을 수 있고, 점멸 모드는 더 오래갑니다. 건전지는 시중에서 쉽게 구할 수 있는 버튼형으로, 뒤쪽 덮개를 열어 교체하시면 됩니다.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">어떤 신발에 맞나요? <span>+</span></button>
+      <div class="faq-a">대부분의 러닝화·운동화·스니커즈 뒤꿈치에 맞습니다. 입구가 있는 클립 구조라 두꺼운 등산화·부츠는 조금 빡빡할 수 있고, 아주 얇은 슬립온은 흔들릴 수 있습니다. 신발끈에 걸거나 손목·자전거에도 장착할 수 있습니다.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">비 와도 쓸 수 있나요? <span>+</span></button>
+      <div class="faq-a">생활 방수 수준이라 가벼운 물 튀김은 괜찮습니다. 다만 폭우나 물놀이처럼 물에 잠기는 상황에는 넣지 마세요. 젖었을 때는 물기를 닦아 말린 뒤 사용하시면 됩니다.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">배송은 얼마나 걸리나요? <span>+</span></button>
+      <div class="faq-a">입금 확인 후 1~3영업일 내에 발주가 들어가고, 평균 7~14영업일 정도 걸립니다. 해외 직배송이라 통관 상황에 따라 하루이틀 더 걸릴 수 있어요. 배송 조회가 필요하시면 DM 주시면 확인해 드립니다.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">교환·환불은 어떻게 하나요? <span>+</span></button>
+      <div class="faq-a">수령 후 7일 내에 @runbeamkr DM으로 주문번호와 사진을 보내 주세요. 불량이나 오배송은 왕복 배송비를 저희가 부담하고, 단순 변심은 왕복 배송비가 발생합니다. 사용 흔적이 있으면 교환·환불이 어려울 수 있습니다.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button">결제는 어떻게 하나요? <span>+</span></button>
+      <div class="faq-a">현재 국민은행 계좌이체만 받고 있습니다. 주문서를 보내 주시면 화면에 계좌와 금액이 나오고, 입금자명이 확인되면 발주가 들어갑니다. 카드 결제는 준비 중입니다.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <img src="logo.png" alt="RunBeam" />
+      <strong>RUNBEAM | 런빔</strong>
+    </div>
+    <div class="foot-links">
+      <button type="button" data-policy="terms">이용약관</button>
+      <button type="button" data-policy="privacy">개인정보처리방침</button>
+      <button type="button" data-policy="shipping">배송·교환·환불 정책</button>
+    </div>
+    <div class="foot-small">
+      문의 · 인스타그램 <b>@runbeamkr</b> DM (영업일 24시간 내 답변)<br />
+      결제 · 국민은행 6349-9074-5044-13 (계좌이체)<br />
+      © 2026 RunBeam. 해외 직배송 상품으로 통관 상황에 따라 배송이 지연될 수 있습니다.
+    </div>
+  </div>
+</footer>
+
+<!-- 플로팅 주문 바 -->
+<div class="floating-bar" id="floatingBar">
+  <div class="fb-in">
+    <div>
+      <span class="floating-opt" id="floatingOptText">그린 · 1쌍 (2개) × 1</span>
+      <span class="floating-price" id="floatingPriceText">29,900원 <small>코드 적용 시 19,900원</small></span>
+    </div>
+    <button type="button" class="fb-btn" id="floatingCta">주문하기</button>
+  </div>
+</div>
+
+<!-- 주문 알림 토스트 -->
+<div class="order-toast" id="orderToast" role="status" aria-live="polite" aria-hidden="true">
+  <span class="order-toast-dot"></span>
+  <div class="order-toast-text" id="orderToastText"></div>
+  <button type="button" class="order-toast-close" id="orderToastClose" aria-label="주문 알림 닫기">×</button>
+</div>
+
+<!-- 정책 모달 -->
+<div class="modal-backdrop" id="policyModal">
+  <div class="modal">
+    <h3 id="policyTitle" style="font-size:17px;font-weight:900;margin:0 0 10px;">이용약관</h3>
+    <div class="policy-body" id="policyBody"></div>
+    <button type="button" id="closePolicyBtn" style="margin-top:16px;width:100%;height:44px;border:none;border-radius:12px;background:linear-gradient(135deg,#d6ff57,#a7ef1c);color:#0a1200;font-weight:900;cursor:pointer;font-family:inherit;">확인</button>
+  </div>
+</div>
+
+<!-- 입금 / 주문완료 모달 -->
+<div class="modal-backdrop" id="bankModal">
+  <div class="modal">
+    <h3 id="modalTitle" style="font-size:18px;font-weight:900;margin:0 0 4px;">🏦 국민은행 계좌이체 안내</h3>
+    <p id="modalDesc" style="font-size:12.5px;color:#9aa6b4;margin:0 0 12px;">아래 계좌로 입금해 주시면 확인 후 발송됩니다.</p>
+    <div class="bank-card" style="margin-top:0;">
+      <div class="bk">국민은행 · 입금 계좌</div>
+      <div class="ac">6349-9074-5044-13</div>
+      <button type="button" class="cp" id="copyAccountBtn2">계좌번호 복사</button>
+    </div>
+    <div id="modalPayRow" style="margin-top:10px;font-size:15px;font-weight:900;color:#fff;"></div>
+    <div id="receiptSlot" style="display:none;"></div>
+    <div class="receipt-actions" id="receiptActions" style="display:none;margin-top:10px;">
+      <button type="button" class="cp" id="saveReceiptBtn" style="width:100%;height:38px;font-size:12px;">🧾 주문확인서 이미지로 저장</button>
+    </div>
+    <button type="button" id="closeModalBtn" style="margin-top:13px;width:100%;height:44px;border:none;border-radius:12px;background:linear-gradient(135deg,#d6ff57,#a7ef1c);color:#0a1200;font-weight:900;cursor:pointer;font-family:inherit;">확인</button>
+  </div>
+</div>
+
+<script>
+  // ══════════════════════════════════════════════════════════
+  //  RUNBEAM · 상품 정의 · 가격 · 재고 · 상태
+  // ══════════════════════════════════════════════════════════
+  const COUPON_MIN = 25000;
+  const COUPON_CODE = '크리스마스2026';
+  const COUPON_AMOUNT = 10000;
+  const COUPONS = {
+    '크리스마스2026': { code: '크리스마스2026', amount: 10000 },
+    'GIFT4U': { code: 'GIFT4U', amount: 15000 }
+  };
+  function findCoupon(raw) {
+    const key = String(raw == null ? '' : raw).trim().toUpperCase();
+    if (!key) return null;
+    if (key === 'GIFT4U') return COUPONS['GIFT4U'];
+    if (key === COUPON_CODE.toUpperCase()) return COUPONS['크리스마스2026'];
+    return null;
+  }
+
+  // 색상 · 재고(개수). 2026-12-06 17:00 KST 알리 링크 B(3256811489850855) 실측
+  // green Only 8 left / blue Only 3 left / red·pink 재고 넉넉
+  const COLORS = [
+    { key: '그린', hex: '#6dff4d', stock: 8 },
+    { key: '레드', hex: '#ff3b30', stock: 99 },
+    { key: '핑크', hex: '#ff5fa2', stock: 99 },
+    { key: '블루', hex: '#2f8bff', stock: 3 }
+  ];
+
+  const PACKS = [
+    { key: 'pair',   name: '1쌍', sub: '클립 2개 · 양발', pieces: 2, price: 29900, list: 39900, tag: '기본' },
+    { key: 'duo',    name: '2쌍', sub: '클립 4개 · 커플·가족', pieces: 4, price: 49900, list: 79800, tag: '최다 구매' },
+    { key: 'family', name: '4쌍', sub: '클립 8개 · 동호회·선물', pieces: 8, price: 84900, list: 159600, tag: '개당 최저' }
+  ];
+  const MAX_PIECES = 10; // 알리 1회 10개까지 주문 가능
+
+  let state = { color: '그린', pack: 'pair', qty: 1, coupon: null };
+
+  function colorInfo() { return COLORS.find(c => c.key === state.color) || COLORS[0]; }
+  function packInfo() { return PACKS.find(p => p.key === state.pack) || PACKS[0]; }
+  function priceNow() { return packInfo().price; }
+  function listNow() { return packInfo().list; }
+  function piecesNow() { return packInfo().pieces * state.qty; }
+
+  function packAvailable(pack) {
+    const c = colorInfo();
+    if (c.stock < pack.pieces) return 0;
+    return Math.max(0, Math.floor(Math.min(c.stock, MAX_PIECES) / pack.pieces));
+  }
+  function maxQty() {
+    const avail = packAvailable(packInfo());
+    return Math.max(1, Math.min(10, avail || 0) || 1);
+  }
+  function isSoldOut() { return packAvailable(packInfo()) < 1; }
+  function couponDiscount(sub) {
+    if (!state.coupon || sub < COUPON_MIN) return 0;
+    return Math.max(0, Math.min(state.coupon.amount, sub));
+  }
+
+  const RB_STORE = {
+    name: 'RUNBEAM (런빔)',
+    handle: '@runbeamkr',
+    bank: '국민은행',
+    account: '6349-9074-5044-13',
+    product: 'RunBeam 런빔 LED 신발 클립'
+  };
+  let lastOrder = null;
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function won(n) { return `${Number(n).toLocaleString('ko-KR')}원`; }
+  function makeOrderNo(d0) {
+    const d = d0 || new Date();
+    return `RB-${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+  }
+  function formatDateTime(d) {
+    return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+  function escapeHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // ── 렌더링 ─────────────────────────────────
+  function renderColors() {
+    const grid = document.getElementById('colorGrid');
+    grid.innerHTML = COLORS.map((c, i) => {
+      const pairs = Math.floor(c.stock / 2);
+      const low = pairs > 0 && pairs < 10;
+      return `<button type="button" class="opt-card ${state.color === c.key ? 'active' : ''}" data-color="${c.key}" aria-pressed="${state.color === c.key}">
+        <span class="dot" style="background:${c.hex};box-shadow:0 0 12px ${c.hex}88;"></span>
+        ${c.key}
+        <small>${pairs > 0 ? '1쌍 ' + won(29900) : '재고 확인 중'}</small>
+        ${low ? `<span class="stock-tag">잔여 ${pairs}쌍</span>` : ''}
+      </button>`;
+    }).join('');
+    grid.querySelectorAll('[data-color]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.color = b.dataset.color;
+        if (isSoldOut()) { state.pack = 'pair'; }
+        state.qty = 1;
+        renderAll();
+      });
+    });
+  }
+
+  function renderPacks() {
+    const grid = document.getElementById('packGrid');
+    grid.innerHTML = PACKS.map(p => {
+      const avail = packAvailable(p);
+      const sold = avail < 1;
+      const per = Math.round(p.price / (p.pieces / 2) / 100) * 100;
+      return `<button type="button" class="opt-card pack ${state.pack === p.key ? 'active' : ''} ${sold ? 'sold' : ''}" data-pack="${p.key}" ${sold ? 'disabled' : ''}>
+        <span class="pk-top"><span class="pk-tag">${p.tag}</span></span>
+        <span class="pk-name">${p.name}</span>
+        <span class="pk-price">${won(p.price)}</span>
+        <small class="pk-sub">${p.sub}<br />1쌍당 ${won(per)}</small>
+      </button>`;
+    }).join('');
+    grid.querySelectorAll('[data-pack]').forEach(b => {
+      b.addEventListener('click', () => {
+        if (b.disabled) return;
+        state.pack = b.dataset.pack;
+        state.qty = 1;
+        if (state.coupon && priceNow() * state.qty < COUPON_MIN) state.coupon = null;
+        renderAll();
+      });
+    });
+  }
+
+  function renderSummary() {
+    const p = priceNow();
+    const sub = p * state.qty;
+    const disc = couponDiscount(sub);
+    const total = Math.max(0, sub - disc);
+    const pack = packInfo();
+
+    document.getElementById('colorSelLabel').innerHTML = `선택됨: <b>${state.color}</b>`;
+    document.getElementById('packSelLabel').innerHTML = `선택됨: <b>${pack.name} (${pack.pieces}개)</b>`;
+    document.getElementById('priceMain').textContent = won(p);
+    document.getElementById('priceOld').textContent = won(listNow());
+    const off = Math.round((1 - p / listNow()) * 100);
+    document.getElementById('offBadge').textContent = `${off}% OFF`;
+    const cp = Math.max(0, p - COUPON_AMOUNT);
+    document.getElementById('couponPrice').textContent = won(cp);
+
+    document.getElementById('sumOptionText').textContent = `${state.color} · ${pack.name} (${pack.pieces}개) × ${state.qty}`;
+    document.getElementById('subTotalText').textContent = won(sub);
+    document.getElementById('saveText').textContent = won(listNow() * state.qty - sub);
+
+    const dRow = document.getElementById('discountRow');
+    if (disc > 0) {
+      dRow.style.display = 'flex';
+      document.getElementById('discountLabel').textContent = `쿠폰 할인 (${state.coupon.code})`;
+      document.getElementById('discountAmount').textContent = '-' + won(disc);
+    } else {
+      dRow.style.display = 'none';
+    }
+    document.getElementById('finalTotalText').textContent = won(total);
+
+    document.getElementById('floatingOptText').textContent = `${state.color} · ${pack.name} (${pack.pieces}개) × ${state.qty}`;
+    document.getElementById('floatingPriceText').innerHTML = `${won(total)} ${disc > 0 ? '' : `<small>코드 적용 시 ${won(Math.max(0, sub - COUPON_AMOUNT))}</small>`}`;
+
+    document.getElementById('qtyVal').textContent = state.qty;
+    document.getElementById('qtyPlus').disabled = state.qty >= maxQty();
+
+    // 재고 표시
+    const note = document.getElementById('stockNote');
+    const avail = packAvailable(pack);
+    if (avail < 1) {
+      note.textContent = '· 이 구성은 매진';
+      note.className = 'stock-note';
+    } else if (avail < 10) {
+      note.textContent = `· 잔여 ${avail}세트`;
+      note.className = 'stock-note';
+    } else {
+      note.textContent = '';
+      note.className = 'stock-note calm';
+    }
+  }
+
+  function renderAll() {
+    renderColors();
+    renderPacks();
+    renderSummary();
+  }
+
+  // ── 이벤트 ─────────────────────────────────
+  document.getElementById('qtyMinus').addEventListener('click', () => {
+    if (state.qty > 1) { state.qty--; renderAll(); }
+  });
+  document.getElementById('qtyPlus').addEventListener('click', () => {
+    if (state.qty < maxQty()) { state.qty++; renderAll(); }
+  });
+
+  document.querySelectorAll('#thumbs button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#thumbs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById('mainImg').src = b.dataset.src;
+    });
+  });
+
+  document.getElementById('oMemoSelect').addEventListener('change', (e) => {
+    document.getElementById('memoCustomWrap').style.display = e.target.value === '기타(직접 입력)' ? 'block' : 'none';
+  });
+
+  document.getElementById('sameNameBtn').addEventListener('click', () => {
+    document.getElementById('oDepositor').value = document.getElementById('oName').value;
+  });
+
+  document.getElementById('applyCouponBtn').addEventListener('click', () => {
+    const raw = document.getElementById('couponInput').value;
+    const msg = document.getElementById('couponMsg');
+    const sub = priceNow() * state.qty;
+    const coupon = findCoupon(raw);
+    if (coupon) {
+      if (sub < COUPON_MIN) {
+        state.coupon = null;
+        msg.style.color = '#ffb4a8';
+        msg.textContent = `쿠폰은 25,000원 이상 구매 시 사용할 수 있어요. (지금 ${won(sub)})`;
+      } else {
+        state.coupon = coupon;
+        msg.style.color = '#c8ff3d';
+        msg.textContent = `쿠폰이 적용되었습니다! (-${won(coupon.amount)})`;
+      }
+    } else {
+      state.coupon = null;
+      msg.style.color = '#ff6b60';
+      msg.textContent = '유효한 쿠폰 코드가 아닙니다.';
+    }
+    renderAll();
+  });
+
+  document.getElementById('copyAccountBtn').addEventListener('click', copyAccountNumber);
+  document.getElementById('copyAccountBtn2').addEventListener('click', copyAccountNumber);
+  function copyAccountNumber() {
+    const txt = RB_STORE.account;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt).then(() => {
+        alert('계좌번호를 복사했습니다.\n' + txt);
+      }).catch(() => alert('계좌번호: ' + txt));
+    } else {
+      alert('계좌번호: ' + txt);
+    }
+  }
+
+  document.getElementById('floatingCta').addEventListener('click', () => {
+    document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // ── 주문 접수 (Google Forms) ────────────────
+  const ORDER_FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSe4A1YIld8_Qe93ZmXqnfgOc5I0BNfLnoJcn98S8gDUe4kzuQ/formResponse';
+  const ORDER_FORM_ENTRY = 'entry.1011960877';
+
+  function sendOrderNotification(order) {
+    try {
+      const params = new URLSearchParams();
+      params.append(ORDER_FORM_ENTRY, JSON.stringify(order));
+      fetch(ORDER_FORM_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params.toString()
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  document.getElementById('orderForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (isSoldOut()) {
+      const msg = document.getElementById('couponMsg');
+      msg.style.color = '#ffb4a8';
+      msg.textContent = '선택한 옵션이 매진되었습니다. 다른 색상이나 구성을 골라 주세요.';
+      return;
+    }
+    const pack = packInfo();
+    const p = priceNow();
+    const sub = p * state.qty;
+    const disc = couponDiscount(sub);
+    const total = Math.max(0, sub - disc);
+    const now = new Date();
+
+    const memoSelect = document.getElementById('oMemoSelect').value;
+    const memo = memoSelect === '기타(직접 입력)'
+      ? document.getElementById('oMemoCustom').value.trim()
+      : memoSelect;
+
+    const order = {
+      store: 'runbeam',
+      orderNo: makeOrderNo(now),
+      orderedAt: now.toISOString(),
+      orderedAtLabel: formatDateTime(now),
+      name: document.getElementById('oName').value.trim(),
+      phone: document.getElementById('oPhone').value.trim(),
+      ppp: document.getElementById('oPccc').value.trim(),
+      pccc: document.getElementById('oPccc').value.trim(),
+      zip: document.getElementById('oZip').value.trim(),
+      address: document.getElementById('oAddress').value.trim(),
+      memo: memo,
+      depositor: document.getElementById('oDepositor').value.trim(),
+      product: RB_STORE.product,
+      color: state.color,
+      pkg: `${pack.name} (${pack.pieces}개)`,
+      qty: state.qty,
+      pieces: pack.pieces * state.qty,
+      unitPrice: p,
+      subTotal: sub,
+      discount: disc,
+      coupon: state.coupon ? state.coupon.code : null,
+      total: total
+    };
+
+    sendOrderNotification(order);
+    lastOrder = order;
+    renderReceipt(order);
+    document.getElementById('receiptSlot').style.display = 'block';
+    document.getElementById('receiptActions').style.display = 'block';
+    openBankModal(true, total);
+  });
+
+  function renderReceipt(o) {
+    const slot = document.getElementById('receiptSlot');
+    if (!slot || !o) return;
+    const discLine = o.discount > 0
+      ? `<div class="receipt-row disc"><span>쿠폰 (${escapeHtml(o.coupon)})</span><span>-${won(o.discount)}</span></div>`
+      : `<div class="receipt-row"><span>쿠폰</span><span>적용 없음</span></div>`;
+    slot.innerHTML = `
+      <div class="receipt-card">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#7f8d9b;margin-bottom:7px;">
+          <span>주문번호 ${escapeHtml(o.orderNo)}</span><span>${escapeHtml(o.orderedAtLabel)}</span>
+        </div>
+        <div style="font-size:13px;font-weight:900;color:#fff;margin-bottom:6px;">RUNBEAM | 런빔</div>
+        <div class="receipt-row"><span>상품</span><span>${escapeHtml(o.product)}</span></div>
+        <div class="receipt-row"><span>옵션</span><span>${escapeHtml(o.color)} · ${escapeHtml(o.pkg)} × ${o.qty}</span></div>
+        <div class="receipt-row"><span>수령인</span><span>${escapeHtml(o.name)}</span></div>
+        <div class="receipt-row"><span>연락처</span><span>${escapeHtml(o.phone)}</span></div>
+        <div class="receipt-row"><span>주소</span><span style="text-align:right;max-width:220px;">${escapeHtml(o.address)} (${escapeHtml(o.zip)})</span></div>
+        <div class="receipt-row"><span>상품금액</span><span>${won(o.subTotal)}</span></div>
+        ${discLine}
+        <div class="receipt-row tot"><span>입금 금액</span><span>${won(o.total)}</span></div>
+        <div style="margin-top:9px;font-size:11px;color:#8fa0b0;line-height:1.5;">
+          국민은행 6349-9074-5044-13<br />입금자명 ${escapeHtml(o.depositor)} · 확인 후 발주<br />문의 @runbeamkr
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('saveReceiptBtn').addEventListener('click', () => {
+    if (!lastOrder) return;
+    const o = lastOrder;
+    const S = 2, W = 720, PAD = 40;
+    const c = document.createElement('canvas');
+    c.width = W * S; c.height = 900 * S;
+    const x = c.getContext('2d');
+    x.scale(S, S);
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, 900);
+    x.fillStyle = '#0b0f15'; x.fillRect(0, 0, W, 92);
+    x.fillStyle = '#c8ff3d'; x.font = '900 30px "Pretendard","Malgun Gothic",sans-serif';
+    x.fillText('RUNBEAM | 런빔', PAD, 56);
+    x.fillStyle = '#9aa6b4'; x.font = '600 15px "Pretendard","Malgun Gothic",sans-serif';
+    x.fillText('주문확인서', PAD, 78);
+    x.fillStyle = '#64748b'; x.font = '500 13px "Pretendard","Malgun Gothic",sans-serif';
+    x.fillText(o.orderNo, W - PAD - x.measureText(o.orderNo).width, 52);
+    x.fillText(o.orderedAtLabel, W - PAD - x.measureText(o.orderedAtLabel).width, 74);
+
+    let y = 140;
+    const line = (k, v, bold) => {
+      x.fillStyle = '#64748b'; x.font = '600 14px "Pretendard","Malgun Gothic",sans-serif';
+      x.fillText(k, PAD, y);
+      x.fillStyle = bold ? '#0b0f15' : '#1e293b';
+      x.font = `${bold ? '900' : '600'} ${bold ? 17 : 14}px "Pretendard","Malgun Gothic",sans-serif`;
+      const maxW = W - PAD * 2 - 150;
+      let vv = String(v);
+      while (x.measureText(vv).width > maxW && vv.length > 4) vv = vv.slice(0, -2) + '…';
+      x.fillText(vv, W - PAD - x.measureText(vv).width, y);
+      y += 34;
+    };
+    line('상품', o.product);
+    line('옵션', `${o.color} · ${o.pkg} × ${o.qty}`);
+    line('수령인', o.name);
+    line('연락처', o.phone);
+    line('주소', `${o.address} (${o.zip})`);
+    line('상품금액', won(o.subTotal));
+    if (o.discount > 0) line(`쿠폰 (${o.coupon})`, '-' + won(o.discount));
+    y += 6;
+    x.strokeStyle = '#cbd5e1'; x.setLineDash([6, 5]); x.beginPath(); x.moveTo(PAD, y); x.lineTo(W - PAD, y); x.stroke(); x.setLineDash([]);
+    y += 40;
+    line('입금 금액', won(o.total), true);
+
+    y += 10;
+    x.fillStyle = '#0f172a'; x.font = '800 15px "Pretendard","Malgun Gothic",sans-serif';
+    x.fillText('입금 계좌', PAD, y); y += 26;
+    x.fillStyle = '#1e293b'; x.font = '700 16px "Pretendard","Malgun Gothic",sans-serif';
+    x.fillText('국민은행 6349-9074-5044-13', PAD, y); y += 26;
+    x.fillStyle = '#64748b'; x.font = '500 13px "Pretendard","Malgun Gothic",sans-serif';
+    x.fillText(`입금자명 ${o.depositor} · 입금 확인 후 발주`, PAD, y); y += 24;
+    x.fillText('문의 : 인스타그램 @runbeamkr DM', PAD, y);
+
+    x.fillStyle = '#94a3b8'; x.font = '500 12px "Pretendard","Malgun Gothic",sans-serif';
+    x.fillText('본 확인서는 주문 내역 확인용이며 세금계산서가 아닙니다.', PAD, 866);
+
+    const a = document.createElement('a');
+    a.download = `${o.orderNo}_주문확인서.png`;
+    a.href = c.toDataURL('image/png');
+    a.click();
+  });
+
+  function openBankModal(isOrderDone, totalAmount) {
+    document.getElementById('modalTitle').textContent = isOrderDone ? '✅ 주문이 접수되었습니다!' : '🏦 국민은행 계좌이체 안내';
+    document.getElementById('modalDesc').textContent = isOrderDone
+      ? '아래 계좌로 입금해 주시면 확인 후 바로 발주합니다. 주문확인서는 이미지로 저장해 두세요.'
+      : '결제 시 아래 국민은행 계좌로 입금하실 수 있습니다.';
+    document.getElementById('modalPayRow').textContent = totalAmount ? `입금 금액: ${totalAmount.toLocaleString()}원` : '';
+    const show = Boolean(isOrderDone && lastOrder);
+    document.getElementById('receiptSlot').style.display = show ? 'block' : 'none';
+    document.getElementById('receiptActions').style.display = show ? 'block' : 'none';
+    document.getElementById('bankModal').classList.add('open');
+  }
+  document.getElementById('closeModalBtn').addEventListener('click', () => {
+    document.getElementById('bankModal').classList.remove('open');
+  });
+  document.getElementById('bankModal').addEventListener('click', (e) => {
+    if (e.target.id === 'bankModal') e.target.classList.remove('open');
+  });
+
+  // ── 정책 모달 ───────────────────────────────
+  const POLICIES = {
+    terms: {
+      title: '이용약관',
+      html: `<h4>1. 목적</h4>본 약관은 RunBeam(이하 "판매자")이 운영하는 주문 페이지의 이용 조건을 정합니다.<h4>2. 주문</h4>주문서 제출 후 입금이 확인된 시점에 주문이 확정됩니다. 입금이 확인되지 않으면 주문은 자동 취소될 수 있습니다.<h4>3. 가격</h4>표시 가격은 원화 기준이며, 쿠폰 할인은 25,000원 이상 주문에 적용됩니다.<h4>4. 배송</h4>해외 직배송 상품으로 평균 7~14영업일이 소요되며, 통관 상황에 따라 지연될 수 있습니다.<h4>5. 관세</h4>배송 중 발생하는 관세·부가세는 판매자가 부담합니다.`
+    },
+    privacy: {
+      title: '개인정보처리방침',
+      html: `<h4>수집 항목</h4>이름, 연락처, 주소, 개인통관고유부호, 입금자명<h4>수집 목적</h4>주문 확인, 해외 배송(통관), 배송 안내, 교환·환불 처리<h4>보유 기간</h4>거래 완료 후 5년(전자상거래법) 또는 목적 달성 시 즉시 파기<h4>제3자 제공</h4>배송을 위해 해외 판매처 및 배송사에 이름·연락처·주소·개인통관고유부호를 제공합니다. 그 외 목적으로는 제공하지 않습니다.<h4>동의</h4>주문서 제출 시 위 내용에 동의한 것으로 봅니다.`
+    },
+    shipping: {
+      title: '배송·교환·환불 정책',
+      html: `<h4>배송</h4>입금 확인 후 1~3영업일 내 발주, 평균 7~14영업일 소요. 전 상품 무료배송.<h4>교환·환불</h4>수령 후 7일 내 신청 가능. 불량·오배송은 왕복 배송비 판매자 부담, 단순 변심은 왕복 배송비(약 6,000원) 구매자 부담.<h4>불가 사항</h4>사용 흔적이 있거나 포장이 훼손된 경우, 수령 후 7일이 지난 경우.<h4>문의</h4>인스타그램 @runbeamkr DM`
+    }
+  };
+  document.querySelectorAll('[data-policy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = POLICIES[btn.dataset.policy];
+      if (!p) return;
+      document.getElementById('policyTitle').textContent = p.title;
+      document.getElementById('policyBody').innerHTML = p.html;
+      document.getElementById('policyModal').classList.add('open');
+    });
+  });
+  document.getElementById('closePolicyBtn').addEventListener('click', () => {
+    document.getElementById('policyModal').classList.remove('open');
+  });
+  document.getElementById('policyModal').addEventListener('click', (e) => {
+    if (e.target.id === 'policyModal') e.target.classList.remove('open');
+  });
+
+  // ── FAQ ────────────────────────────────────
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      item.classList.toggle('open');
+      q.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+    });
+  });
+
+  // ── 후기 카드 접기 (모바일) ──────────────────
+  document.querySelectorAll('.rev-card').forEach(card => {
+    const top = card.querySelector('.rev-top');
+    const meta = card.querySelector('.rev-meta');
+    if (!top || !meta) return;
+    const stars = top.querySelector('.stars')?.textContent || '★★★★★';
+    const nameText = meta.textContent.trim();
+    const rightLabel = top.children[1]?.textContent || '';
+    const bodyNodes = Array.from(card.children).filter(el => el !== top && el !== meta);
+    const summary = document.createElement('div');
+    summary.className = 'rev-summary';
+    summary.innerHTML = `<span class="rev-summary-left"><span class="stars">${stars}</span><span class="rev-name">${nameText}</span><span class="rev-date">${rightLabel}</span></span><span class="rev-toggle-hint">자세히 ▾</span>`;
+    const body = document.createElement('div');
+    body.className = 'rev-body';
+    bodyNodes.forEach(n => body.appendChild(n));
+    card.innerHTML = '';
+    card.appendChild(summary);
+    card.appendChild(body);
+    card.addEventListener('click', () => {
+      const isOpen = card.classList.toggle('open');
+      summary.querySelector('.rev-toggle-hint').textContent = isOpen ? '접기 ▴' : '자세히 ▾';
+    });
+  });
+
+  // ── 크리스마스 카운트다운 ────────────────────
+  (function countdown() {
+    const el = document.getElementById('countdown');
+    if (!el) return;
+    const end = new Date('2026-12-25T23:59:59+09:00').getTime();
+    function tick() {
+      const diff = end - Date.now();
+      if (diff <= 0) { el.textContent = '종료'; return; }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      el.textContent = d > 0 ? `${d}일 ${pad2(h)}:${pad2(m)}` : `${pad2(h)}:${pad2(m)}:${pad2(Math.floor((diff % 60000) / 1000))}`;
+      setTimeout(tick, 1000);
+    }
+    tick();
+  })();
+
+  // ── 실시간 주문 알림 ─────────────────────────
+  (function initOrderToast() {
+    const toast = document.getElementById('orderToast');
+    const textEl = document.getElementById('orderToastText');
+    const closeBtn = document.getElementById('orderToastClose');
+    if (!toast || !textEl || !closeBtn) return;
+    const CLOSED_KEY = 'rbOrderToastClosed';
+    let closed = false;
+    try { closed = sessionStorage.getItem(CLOSED_KEY) === '1'; } catch (e) {}
+    if (closed) return;
+
+    const ORDERS = [
+      { region: '서울', name: '김**', item: '그린 1쌍', particle: '을', time: '방금 전' },
+      { region: '경기', name: '이**', item: '레드 2쌍', particle: '을', time: '2분 전' },
+      { region: '부산', name: '박**', item: '블루 1쌍', particle: '을', time: '5분 전' },
+      { region: '인천', name: '최**', item: '핑크 1쌍', particle: '을', time: '8분 전' },
+      { region: '대구', name: '정**', item: '그린 2쌍', particle: '을', time: '12분 전' },
+      { region: '광주', name: '한**', item: '레드 1쌍', particle: '을', time: '16분 전' },
+      { region: '대전', name: '윤**', item: '블루 2쌍', particle: '을', time: '21분 전' },
+      { region: '수원', name: '강**', item: '그린 1쌍', particle: '을', time: '26분 전' },
+      { region: '청주', name: '조**', item: '핑크 2쌍', particle: '을', time: '31분 전' },
+      { region: '제주', name: '오**', item: '레드 1쌍', particle: '을', time: '38분 전' }
+    ];
+    const rand = (a, b) => a + Math.random() * (b - a);
+    let queue = [];
+    function nextOrder() {
+      if (!queue.length) {
+        queue = ORDERS.slice();
+        for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[queue[i], queue[j]] = [queue[j], queue[i]]; }
+      }
+      return queue.pop();
+    }
+    let cycleTimer = null, hideTimer = null;
+    const modalOpen = () => !!document.querySelector('.modal-backdrop.open');
+    function hide() { toast.classList.remove('show'); toast.setAttribute('aria-hidden', 'true'); }
+    function show() {
+      if (closed) return;
+      if (modalOpen()) { cycleTimer = setTimeout(show, 4000); return; }
+      const o = nextOrder();
+      textEl.innerHTML = `<strong>${o.region} ${o.name}님</strong>이 <b>${o.item}</b>${o.particle} 주문했습니다<span class="ot-time">${o.time}</span>`;
+      toast.setAttribute('aria-hidden', 'false');
+      toast.classList.add('show');
+      const visible = rand(4200, 5000);
+      hideTimer = setTimeout(() => { hide(); schedule(rand(12000, 18000) - visible); }, visible);
+    }
+    function schedule(delay) { clearTimeout(cycleTimer); cycleTimer = setTimeout(show, Math.max(1200, delay)); }
+    closeBtn.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      closed = true;
+      try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch (err) {}
+      clearTimeout(cycleTimer); clearTimeout(hideTimer); hide();
+    });
+    schedule(rand(3200, 4000));
+  })();
+
+  renderAll();
+
+  // 검수용: ?preview=receipt
+  (function receiptPreview() {
+    let want = '';
+    try { want = new URLSearchParams(location.search).get('preview') || ''; } catch (e) {}
+    if (want !== 'receipt') return;
+    const now = new Date();
+    lastOrder = {
+      store: 'runbeam', orderNo: makeOrderNo(now), orderedAt: now.toISOString(), orderedAtLabel: formatDateTime(now),
+      name: '홍길동', phone: '010-0000-0000', pccc: 'P123456789012', zip: '52300',
+      address: '경상남도 하동군 옥종면 예시로 1', memo: '문 앞에 놓아주세요.', depositor: '홍길동',
+      product: RB_STORE.product, color: '그린', pkg: '1쌍 (2개)', qty: 1, pieces: 2,
+      unitPrice: 29900, subTotal: 29900, discount: 10000, coupon: '크리스마스2026', total: 19900
+    };
+    renderReceipt(lastOrder);
+    openBankModal(true, lastOrder.total);
+  })();
+</script>
+</body>
+</html>
