@@ -418,7 +418,7 @@
       margin-bottom: 8px;
     }
     .sec-head h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
-    .sec-head p { font-size: 13px; color: var(--muted); margin-top: 7px; }
+    .sec-head p { font-size: 13px; color: var(--muted); margin-top: 7px; word-break: keep-all; }
 
     /* ── 특장점 ── */
     .feature-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -470,6 +470,124 @@
     .c-row.head > div:nth-child(2) { color: var(--amber); font-size: 12.5px; }
     .c-row .yes { color: #4ade80; font-weight: 900; font-size: 15px; }
     .c-row .no { color: #566072; font-weight: 900; font-size: 15px; }
+
+    /* ── 고프로·액션캠 비교 ── */
+    .ac-card {
+      position: relative;
+      background: linear-gradient(180deg, #0e131a, #090c10);
+      border: 1px solid var(--line-2);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+    }
+    .ac-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(480px 240px at 20% -20%, rgba(56, 232, 255, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+    .ac-head, .ac-row { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+    .ac-head { background: rgba(255, 255, 255, 0.02); }
+    .ac-head-key { display: none; }
+    .ac-head-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 12px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .ac-head-cell b { font-size: 13px; font-weight: 900; letter-spacing: 0.01em; color: #b7c1d0; }
+    .ac-head-cell b span { color: var(--amber); }
+    .ac-head-cell em { font-style: normal; font-size: 10px; font-weight: 700; color: #6f7a8a; letter-spacing: 0.01em; }
+    .ac-head-cell.pov {
+      padding-right: 44px;
+      background: linear-gradient(180deg, rgba(56, 232, 255, 0.18), rgba(56, 232, 255, 0.04));
+      border-top: 2px solid var(--amber);
+      border-right: 1px solid rgba(56, 232, 255, 0.22);
+      color: #d9fbff;
+    }
+    .ac-head-cell.pov b { color: #fff; font-size: 14px; }
+    .ac-head-cell.pov em { color: #85dff2; }
+    .ac-pick {
+      position: absolute;
+      top: 11px; right: 10px;
+      background: var(--amber);
+      color: #03151b;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ac-row { border-top: 1px solid var(--line); }
+    .ac-key {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 12px 2px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #9daaba;
+    }
+    .ac-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      font-size: 11px;
+      flex: none;
+    }
+    .ac-val { padding: 2px 12px 12px; font-size: 12px; color: #8d97a8; line-height: 1.45; }
+    .ac-val strong { display: block; font-size: 12.5px; font-weight: 800; color: #b0bac8; letter-spacing: -0.01em; }
+    .ac-val small { display: block; margin-top: 2px; font-size: 10px; font-weight: 600; color: #78828f; }
+    .ac-val.pov {
+      background: rgba(56, 232, 255, 0.055);
+      border-right: 1px solid rgba(56, 232, 255, 0.18);
+      color: #eafcff;
+    }
+    .ac-val.pov strong { color: #eafcff; font-size: 13px; font-weight: 900; }
+    .ac-val.pov small { color: #7fcfe0; }
+    .ac-note {
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: #6d7785;
+      text-align: center;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    @media (min-width: 720px) {
+      .ac-head, .ac-row { grid-template-columns: 0.82fr 1.34fr 1.2fr; }
+      .ac-head-key {
+        display: block;
+        padding: 15px 16px;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        color: #6f7a8a;
+      }
+      .ac-head-cell { padding: 15px 18px 13px; }
+      .ac-head-cell.pov { border-left: 1px solid rgba(56, 232, 255, 0.22); }
+      .ac-key {
+        grid-column: auto;
+        padding: 15px 16px;
+        font-size: 12px;
+        letter-spacing: 0.01em;
+        border-right: 1px solid var(--line);
+      }
+      .ac-val { display: flex; flex-direction: column; justify-content: center; padding: 15px 18px; }
+      .ac-val strong { font-size: 13px; }
+      .ac-val.pov strong { font-size: 14px; }
+    }
 
     /* ── 사용 3단계 ── */
     .steps-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -1084,6 +1202,55 @@
           <p>와이파이를 켜지 않아도 버튼만 누르면 녹화됩니다. 800mAh로 1080P 150분, 4K 90분. 충전하면서도 녹화됩니다.</p>
         </div>
       </div>
+    </section>
+
+    <!-- 고프로·액션캠 비교 -->
+    <section class="container" id="compare-gopro">
+      <div class="sec-head">
+        <div class="sec-eyebrow">POVCAM vs ACTION CAM</div>
+        <h2>고프로, 꼭 필요할까요?</h2>
+        <p>1인칭 기록에 필요한 건 다 담고, 무게와 가격은 덜어냈습니다.</p>
+      </div>
+      <div class="ac-card">
+        <div class="ac-head">
+          <div class="ac-head-key">항목</div>
+          <div class="ac-head-cell pov">
+            <span class="ac-pick">추천</span>
+            <b>POV<span>CAM</span>™</b>
+            <em>포브캠 · 36g</em>
+          </div>
+          <div class="ac-head-cell other">
+            <b>고프로 · 일반 액션캠</b>
+            <em>150g+ · 마운트 별도</em>
+          </div>
+        </div>
+        <div class="ac-row">
+          <div class="ac-key"><span class="ac-ico">💰</span>가격</div>
+          <div class="ac-val pov"><strong>6만 원대~</strong><small>할인·쿠폰 적용 기준</small></div>
+          <div class="ac-val other"><strong>40~50만 원대</strong><small>본체 단품 기준</small></div>
+        </div>
+        <div class="ac-row">
+          <div class="ac-key"><span class="ac-ico">⚖️</span>무게 &amp; 크기</div>
+          <div class="ac-val pov"><strong>36g · 엄지 크기</strong><small>64.5 × 28 × 20mm</small></div>
+          <div class="ac-val other"><strong>150g+ · 부피 큼</strong><small>가방이나 파우치 필요</small></div>
+        </div>
+        <div class="ac-row">
+          <div class="ac-key"><span class="ac-ico">🧲</span>착용 방식</div>
+          <div class="ac-val pov"><strong>자석 펜던트·클립 기본 포함</strong><small>1초 탈부착</small></div>
+          <div class="ac-val other"><strong>별도 마운트·가슴 하네스</strong><small>추가 구매 필요</small></div>
+        </div>
+        <div class="ac-row">
+          <div class="ac-key"><span class="ac-ico">🎬</span>촬영 &amp; 전송</div>
+          <div class="ac-val pov"><strong>원클릭 녹화 · Wi-Fi 즉시 전송</strong><small>앱에서 바로 확인</small></div>
+          <div class="ac-val other"><strong>복잡한 설정 · 케이블 연결</strong><small>PC로 옮겨서 편집</small></div>
+        </div>
+        <div class="ac-row">
+          <div class="ac-key"><span class="ac-ico">🔋</span>배터리</div>
+          <div class="ac-val pov"><strong>800mAh · 충전 중 연속 녹화</strong><small>1080P 기준 최대 150분</small></div>
+          <div class="ac-val other"><strong>전용 배터리 교체</strong><small>여분 배터리 별도 구매</small></div>
+        </div>
+      </div>
+      <p class="ac-note">※ 고프로·일반 액션캠의 가격과 무게는 신품 정가·기본 구성 기준이며, 모델과 구성에 따라 다를 수 있습니다.</p>
     </section>
 
     <!-- 비교 -->
