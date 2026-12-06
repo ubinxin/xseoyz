@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>📷 POVCAM 포브캠 — 목에 거는 36g POV 미니 액션캠</title>
+  <meta name="description" content="POVCAM(포브캠) 36g POV 미니 액션캠. 1080P / 4K UHD Pro, 매트 블랙·퓨어 화이트, 64GB 선택. 자전거·러닝·오토바이·반려동물 POV 촬영을 버튼 한 번에." />
+  <style>
+    :root {
+      --amber: #38e8ff;
+      --amber-2: #2bb8ff;
+      --red: #ff4d6d;
+      --amber-soft: rgba(56, 232, 255, 0.12);
+      --amber-line: rgba(56, 232, 255, 0.4);
+      --ink: #f4f6fb;
+      --ink-2: #c8cfdb;
+      --muted: #8d97a8;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-2: rgba(255, 255, 255, 0.16);
+      --bg: #060809;
+      --bg-2: #0a0d10;
+      --card: #10141a;
+      --card-2: #151a22;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -80px, rgba(43, 184, 255, 0.16), transparent 65%),
+        radial-gradient(700px 420px at 0% 300px, rgba(56, 232, 255, 0.07), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: env(safe-area-inset-bottom);
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--amber); color: #03151b; }
+
+    /* ── 상단 혜택 배너 ── */
+    .top-bar {
+      background: linear-gradient(90deg, #06181e, #082029 45%, #06181e);
+      border-bottom: 1px solid rgba(56, 232, 255, 0.24);
+      color: #d8f6ff;
+      font-size: 12px;
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+      line-height: 1.45;
+    }
+    .top-pill {
+      background: rgba(56, 232, 255, 0.16);
+      border: 1px solid rgba(56, 232, 255, 0.45);
+      color: #9df1ff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .coupon-tag {
+      background: rgba(255, 255, 255, 0.1);
+      color: #b7f1ff;
+      border: 1px dashed rgba(150, 235, 255, 0.62);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-weight: 800;
+      font-size: 11.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .top-bar strong { color: #fff; }
+
+    /* ── 헤더 ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 8, 9, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
+    .brand-logo-wrap {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(56, 232, 255, 0.38);
+      box-shadow: 0 0 18px rgba(43, 184, 255, 0.28);
+      flex: none;
+      background: #000;
+    }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-title { font-size: 15px; font-weight: 900; letter-spacing: 0.03em; line-height: 1.15; display: block; }
+    .brand-title span { color: var(--amber); }
+    .brand-sub { font-size: 10.5px; color: var(--muted); display: block; letter-spacing: 0.04em; }
+    .nav-links { display: none; gap: 22px; align-items: center; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--amber); }
+    @media (min-width: 900px) { .nav-links { display: flex; } }
+
+    /* ── 공통 ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 34px 16px; }
+    .product-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: start; }
+    @media (min-width: 880px) { .product-grid { grid-template-columns: 1.02fr 1fr; gap: 40px; } }
+    main section[id] { scroll-margin-top: 92px; }
+
+    /* ── 갤러리 ── */
+    .visual-card {
+      background: linear-gradient(180deg, #10141a, #0b0e12);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .visual-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .badge-neon {
+      background: rgba(56, 232, 255, 0.12);
+      color: #9df1ff;
+      border: 1px solid var(--amber-line);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .badge-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-2);
+      border: 1px solid var(--line-2);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .img-stage {
+      position: relative;
+      background: #f4f8fb;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .img-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 10px; }
+    .thumb {
+      border: 1px solid var(--line);
+      background: #07080c;
+      border-radius: 10px;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+      opacity: 0.6;
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb.active { opacity: 1; border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+    .spec-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .spec-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .spec-box small { display: block; font-size: 9.5px; color: var(--muted); letter-spacing: 0.02em; }
+    .spec-box strong { display: block; font-size: 12px; font-weight: 800; margin-top: 3px; color: var(--ink); }
+    .spec-box.hl { border-color: var(--amber-line); background: var(--amber-soft); }
+    .spec-box.hl strong { color: #9df1ff; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .trust-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* ── 상품 정보 ── */
+    .eyebrow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+    .tag-amber {
+      background: var(--amber-soft);
+      color: #9df1ff;
+      border: 1px solid var(--amber-line);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .stars { color: var(--amber); letter-spacing: 1px; font-size: 12px; }
+    .prod-h1 {
+      font-size: 31px;
+      line-height: 1.16;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-top: 12px;
+    }
+    .prod-h1 em { font-style: normal; color: var(--amber); }
+    .prod-sub { font-size: 13.5px; color: var(--ink-2); margin-top: 10px; }
+    .price-banner {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(56, 232, 255, 0.1), rgba(43, 184, 255, 0.05));
+      border: 1px solid var(--amber-line);
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+    .price-banner-top { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+    .off-badge {
+      background: var(--red);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+    .price-main { font-size: 27px; font-weight: 900; color: #fff; letter-spacing: -0.02em; display: inline-block; }
+    .price-old { font-size: 13.5px; color: var(--muted); text-decoration: line-through; }
+    .price-banner-sub { font-size: 12px; color: #cdeefb; margin-top: 7px; }
+    .price-banner-sub strong { color: #a9f4ff; }
+    .price-banner-sub b { color: #fff; font-size: 13.5px; }
+
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 22px 0 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .step-sel { font-size: 11.5px; font-weight: 700; color: var(--amber); }
+
+    /* 옵션 카드 (화질 · 색상 · 메모리) */
+    .opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .opt-grid.three { grid-template-columns: repeat(2, 1fr); }
+    .opt-card {
+      position: relative;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-2);
+      border-radius: 13px;
+      padding: 11px 12px;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+    .opt-card:hover { border-color: rgba(56, 232, 255, 0.45); }
+    .opt-card.active {
+      border-color: var(--amber);
+      background: linear-gradient(160deg, rgba(56, 232, 255, 0.15), rgba(43, 184, 255, 0.04));
+      box-shadow: 0 0 0 1px var(--amber), 0 10px 26px rgba(43, 184, 255, 0.13);
+      transform: translateY(-1px);
+    }
+    .opt-card .opt-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .opt-card strong { font-size: 13px; font-weight: 800; display: block; letter-spacing: -0.01em; }
+    .opt-card small { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; line-height: 1.4; }
+    .opt-card .opt-delta { font-size: 11.5px; font-weight: 900; color: #9df1ff; white-space: nowrap; }
+    .opt-card .opt-pick {
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line-2);
+      flex: none;
+      display: inline-block;
+    }
+    .opt-card.active .opt-pick { border-color: var(--amber); background: var(--amber); box-shadow: inset 0 0 0 3px #06181e; }
+    .opt-card .dot {
+      width: 15px; height: 15px;
+      border-radius: 50%;
+      background: var(--dot);
+      box-shadow: 0 0 10px var(--dot-glow), inset 0 0 3px rgba(255, 255, 255, 0.5);
+      flex: none;
+    }
+    .opt-card .stock-note { font-size: 10.5px; color: #ffb4a8; font-weight: 700; display: block; margin-top: 3px; }
+    .opt-card .stock-note.ok { color: #7ee0a1; }
+    .opt-card.sold { opacity: 0.44; cursor: not-allowed; border-style: dashed; }
+    .sold-tag {
+      position: absolute;
+      top: -6px; right: -5px;
+      background: #6b1d1d;
+      color: #ffd9d9;
+      border: 1px solid #a33;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .bundle-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    @media (min-width: 520px) { .bundle-grid { grid-template-columns: repeat(2, 1fr); } }
+    .bundle-card {
+      position: relative;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-2);
+      border-radius: 14px;
+      padding: 12px 12px 13px;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+    .bundle-card:hover { border-color: rgba(56, 232, 255, 0.45); }
+    .bundle-card.active {
+      border-color: var(--amber);
+      background: linear-gradient(160deg, rgba(56, 232, 255, 0.14), rgba(43, 184, 255, 0.04));
+      box-shadow: 0 0 0 1px var(--amber), 0 10px 26px rgba(43, 184, 255, 0.12);
+      transform: translateY(-1px);
+    }
+    .bundle-card.sold { opacity: 0.45; cursor: not-allowed; border-style: dashed; }
+    .bundle-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    .bundle-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #9df1ff;
+      background: rgba(56, 232, 255, 0.13);
+      border: 1px solid var(--amber-line);
+      border-radius: 999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+    .bundle-card.duo .bundle-tag { color: #ffb4f0; background: rgba(180, 77, 255, 0.15); border-color: rgba(200, 120, 255, 0.45); }
+    .bundle-price { font-size: 13.5px; font-weight: 900; color: #fff; }
+    .bundle-card strong { font-size: 13px; display: block; font-weight: 800; }
+    .bundle-card small { font-size: 11px; color: var(--muted); display: block; margin-top: 3px; line-height: 1.4; }
+
+    .qty-bar {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 4px; }
+    .qty-ctrl button {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--line-2);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .qty-ctrl button:active { background: rgba(56, 232, 255, 0.25); }
+    .qty-ctrl strong { min-width: 26px; text-align: center; font-size: 14px; }
+    .stock-note { font-size: 10.5px; color: #ffb4a8; font-weight: 700; }
+    .stock-note.ok { color: #7ee0a1; }
+
+    .included-box {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--line-2);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .included-box p { font-size: 12px; font-weight: 800; color: var(--ink-2); margin-bottom: 7px; }
+    .included-box ul { list-style: none; display: grid; gap: 5px; }
+    .included-box li { font-size: 12px; color: var(--ink-2); display: flex; gap: 7px; }
+    .included-box li span { color: var(--amber); font-weight: 900; }
+    .included-box b { color: #fff; }
+
+    .cta-big {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #5cecff, var(--amber-2));
+      color: #04141c;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 15.5px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(56, 200, 255, 0.26);
+      font-family: inherit;
+      letter-spacing: -0.01em;
+    }
+    .cta-big:active { transform: translateY(1px); }
+    .cta-big:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ── 섹션 공통 ── */
+    .sec-head { text-align: center; margin-bottom: 24px; }
+    .sec-eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+    .sec-head p { font-size: 13px; color: var(--muted); margin-top: 7px; }
+
+    /* ── 특장점 ── */
+    .feature-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 700px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 980px) { .feature-grid { grid-template-columns: repeat(3, 1fr); } }
+    .feature-card {
+      background: linear-gradient(170deg, #12161c, #0b0e12);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .feature-card .f-ico {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .feature-card h3 { font-size: 14.5px; font-weight: 800; }
+    .feature-card p { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+    .feature-card img { width: 100%; border-radius: 12px; margin-bottom: 12px; display: block; border: 1px solid var(--line); aspect-ratio: 4 / 3; object-fit: cover; }
+
+    /* ── 비교표 ── */
+    .compare-card {
+      background: linear-gradient(180deg, #10141a, #0a0d10);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .c-row {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr 0.8fr;
+      align-items: center;
+      padding: 12px 14px;
+      gap: 6px;
+      font-size: 12.5px;
+      border-top: 1px solid var(--line);
+    }
+    .c-row > div:nth-child(2), .c-row > div:nth-child(3) { text-align: center; }
+    .c-row.head {
+      border-top: none;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .c-row.head > div:nth-child(2) { color: var(--amber); font-size: 12.5px; }
+    .c-row .yes { color: #4ade80; font-weight: 900; font-size: 15px; }
+    .c-row .no { color: #566072; font-weight: 900; font-size: 15px; }
+
+    /* ── 사용 3단계 ── */
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 760px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+    .step-card {
+      background: linear-gradient(170deg, #12161c, #0b0e12);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .step-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .step-card .step-body { padding: 13px 14px 15px; }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #04141c;
+      font-size: 12px;
+      font-weight: 900;
+      margin-right: 7px;
+    }
+    .step-card h3 { display: inline; font-size: 14px; font-weight: 800; }
+    .step-card p { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+
+    /* ── 후기 ── */
+    .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    @media (min-width: 720px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
+    .rev-card {
+      align-self: start;
+      background: linear-gradient(170deg, #11151a, #0a0d10);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .rev-card.open { border-color: var(--amber-line); }
+    .rev-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rev-summary-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .rev-summary-left strong { font-size: 12.5px; font-weight: 800; }
+    .rev-toggle-hint { font-size: 11px; color: var(--muted); white-space: nowrap; font-weight: 700; }
+    .rev-body { display: none; margin-top: 11px; }
+    .rev-card.open .rev-body { display: block; }
+    .rev-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); gap: 8px; }
+    .rev-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 10px 0; }
+    .rev-photos img { width: 100%; height: 158px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; background: #14161c; }
+    .rev-photos.one { grid-template-columns: 1fr; }
+    .rev-photos.one img { height: 236px; }
+    .rev-card h3 { font-size: 13.5px; font-weight: 800; line-height: 1.4; }
+    .rev-card p { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; }
+    .rev-meta { margin-top: 9px; font-size: 11px; color: var(--muted); }
+    .rev-meta strong { color: var(--ink-2); font-weight: 700; }
+
+    /* ── 주문서 ── */
+    .checkout-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 880px) { .checkout-grid { grid-template-columns: 1.1fr 0.9fr; } }
+    .panel {
+      background: linear-gradient(180deg, #10141a, #0b0e12);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .panel-title { font-size: 14px; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .num-badge {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #04141c;
+      font-size: 11.5px;
+      font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      height: 42px;
+      background: #07080c;
+      border: 1px solid var(--line-2);
+      border-radius: 10px;
+      padding: 0 12px;
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input::placeholder { color: #59616f; }
+    .field input:focus, .field select:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(56, 232, 255, 0.14); }
+    .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #8994a5 50%), linear-gradient(135deg, #8994a5 50%, transparent 50%); background-position: calc(100% - 17px) 18px, calc(100% - 12px) 18px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+    .inline-btn {
+      background: none;
+      border: none;
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .summary-card {
+      background: linear-gradient(180deg, #14181f, #0b0e12);
+      border: 1px solid var(--amber-line);
+      border-radius: 16px;
+      padding: 17px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: sticky;
+      top: 66px;
+    }
+    .sum-head { font-size: 16px; font-weight: 900; margin-bottom: 12px; }
+    .sum-box { background: #07080c; border: 1px solid var(--line-2); border-radius: 12px; padding: 12px; }
+    .sum-box .sum-name { font-size: 13.5px; font-weight: 800; display: block; }
+    .sum-box .sum-opt { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .sum-box .sum-unit { font-size: 15px; font-weight: 900; margin-top: 6px; color: var(--amber); }
+    .coupon-row { display: flex; gap: 7px; margin-top: 7px; }
+    .coupon-row input {
+      flex: 1;
+      height: 40px;
+      background: #07080c;
+      border: 1px solid var(--line-2);
+      border-radius: 10px;
+      padding: 0 11px;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+      min-width: 0;
+    }
+    .coupon-row button {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 10px;
+      border: 1px solid var(--amber-line);
+      background: rgba(56, 232, 255, 0.14);
+      color: #9df1ff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .sum-lines { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .sum-lines .row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-2); padding: 4px 0; gap: 10px; }
+    .sum-lines .row.total {
+      margin-top: 8px;
+      border-top: 1px solid var(--line);
+      padding-top: 11px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .sum-lines .row.total span:last-child { color: var(--amber); font-size: 20px; letter-spacing: -0.02em; }
+
+    /* ── FAQ ── */
+    .faq-list { display: grid; gap: 8px; }
+    .faq-item {
+      background: linear-gradient(180deg, #10141a, #0b0e12);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 14px 15px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .faq-q .faq-plus { color: var(--amber); font-size: 17px; font-weight: 400; transition: transform 0.18s; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+    .faq-a { display: none; padding: 0 15px 15px; font-size: 12.5px; color: var(--muted); }
+    .faq-a b { color: var(--ink-2); }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── 푸터 ── */
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 26px;
+      padding: 26px 16px calc(30px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    footer p { font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+    /* ── 모달 ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 90;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: linear-gradient(180deg, #141821, #0a0d11);
+      border: 1px solid var(--line-2);
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+    }
+    .bank-card {
+      background: #07080c;
+      border: 1px solid var(--amber-line);
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .bank-num { font-size: 19px; font-weight: 900; letter-spacing: 0.02em; margin: 6px 0 8px; color: #fff; }
+    .btn-copy-account {
+      background: rgba(56, 232, 255, 0.14);
+      border: 1px solid var(--amber-line);
+      color: #9df1ff;
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .dm-box {
+      margin-top: 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed var(--line-2);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--ink-2);
+      text-align: center;
+      line-height: 1.65;
+    }
+    .policy-body { margin-top: 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+    .policy-body h4 { font-size: 12.5px; font-weight: 800; color: var(--amber); margin: 13px 0 4px; }
+    .policy-body h4:first-child { margin-top: 0; }
+
+    /* ── 영수증 ── */
+    .receipt-card {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 14px;
+      font-size: 11.5px;
+    }
+    .receipt-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 9px; margin-bottom: 10px; gap: 8px; }
+    .receipt-brand { font-size: 14px; font-weight: 900; line-height: 1.2; }
+    .receipt-brand small { display: block; font-size: 9.5px; font-weight: 600; color: #64748b; margin-top: 2px; }
+    .receipt-kind { text-align: right; font-size: 9px; color: #64748b; font-weight: 700; letter-spacing: 0.06em; }
+    .receipt-kind strong { display: block; font-size: 12px; color: #0f172a; letter-spacing: 0; }
+    .receipt-meta { display: flex; justify-content: space-between; font-size: 11px; padding: 3px 0; gap: 8px; }
+    .receipt-meta span { color: #64748b; }
+    .receipt-sec { margin-top: 9px; border-top: 1px dashed #cbd5e1; padding-top: 8px; }
+    .receipt-sec h5 { font-size: 9.5px; color: #059669; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .receipt-row { display: flex; justify-content: space-between; padding: 2.5px 0; gap: 10px; font-size: 11px; }
+    .receipt-row span:first-child { color: #64748b; flex: none; }
+    .receipt-row span:last-child { text-align: right; font-weight: 600; }
+    .receipt-row.block { align-items: flex-start; }
+    .receipt-row.disc span:last-child { color: #059669; font-weight: 800; }
+    .receipt-total { display: flex; justify-content: space-between; border-top: 1.5px solid #0f172a; margin-top: 7px; padding-top: 7px; font-size: 12.5px; font-weight: 900; }
+    .receipt-status { background: #fff7ed; color: #b45309; border: 1px solid #fed7aa; border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 800; }
+    .receipt-foot { margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 8px; font-size: 10px; color: #475569; line-height: 1.6; }
+    .receipt-actions { margin-top: 11px; }
+    .btn-receipt {
+      width: 100%;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--amber-line);
+      background: rgba(56, 232, 255, 0.14);
+      color: #9df1ff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ── 플로팅 구매 바 ── */
+    .floating-bar {
+      position: fixed;
+      left: 0; right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(9, 11, 14, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line-2);
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      transform: translateY(0);
+      transition: transform 0.25s ease;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .floating-bar.hidden { transform: translateY(115%); }
+    .floating-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .floating-info { min-width: 0; display: flex; flex-direction: column; }
+    .floating-opt { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .floating-price { font-size: 16px; font-weight: 900; color: #fff; letter-spacing: -0.01em; }
+    .floating-price small { font-size: 10.5px; font-weight: 700; color: #9df1ff; margin-left: 4px; }
+    .floating-cta {
+      background: linear-gradient(135deg, #5cecff, var(--amber-2));
+      color: #04141c;
+      border-radius: 11px;
+      padding: 11px 17px;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+      flex: none;
+    }
+
+    /* ── 실시간 주문 알림 토스트 ── */
+    .order-toast {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 92px;
+      z-index: 55;
+      max-width: 380px;
+      margin: 0 auto;
+      background: rgba(16, 20, 26, 0.98);
+      border: 1px solid var(--amber-line);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .order-toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .order-toast-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-line);
+      display: flex; align-items: center; justify-content: center;
+      flex: none;
+    }
+    .order-toast-text { font-size: 11.5px; color: var(--ink-2); line-height: 1.45; flex: 1; min-width: 0; }
+    .order-toast-text strong { color: #fff; font-weight: 800; }
+    .order-toast-text b { color: #9df1ff; font-weight: 800; }
+    .ot-time { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
+    .order-toast-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 3px;
+      flex: none;
+      font-family: inherit;
+    }
+    @media (max-width: 480px) {
+      .top-bar { font-size: 10.5px; padding: 8px 10px; gap: 5px; }
+      .top-pill { display: none; }
+      .order-toast { bottom: 86px; }
+      .prod-h1 { font-size: 27px; }
+      .price-main { font-size: 24px; }
+      .sec-head h2 { font-size: 21px; }
+      .opt-card strong { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <span class="top-pill">🎄 크리스마스 혜택</span>
+    <span>쿠폰 코드 <button type="button" class="coupon-tag" id="fillCouponBtn">크리스마스2026</button> 입력 시 <strong>10,000원 추가 할인</strong> <span style="opacity:.75;">(25,000원 이상 구매)</span></span>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand-box">
+        <span class="brand-logo-wrap"><img src="logo.png" alt="POVCAM" /></span>
+        <span>
+          <span class="brand-title">POV<span>CAM</span>™</span>
+          <span class="brand-sub">포브캠 · 36g POV 미니 액션캠</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#top">제품 소개</a>
+        <a href="#features">왜 포브캠</a>
+        <a href="#install">사용 3단계</a>
+        <a href="#reviews">실제 후기</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container" id="product-top">
+      <div class="product-grid">
+        <!-- 좌측 갤러리 -->
+        <div>
+          <div class="visual-card">
+            <div class="visual-top">
+              <span class="badge-neon">● 포브캠 공식 스토어 · 당일 출고</span>
+              <span class="badge-ghost" id="editionBadge">블랙 · 화이트 2가지 색</span>
+            </div>
+            <div class="img-stage">
+              <img id="mainImg" src="hero.jpg" alt="POVCAM 포브캠 미니 액션캠 구성" />
+            </div>
+            <div class="thumbs" id="thumbs">
+              <button type="button" class="thumb active" data-img="hero.jpg" aria-label="블랙 구성"><img src="hero.jpg" alt="블랙 구성" /></button>
+              <button type="button" class="thumb" data-img="product-set.jpg" aria-label="전체 구성품"><img src="product-set.jpg" alt="전체 구성품" /></button>
+              <button type="button" class="thumb" data-img="product-white.jpg" aria-label="화이트 구성"><img src="product-white.jpg" alt="화이트 구성" /></button>
+              <button type="button" class="thumb" data-img="lifestyle-magnet.jpg" aria-label="가슴 장착"><img src="lifestyle-magnet.jpg" alt="가슴 장착" /></button>
+              <button type="button" class="thumb" data-img="pov-cycle.jpg" aria-label="POV 촬영 화면"><img src="pov-cycle.jpg" alt="POV 촬영 화면" /></button>
+            </div>
+            <div class="spec-row">
+              <div class="spec-box hl"><small>무게</small><strong>36g</strong></div>
+              <div class="spec-box"><small>배터리</small><strong>800mAh</strong></div>
+              <div class="spec-box"><small>화질</small><strong>최대 4K</strong></div>
+            </div>
+          </div>
+          <div class="trust-row">
+            <div class="trust-chip">🚚 전 상품 무료배송</div>
+            <div class="trust-chip">🧲 자석 · 클립 기본 포함</div>
+            <div class="trust-chip">📱 와이파이 앱 전송</div>
+            <div class="trust-chip">📦 파손 시 100% 재발송</div>
+          </div>
+        </div>
+
+        <!-- 우측 상품/옵션 -->
+        <div>
+          <div class="eyebrow-row">
+            <span class="tag-amber">POVCAM (포브캠)</span>
+            <span class="stars">★★★★★</span>
+            <span>(4.6 / 5.0 · 구매 후기 483건)</span>
+          </div>
+          <h1 class="prod-h1">목에 걸면 <em>내 눈의 화면</em>이<br />그대로 찍히는 36g 카메라</h1>
+          <p class="prod-sub">
+            가슴에 자석으로 붙이거나 옷깃에 클립으로 끼우면 끝. 자전거·러닝·오토바이·반려동물
+            산책까지, 두 손 쓰지 않고 <strong style="color:#a9f4ff;">내가 보는 그대로</strong>가 영상으로 남습니다.
+            버튼 한 번에 녹화, 와이파이로 폰에서 바로 확인합니다.
+          </p>
+
+          <div class="price-banner">
+            <div class="price-banner-top">
+              <span class="off-badge" id="offBadge">20% OFF</span>
+              <span class="price-main" id="priceMain">79,000원</span>
+              <span class="price-old" id="priceOld">99,000원</span>
+            </div>
+            <p class="price-banner-sub">● 주문서에서 쿠폰 <strong>"크리스마스2026"</strong> 입력 시 <b id="couponPrice">69,000원</b>에 구매 가능!</p>
+          </div>
+
+          <!-- 화질 -->
+          <div class="step-head">
+            <span>화질 선택 *</span>
+            <span class="step-sel" id="resSelLabel">선택됨: FHD 1080P</span>
+          </div>
+          <div class="opt-grid" id="resGrid">
+            <button type="button" class="opt-card active" data-res="fhd">
+              <div class="opt-top"><strong>FHD 1080P</strong><span class="opt-pick" aria-hidden="true"></span></div>
+              <small>일상 기록 · 배터리 150분</small>
+              <span class="opt-delta" id="resPriceFhd">79,000원</span>
+            </button>
+            <button type="button" class="opt-card" data-res="uhd">
+              <div class="opt-top"><strong>4K UHD Pro</strong><span class="opt-pick" aria-hidden="true"></span></div>
+              <small>선명한 화질 · 배터리 90분</small>
+              <span class="opt-delta" id="resPriceUhd">129,000원</span>
+            </button>
+          </div>
+
+          <!-- 색상 -->
+          <div class="step-head">
+            <span>색상 선택 *</span>
+            <span class="step-sel" id="colorSelLabel">선택됨: 매트 블랙</span>
+          </div>
+          <div class="opt-grid" id="colorGrid">
+            <button type="button" class="opt-card active" data-color="매트 블랙" style="--dot:#22252a; --dot-glow:rgba(120,130,150,.45);">
+              <div class="opt-top"><span class="dot" aria-hidden="true"></span><span class="opt-pick" aria-hidden="true"></span></div>
+              <strong>매트 블랙</strong>
+              <small data-stock>재고 확인</small>
+            </button>
+            <button type="button" class="opt-card" data-color="퓨어 화이트" style="--dot:#f1f4f8; --dot-glow:rgba(220,235,255,.55);">
+              <div class="opt-top"><span class="dot" aria-hidden="true"></span><span class="opt-pick" aria-hidden="true"></span></div>
+              <strong>퓨어 화이트</strong>
+              <small data-stock>재고 확인</small>
+            </button>
+          </div>
+
+          <!-- 메모리 -->
+          <div class="step-head">
+            <span>메모리카드 선택 *</span>
+            <span class="step-sel" id="memSelLabel">선택됨: 미포함</span>
+          </div>
+          <div class="opt-grid" id="memGrid">
+            <button type="button" class="opt-card active" data-mem="none">
+              <div class="opt-top"><strong>미포함</strong><span class="opt-pick" aria-hidden="true"></span></div>
+              <small>가지고 있는 microSD 사용</small>
+              <span class="opt-delta">+0원</span>
+            </button>
+            <button type="button" class="opt-card" data-mem="s64">
+              <div class="opt-top"><strong>64GB 포함</strong><span class="opt-pick" aria-hidden="true"></span></div>
+              <small>바로 녹화 시작 · 1080P 약 8시간</small>
+              <span class="opt-delta">+26,000원</span>
+            </button>
+          </div>
+
+          <!-- 세트 -->
+          <div class="step-head">
+            <span>세트 구성 선택 *</span>
+            <span class="step-sel" id="packSelLabel">선택됨: 단품 1대</span>
+          </div>
+          <div class="bundle-grid">
+            <button type="button" class="bundle-card active" data-pack="single">
+              <div class="bundle-top"><span class="bundle-tag">1대</span><span class="bundle-price" id="packPriceSingle">79,000원</span></div>
+              <strong>단품 (1대)</strong>
+              <small>처음 쓰는 분 · 선물용<br /><span id="packCouponSingle">쿠폰 적용 시 69,000원</span></small>
+            </button>
+            <button type="button" class="bundle-card duo" data-pack="duo">
+              <div class="bundle-top"><span class="bundle-tag">가장 인기</span><span class="bundle-price" id="packPriceDuo">139,000원</span></div>
+              <strong>1+1 듀오 (2대)</strong>
+              <small>부부·커플·가족 2대<br /><span id="packCouponDuo">쿠폰 적용 시 129,000원</span></small>
+            </button>
+          </div>
+
+          <div class="qty-bar">
+            <span style="font-size:12.5px; font-weight:700;">수량 <span class="stock-note" id="stockNote"></span></span>
+            <div class="qty-ctrl">
+              <button type="button" id="qtyMinus" aria-label="수량 줄이기">-</button>
+              <strong id="qtyVal">1</strong>
+              <button type="button" id="qtyPlus" aria-label="수량 늘리기">+</button>
+            </div>
+          </div>
+
+          <div class="included-box">
+            <p>박스 기본 포함 구성 (1대 기준)</p>
+            <ul>
+              <li><span>✓</span> 포브캠 본체 1대 (36g · 64.5 × 28 × 20mm)</li>
+              <li><span>✓</span> 목걸이형 자석 펜던트 1개</li>
+              <li><span>✓</span> 옷깃 클립 1개 + 손목 스트랩 1개</li>
+              <li><span>✓</span> 핸들바·헬멧 장착 브래킷 (스티커형 마운트 포함)</li>
+              <li><span>✓</span> USB-C 충전 케이블 · microSD 리더기</li>
+              <li><span>✓</span> 한글 사용 안내 카드 <b id="includedMem">(메모리카드 미포함)</b></li>
+            </ul>
+          </div>
+
+          <a href="#checkout-section" class="cta-big" id="heroCta">선택 옵션으로 주문서 작성하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 특장점 -->
+    <section class="container" id="features">
+      <div class="sec-head">
+        <div class="sec-eyebrow">WHY POVCAM</div>
+        <h2>"두 손은 그대로,<br />시점만 남깁니다"</h2>
+        <p>거치대를 찾고, 각도를 맞추고, 폰을 꺼내는 일 없이. 붙이고 버튼만 누르면 됩니다.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <img src="product-set.jpg" alt="포브캠 전체 구성품" />
+          <h3>36g, 손가락 두 마디 크기</h3>
+          <p>64.5 × 28 × 20mm에 36g. 목에 걸어도 옷깃에 끼워도 무게가 느껴지지 않습니다. 헬멧 안쪽에도 들어갑니다.</p>
+        </div>
+        <div class="feature-card">
+          <img src="lifestyle-magnet.jpg" alt="가슴에 자석으로 붙인 모습" />
+          <h3>자석으로 붙이고, 클립으로 끼우고</h3>
+          <p>목걸이형 자석 펜던트에 딱 붙습니다. 옷깃·모자챙에는 클립으로, 자전거·헬멧에는 브래킷으로 고정합니다.</p>
+        </div>
+        <div class="feature-card">
+          <img src="pov-cycle.jpg" alt="자전거 POV 촬영 화면" />
+          <h3>내 눈높이 그대로 찍힘</h3>
+          <p>핸들바 위에서 본 도로, 발밑에서 올라오는 트레일이 그대로 담깁니다. 화면 속에 손이 나오지 않습니다.</p>
+        </div>
+        <div class="feature-card">
+          <img src="product-card.jpg" alt="본체와 microSD 카드" />
+          <h3>microSD만 넣으면 끝</h3>
+          <p>최대 128GB까지 지원합니다. 64GB면 1080P 기준 8시간 정도 담기고, 카드 없이도 내장 메모리에 짧게 기록됩니다.</p>
+        </div>
+        <div class="feature-card">
+          <img src="product-white.jpg" alt="화이트 구성과 액세서리" />
+          <h3>매트 블랙 / 퓨어 화이트</h3>
+          <p>옷에 붙였을 때 티가 덜 나는 매트 블랙, 가볍게 쓰기 좋은 퓨어 화이트. 구성품은 색과 상관없이 같습니다.</p>
+        </div>
+        <div class="feature-card">
+          <img src="pov-pet.jpg" alt="반려견과 함께한 POV 화면" />
+          <h3>폰 없이도 계속 녹화</h3>
+          <p>와이파이를 켜지 않아도 버튼만 누르면 녹화됩니다. 800mAh로 1080P 150분, 4K 90분. 충전하면서도 녹화됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 비교 -->
+    <section class="container" id="compare">
+      <div class="sec-head">
+        <div class="sec-eyebrow">COMPARE</div>
+        <h2>휴대폰 거치대와 뭐가 다른가요?</h2>
+        <p>휴대폰은 무겁고, 각도를 매번 맞춰야 하고, 흔들리면 손으로 잡아야 합니다.</p>
+      </div>
+      <div class="compare-card">
+        <div class="c-row head">
+          <div>구분</div>
+          <div>POVCAM</div>
+          <div>휴대폰 거치</div>
+        </div>
+        <div class="c-row"><div>무게</div><div class="yes">36g</div><div>180~250g</div></div>
+        <div class="c-row"><div>장착</div><div class="yes">자석 · 클립 3초</div><div>거치대 조립 필요</div></div>
+        <div class="c-row"><div>시점</div><div class="yes">내 눈높이</div><div>거치한 각도 고정</div></div>
+        <div class="c-row"><div>녹화 중 폰 사용</div><div class="yes">가능</div><div class="no">✕</div></div>
+        <div class="c-row"><div>연속 촬영</div><div class="yes">최대 150분</div><div>발열로 제한</div></div>
+        <div class="c-row"><div>가격</div><div class="yes">79,000원~</div><div>거치대 별도</div></div>
+      </div>
+    </section>
+
+    <!-- 사용 3단계 -->
+    <section class="container" id="install">
+      <div class="sec-head">
+        <div class="sec-eyebrow">HOW TO USE</div>
+        <h2>붙이고, 누르고, 폰으로 확인</h2>
+        <p>설명서를 읽지 않아도 되는 순서입니다.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <img src="lifestyle-magnet.jpg" alt="자석 펜던트에 카메라 붙이기" />
+          <div class="step-body">
+            <span class="step-num">1</span><h3>자석에 딱 붙이기</h3>
+            <p>목걸이 펜던트나 클립에 본체를 가까이 대면 자석이 잡아당깁니다. 옷 위에 붙여도 흘러내리지 않습니다.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <img src="pov-cycle.jpg" alt="버튼을 눌러 녹화" />
+          <div class="step-body">
+            <span class="step-num">2</span><h3>가운데 버튼 한 번</h3>
+            <p>전원을 켜고 버튼을 한 번 누르면 진동과 함께 녹화가 시작됩니다. 다시 누르면 저장하고 꺼집니다.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <img src="product-white.jpg" alt="앱으로 영상 확인" />
+          <div class="step-body">
+            <span class="step-num">3</span><h3>폰에서 바로 보기</h3>
+            <p>와이파이를 켜고 앱에서 연결하면 찍은 영상을 폰으로 옮길 수 있습니다. 케이블로 PC에 옮겨도 됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 후기 -->
+    <section class="container" id="reviews">
+      <div class="sec-head">
+        <div class="sec-eyebrow">VERIFIED REVIEWS · 4.6 / 5.0</div>
+        <h2>실제 구매자 후기</h2>
+        <p>알리익스프레스 판매 페이지에 구매자가 직접 올린 사진 후기입니다. 카드를 누르면 사진과 전체 내용이 펼쳐집니다.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>4K · 블랙 · 포토후기</span></div>
+          <div class="rev-photos one"><img src="rev-buyer-01.jpg" alt="오토바이 헬멧 안쪽에 장착한 사진" /></div>
+          <h3>헬멧 안쪽에 붙였습니다</h3>
+          <p>바이크 탈 때 넥 마운트보다 이게 편해요. 헬멧 안쪽 패드 사이에 자석으로 붙이니까 시야가 딱 제 눈높이예요. 주행 영상 보면 핸들이랑 도로가 그대로 나옵니다.</p>
+          <div class="rev-meta"><strong>김*호</strong> · 2026.11.26 · 구매 인증</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>4K · 블랙 · 포토후기</span></div>
+          <div class="rev-photos"><img src="rev-buyer-02.jpg" alt="헬멧 겉면에 장착한 사진" /><img src="rev-buyer-03.jpg" alt="포장을 열어본 사진" /></div>
+          <h3>오토바이 블박 대용으로 씁니다</h3>
+          <p>헬멧 겉면에 스티커 브래킷 붙여서 쓰는데 진동은 생각보다 적어요. 번호판은 잘 안 읽히지만 사고 났을 때 상황 설명용으로는 충분합니다. 한 가지 아쉬운 건 4K로 돌리면 배터리가 빨리 닳아서 보조배터리 케이블을 같이 씁니다.</p>
+          <div class="rev-meta"><strong>이*석</strong> · 2026.11.28 · 구매 인증</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>4K · 화이트 · 포토후기</span></div>
+          <div class="rev-photos one"><img src="rev-buyer-04.jpg" alt="화이트 제품을 손에 든 사진" /></div>
+          <h3>생각보다 훨씬 작아요</h3>
+          <p>사진으로 봤을 때보다 실물이 작아서 놀랐습니다. 화이트로 샀는데 흰 티에 붙이면 거의 티가 안 나요. 무게도 36g이라 목에 달아도 잊고 지냅니다.</p>
+          <div class="rev-meta"><strong>박*지</strong> · 2026.11.29 · 구매 인증</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>FHD · 블랙 · 포토후기</span></div>
+          <div class="rev-photos one"><img src="rev-buyer-05.jpg" alt="손바닥에 올려 크기를 보여주는 사진" /></div>
+          <h3>1080P로도 충분했습니다</h3>
+          <p>4K까지 필요 없을 것 같아서 1080P로 샀는데 유튜브 올릴 용도면 충분해요. 낮에 찍은 영상은 색도 자연스럽고 흔들림도 그럭저럭. 밤에는 조금 어둡습니다.</p>
+          <div class="rev-meta"><strong>정*우</strong> · 2026.11.30 · 구매 인증</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★☆</span><span>FHD · 블랙 · 64GB · 포토후기</span></div>
+          <div class="rev-photos one"><img src="rev-buyer-06.jpg" alt="핸들바에 장착한 사진" /></div>
+          <h3>자전거 핸들바에 달았어요</h3>
+          <p>출퇴근 코스가 예뻐서 찍어보려고 샀습니다. 브래킷이 두 종류 와서 핸들바에 맞는 걸 골라 썼어요. 다만 한 번 찍으면 5분 단위로 파일이 끊겨서 나중에 편집할 때 조금 번거롭습니다.</p>
+          <div class="rev-meta"><strong>최*영</strong> · 2026.12.01 · 구매 인증</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>4K · 블랙 · 64GB · 포토후기</span></div>
+          <div class="rev-photos one"><img src="rev-buyer-07.jpg" alt="오토바이에 장착한 사진" /></div>
+          <h3>출퇴근 주행 기록용</h3>
+          <p>오토바이 앞쪽에 달고 다닙니다. 방진 케이스는 없지만 비 안 오는 날만 쓰니까 괜찮아요. 앱으로 와이파이 연결하면 폰에서 바로 재생되는 것도 편합니다.</p>
+          <div class="rev-meta"><strong>한*석</strong> · 2026.12.02 · 구매 인증</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>FHD · 블랙 · 포토후기</span></div>
+          <div class="rev-photos one"><img src="rev-buyer-08.jpg" alt="옷에 붙여 착용한 모습" /></div>
+          <h3>홈트 자세 볼 때 씁니다</h3>
+          <p>운동할 때 각도 보려고 가슴에 붙여서 찍는데 손이 안 나와서 좋아요. 무게도 가볍고 확실히 신경 안 쓰입니다. 앱 이름이 두 개라 처음엔 헷갈렸습니다.</p>
+          <div class="rev-meta"><strong>윤*아</strong> · 2026.12.03 · 구매 인증</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★☆</span><span>4K · 블랙 · 64GB · 포토후기</span></div>
+          <div class="rev-photos"><img src="rev-buyer-09.jpg" alt="구성품을 펼쳐 놓은 사진" /><img src="rev-buyer-10.jpg" alt="박스와 본체 사진" /></div>
+          <h3>구성품은 이 가격에 이 정도면 충분</h3>
+          <p>박스 열어보면 액세서리가 꽤 많이 들어 있습니다. 클립, 목걸이, 브래킷, 리더기까지. 설명서가 중국어라서 조금 헤맸고 결국 홈페이지 보고 맞췄어요.</p>
+          <div class="rev-meta"><strong>오*민</strong> · 2026.12.04 · 구매 인증</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★★</span><span>4K · 화이트 · 64GB · 포토후기</span></div>
+          <div class="rev-photos one"><img src="rev-buyer-11.jpg" alt="화이트 제품과 케이블 사진" /></div>
+          <h3>폰에 옮기는 게 제일 편해요</h3>
+          <p>와이파이 켜고 앱에서 바로 다운로드하니까 카드 뺄 필요가 없어요. 화질은 4K로 찍으면 확실히 다르고, 2K로 낮추면 부드럽게 잘 나옵니다.</p>
+          <div class="rev-meta"><strong>임*화</strong> · 2026.12.05 · 구매 인증</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-top"><span class="stars">★★★★☆</span><span>FHD · 화이트 · 포토후기</span></div>
+          <div class="rev-photos one"><img src="rev-buyer-12.jpg" alt="화이트 구성품 전체 사진" /></div>
+          <h3>강아지 산책에 씁니다</h3>
+          <p>목에 걸고 산책하면 아이 눈높이에서 찍히는 게 신기해요. 배터리는 하루 한 번 충전하면 충분했어요. 다만 강한 햇빛 아래에서는 화면이 하얗게 뜨는 편입니다.</p>
+          <div class="rev-meta"><strong>서*진</strong> · 2026.12.05 · 구매 인증</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 주문서 -->
+    <section class="container" id="checkout-section">
+      <div class="sec-head">
+        <div class="sec-eyebrow">DIRECT BANK TRANSFER</div>
+        <h2>배송지 입력 및 계좌이체 주문</h2>
+        <p>배송 정보를 입력하고 결제하기를 누르면 <strong style="color:#a9f4ff;">국민은행 입금 계좌</strong>와 <strong style="color:#a9f4ff;">주문확인서</strong>가 바로 표시됩니다.</p>
+      </div>
+
+      <form id="orderForm" class="checkout-grid">
+        <div>
+          <div class="panel">
+            <div class="panel-title"><span class="num-badge">1</span> 배송지 정보</div>
+            <div class="field"><label>수령인 이름 *</label><input type="text" id="oName" placeholder="홍길동" required /></div>
+            <div class="field"><label>연락처 *</label><input type="tel" id="oPhone" placeholder="010-0000-0000" required /></div>
+            <div class="field"><label>우편번호 *</label><input type="text" id="oZip" placeholder="우편번호 (예: 06236)" required /></div>
+            <div class="field"><label>기본 주소 *</label><input type="text" id="oAddr1" placeholder="기본 주소 (도로명 또는 지번 주소)" required /></div>
+            <div class="field"><label>상세 주소 *</label><input type="text" id="oAddr2" placeholder="상세 주소 (동, 호수 등)" required /></div>
+            <div class="field">
+              <label>개인통관고유부호 (P로 시작 13자리) *</label>
+              <input type="text" id="oPccc" placeholder="예: P123456789012" maxlength="13" pattern="[Pp][0-9]{12}" title="P로 시작하는 13자리 개인통관고유부호를 입력해 주세요." required />
+              <small style="display:block; font-size:11px; color:var(--muted); margin-top:4px; line-height:1.5;">해외 직구 통관용 필수 입력 · 관세청(unipass.customs.go.kr)에서 1분 만에 조회 가능</small>
+            </div>
+            <div class="field">
+              <label>배송 메모 (선택)</label>
+              <select id="oMemoSelect">
+                <option value="">배송 요청사항을 선택해주세요</option>
+                <option value="문 앞에 놓아주세요.">문 앞에 놓아주세요.</option>
+                <option value="부재 시 경비실에 맡겨주세요.">부재 시 경비실에 맡겨주세요.</option>
+                <option value="배송 전 미리 연락 부탁드립니다.">배송 전 미리 연락 부탁드립니다.</option>
+                <option value="파손 주의 상품이니 안전하게 배송해주세요.">파손 주의 상품이니 안전하게 배송해주세요.</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span class="num-badge">2</span> 결제 방식 및 입금자 확인</div>
+            <div style="background:rgba(56,232,255,0.08); border:1px solid var(--amber-line); border-radius:12px; padding:12px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <div>
+                <strong style="font-size:13.5px; display:block;">무통장입금 (계좌이체)</strong>
+                <small style="font-size:11.5px; color:var(--muted);">주문 완료 즉시 국민은행 계좌번호가 안내됩니다.</small>
+              </div>
+              <span class="tag-amber" style="font-size:10.5px; white-space:nowrap;">수수료 0원</span>
+            </div>
+            <div class="field">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                <label style="margin:0;">실제 입금자명 *</label>
+                <button type="button" class="inline-btn" id="sameNameBtn">수령인 이름과 동일하게 입력</button>
+              </div>
+              <input type="text" id="oDepositor" placeholder="실제 입금하실 분 성함" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <h3 class="sum-head">최종 주문 내역</h3>
+          <div class="sum-box">
+            <strong class="sum-name">POVCAM™ 포브캠 미니 액션캠</strong>
+            <div class="sum-opt" id="sumOptionText">FHD 1080P · 매트 블랙 · 메모리 미포함 · 단품 1대 × 1</div>
+            <div class="sum-unit" id="sumUnitText">79,000원</div>
+          </div>
+
+          <div style="margin-top:14px; font-size:12px; font-weight:800;">할인 쿠폰 코드 <span style="color:var(--muted); font-weight:600;">· 지정 코드 전용</span></div>
+          <div class="coupon-row">
+            <input type="text" id="couponInput" placeholder="쿠폰 코드 입력 (예: 크리스마스2026)" />
+            <button type="button" id="applyCouponBtn">적용</button>
+          </div>
+          <div id="couponMsg" style="font-size:11.5px; min-height:18px; margin-top:4px;"></div>
+
+          <div class="sum-lines">
+            <div class="row"><span>상품 금액</span><span id="subTotalText">79,000원</span></div>
+            <div class="row"><span>정가 대비 절약</span><span id="saveText" style="color:#4ade80;">20,000원</span></div>
+            <div class="row" id="discountRow" style="display:none; color:#9df1ff; font-weight:800;">
+              <span id="discountLabel">쿠폰 할인</span><span id="discountAmount">-0원</span>
+            </div>
+            <div class="row"><span>배송비</span><span>0원 (전 상품 무료배송)</span></div>
+            <div class="row total"><span>최종 입금금액</span><span id="finalTotalText">79,000원</span></div>
+          </div>
+
+          <button type="submit" class="cta-big" style="margin-top:14px;">결제하기 (주문 완료)</button>
+          <p style="font-size:11px; color:var(--muted); margin-top:10px; text-align:center; line-height:1.6;">
+            주문 완료 시 국민은행 입금 계좌와 주문확인서가 표시됩니다. 입금 후 <strong style="color:var(--ink-2);">인스타그램 @povcam.kr</strong> DM 주시면 배송 상황을 바로 안내해 드립니다.
+          </p>
+        </div>
+      </form>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container" id="faq">
+      <div class="sec-head">
+        <div class="sec-eyebrow">FAQ</div>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">1080P와 4K, 뭘 사야 하나요? <span class="faq-plus">+</span></button>
+          <div class="faq-a">인스타·유튜브에 올리거나 여행 기록용이면 <b>1080P</b>로 충분합니다. 번호판이나 간판 글씨까지 읽고 싶고, 영상을 크게 볼 계획이면 <b>4K UHD Pro</b>를 고르세요. 4K는 배터리가 90분, 1080P는 150분 정도 갑니다. 4K는 초당 프레임이 낮아서 빠르게 움직이는 장면은 2K로 낮춰 찍는 편이 더 부드럽습니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">메모리카드는 꼭 사야 하나요? <span class="faq-plus">+</span></button>
+          <div class="faq-a">집에 microSD(TF) 카드가 있으면 <b>미포함</b>으로 주문하시면 됩니다. 없으면 64GB 포함을 권합니다. 64GB면 1080P 기준 8시간 정도 담기고, 최대 128GB까지 지원합니다. 고속 카드(U3 / Class10)를 쓰셔야 4K가 끊기지 않습니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">영상을 폰으로 어떻게 옮기나요? <span class="faq-plus">+</span></button>
+          <div class="faq-a">
+            <b>1080P 모델</b>: 앱스토어·플레이스토어에서 <b>Sports-DV</b> 설치 → 전원 켠 뒤 와이파이 버튼을 두 번 눌러 와이파이 모드 → 폰 설정에서 <b>CAMH88</b>로 시작하는 네트워크에 연결(비밀번호 <b>12345678</b>) → 앱에서 카메라 아이콘을 누르면 영상이 보입니다.<br />
+            <b>4K 모델</b>: <b>Viidure</b> 앱을 설치하고, <b>H88</b>로 시작하는 네트워크에 연결하면 됩니다. 같은 비밀번호입니다.<br />
+            앱 없이 카드 리더기나 USB-C 케이블로 PC에 옮겨도 됩니다.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">자석이 얼마나 강한가요? <span class="faq-plus">+</span></button>
+          <div class="faq-a">걷거나 자전거를 탈 때는 흘러내리지 않을 정도입니다. 다만 축구·농구처럼 몸이 부딪히는 운동이나 격한 러닝에서는 클립이나 브래킷을 같이 쓰시는 편이 안전합니다. 두꺼운 겨울 옷 위보다 얇은 옷 위에 붙일 때 더 단단히 붙습니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">비 오는 날에도 쓸 수 있나요? <span class="faq-plus">+</span></button>
+          <div class="faq-a">기본 구성에는 방수 케이스가 없습니다. 가벼운 물튀김은 견디지만 물에 담그거나 장시간 비를 맞으면 고장 위험이 있습니다. 비 오는 날 바이크·자전거에 쓰실 거라면 방수 케이스를 따로 준비해 주세요.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">배터리는 얼마나 가나요? <span class="faq-plus">+</span></button>
+          <div class="faq-a">800mAh로 1080P 약 150분, 4K 약 90분 촬영됩니다. 충전 중에도 녹화가 되니 보조배터리와 케이블을 같이 쓰시면 길게 찍을 수 있습니다. 충전은 USB-C로 약 2시간 걸립니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">배송은 얼마나 걸리나요? <span class="faq-plus">+</span></button>
+          <div class="faq-a">해외 직구 상품으로 입금 확인 후 영업일 기준 평균 7~14일 소요됩니다. 통관 및 현지 택배 사정에 따라 달라질 수 있으며, 개인통관고유부호가 정확해야 통관이 지연되지 않습니다.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">파손되거나 안 될 때는요? <span class="faq-plus">+</span></button>
+          <div class="faq-a">수령 후 7일 이내에 제품 사진을 @povcam.kr DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다. 해외 발주 전에는 전액 취소도 가능합니다.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <button type="button" data-policy="terms">이용약관</button>
+      <button type="button" data-policy="privacy">개인정보처리방침</button>
+      <button type="button" data-policy="refund">교환 · 환불 안내</button>
+    </div>
+    <p>© 2026 POVCAM™ (포브캠) 공식 한국 스토어 · 운영: POVCAM 고객센터 (@povcam.kr)</p>
+    <p>본 사이트는 포브캠의 공식 판매 페이지입니다. 상품 사진은 실제 제품과 다를 수 있습니다.</p>
+  </footer>
+
+  <!-- 약관 모달 -->
+  <div class="modal-backdrop" id="policyModal">
+    <div class="modal-box" style="max-width:460px;">
+      <h3 id="policyTitle" style="font-size:17px; font-weight:900;">이용약관</h3>
+      <div class="policy-body" id="policyBody"></div>
+      <button type="button" id="closePolicyBtn" style="margin-top:16px; width:100%; height:44px; border:none; border-radius:12px; background:linear-gradient(135deg,#5cecff,#2bb8ff); color:#04141c; font-weight:900; cursor:pointer; font-family:inherit;">확인</button>
+    </div>
+  </div>
+
+  <!-- 하단 플로팅 구매 바 -->
+  <div class="floating-bar" id="floatingBar">
+    <div class="floating-inner">
+      <div class="floating-info">
+        <span class="floating-opt" id="floatingOptText">FHD 1080P · 매트 블랙 · 미포함 · 단품 × 1</span>
+        <span class="floating-price" id="floatingPriceText">79,000원 <small>코드 적용 시 69,000원</small></span>
+      </div>
+      <a href="#checkout-section" class="floating-cta">바로 주문하기</a>
+    </div>
+  </div>
+
+  <!-- 실시간 주문 알림 토스트 -->
+  <div class="order-toast" id="orderToast" role="status" aria-live="polite" aria-hidden="true">
+    <span class="order-toast-icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="7" width="12" height="10" rx="3" stroke="#9df1ff" stroke-width="1.6" />
+        <circle cx="9" cy="12" r="2.4" stroke="#9df1ff" stroke-width="1.6" />
+        <path d="M18 10l3 2-3 2z" fill="#9df1ff" />
+      </svg>
+    </span>
+    <div class="order-toast-text" id="orderToastText"></div>
+    <button type="button" class="order-toast-close" id="orderToastClose" aria-label="주문 알림 닫기">×</button>
+  </div>
+
+  <!-- 입금계좌 & 주문완료 모달 -->
+  <div class="modal-backdrop" id="bankModal">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="font-size:18px; font-weight:900;">🏦 국민은행 계좌이체 안내</h3>
+      <p id="modalDesc" style="font-size:12.5px; color:var(--muted); margin-top:4px;">아래 계좌로 입금해 주시면 확인 후 발송됩니다.</p>
+      <div class="bank-card">
+        <div style="font-size:12.5px; font-weight:800; color:#9df1ff;">국민은행</div>
+        <div class="bank-num">6349-9074-5044-13</div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <button type="button" class="btn-copy-account" id="copyAccountBtn">계좌번호 복사</button>
+          <span style="font-size:10.5px; color:var(--muted);">계좌번호를 길게 누르면 복사할 수 있습니다</span>
+        </div>
+        <div id="modalPayRow" style="margin-top:10px; font-size:15px; font-weight:900; color:#fff;"></div>
+      </div>
+      <div id="receiptSlot" style="display:none;"></div>
+      <div class="receipt-actions" id="receiptActions" style="display:none;">
+        <button type="button" class="btn-receipt" id="saveReceiptBtn">🧾 영수증 이미지 저장</button>
+      </div>
+      <div class="dm-box">
+        💬 주문이 완료되었습니다!<br />
+        배송 상황은 <strong style="color:#a9f4ff;">인스타그램 @povcam.kr DM</strong>으로 안내해 드립니다.
+      </div>
+      <button type="button" class="cta-big" id="closeModalBtn" style="margin-top:13px;">확인</button>
+    </div>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════════════════════════
+    //  POVCAM · 상품 정의 · 가격 · 재고 · 상태
+    // ══════════════════════════════════════════════════════════
+    const COUPON_MIN = 25000;
+    // 화면에 노출되는 공개 쿠폰 — 배너·안내 문구는 모두 이 값(10,000원)을 씁니다.
+    const COUPON_CODE = '크리스마스2026';
+    const COUPON_AMOUNT = 10000;
+    // ── 시크릿 쿠폰 테이블 ───────────────────────────────
+    // GIFT4U(15,000원 할인)는 사이트 화면 어디에도 표시하지 않고 이 객체 안에서만 처리합니다.
+    const COUPONS = {
+      '크리스마스2026': { code: '크리스마스2026', amount: 10000 },
+      'GIFT4U': { code: 'GIFT4U', amount: 15000 }
+    };
+    function findCoupon(raw) {
+      const key = String(raw == null ? '' : raw).trim().toUpperCase();
+      if (!key) return null;
+      if (key === 'GIFT4U') return COUPONS['GIFT4U'];
+      if (key === COUPON_CODE.toUpperCase()) return COUPONS['크리스마스2026'];
+      return null;
+    }
+
+    // 화질별 기준가 (단품 · 메모리 미포함)
+    const RES = {
+      fhd: { label: 'FHD 1080P', short: 'FHD', price: 79000, list: 99000 },
+      uhd: { label: '4K UHD Pro', short: '4K', price: 129000, list: 159000 }
+    };
+    // 메모리 옵션 추가금
+    const MEM = {
+      none: { label: '메모리 미포함', short: '미포함', price: 0, list: 0 },
+      s64: { label: '64GB 카드 포함', short: '64GB', price: 26000, list: 30000 }
+    };
+    const COLORS = ['매트 블랙', '퓨어 화이트'];
+
+    // 알리익스프레스 주 소싱 링크 A(3256812188561836) 실측 재고 — 2026-12-06 15:00 KST
+    // inStock:false → 그 옵션이 '매진'으로 바뀌고 주문이 막힙니다.
+    // stock = 지금 주문 가능한 '대수' (링크 A 표시값: Only N left / N available)
+    const STOCK = {
+      'fhd|매트 블랙|none': { inStock: true, stock: 99 },
+      'fhd|매트 블랙|s64': { inStock: true, stock: 10 },
+      'fhd|퓨어 화이트|none': { inStock: true, stock: 7 },
+      'fhd|퓨어 화이트|s64': { inStock: true, stock: 99 },
+      'uhd|매트 블랙|none': { inStock: true, stock: 99 },
+      'uhd|매트 블랙|s64': { inStock: true, stock: 1 },
+      'uhd|퓨어 화이트|none': { inStock: true, stock: 99 },
+      'uhd|퓨어 화이트|s64': { inStock: true, stock: 99 }
+    };
+
+    const PACKS = {
+      single: { label: '단품 1대', units: 1 },
+      duo: { label: '1+1 듀오 2대', units: 2 }
+    };
+    const DUO_RATE = 0.88; // 2대 주문 시 단품가 × 2 × 0.88
+
+    let state = { res: 'fhd', color: '매트 블랙', mem: 'none', pack: 'single', qty: 1, coupon: null };
+
+    function priceOf(res, mem, pack) {
+      const base = RES[res].price + MEM[mem].price;
+      const list = RES[res].list + MEM[mem].list;
+      if (pack === 'duo') {
+        return { price: Math.round(base * 2 * DUO_RATE / 1000) * 1000, list: list * 2 };
+      }
+      return { price: base, list };
+    }
+    function stockKey(res, color, mem) { return `${res}|${color}|${mem}`; }
+    function stockInfo() {
+      return STOCK[stockKey(state.res, state.color, state.mem)] || { inStock: true, stock: 0 };
+    }
+    function unitsPerPack() { return PACKS[state.pack].units; }
+    function availablePacks() {
+      const s = stockInfo();
+      return Math.max(0, Math.floor((s.inStock ? s.stock : 0) / unitsPerPack()));
+    }
+    function maxQty() {
+      const s = stockInfo();
+      if (!s.inStock) return 1;
+      const per = unitsPerPack();
+      return Math.max(1, Math.min(99, Math.floor(s.stock / per) || 1));
+    }
+    function isSoldOut() {
+      const s = stockInfo();
+      return !s.inStock || s.stock < unitsPerPack();
+    }
+    function couponDiscount(sub) {
+      if (!state.coupon || sub < COUPON_MIN) return 0;
+      return Math.max(0, Math.min(state.coupon.amount, sub));
+    }
+
+    // ── 주문 영수증(주문확인서) ────────────────────────
+    const PC_STORE = {
+      name: 'POVCAM (포브캠)',
+      handle: '@povcam.kr',
+      bank: '국민은행',
+      account: '6349-9074-5044-13',
+      product: 'POVCAM™ 포브캠 미니 액션캠'
+    };
+    let lastOrder = null;
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function won(n) { return `${Number(n).toLocaleString('ko-KR')}원`; }
+    function makeOrderNo(date) {
+      const d = date || new Date();
+      const stamp = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+      const rand = String(Math.floor(Math.random() * 9000) + 1000);
+      return `PC-${stamp}-${rand}`;
+    }
+    function formatDateTime(d) {
+      return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    function escapeHtml(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderReceipt(o) {
+      const slot = document.getElementById('receiptSlot');
+      if (!slot || !o) return;
+      const discLine = o.discount > 0
+        ? `<div class="receipt-row disc"><span>쿠폰 할인 (${escapeHtml(o.coupon)})</span><span>-${won(o.discount)}</span></div>`
+        : `<div class="receipt-row"><span>쿠폰 할인</span><span>적용 없음</span></div>`;
+      slot.innerHTML = `
+        <div class="receipt-card" id="receiptCard">
+          <div class="receipt-head">
+            <div class="receipt-brand">POVCAM™<small>${PC_STORE.handle} · 공식 한국 스토어</small></div>
+            <div class="receipt-kind"><strong>주문확인서</strong>ORDER RECEIPT</div>
+          </div>
+          <div class="receipt-body">
+            <div class="receipt-meta"><span>주문번호</span><strong>${escapeHtml(o.orderNo)}</strong></div>
+            <div class="receipt-meta"><span>주문일시</span><strong>${escapeHtml(o.orderedAtLabel)}</strong></div>
+            <div class="receipt-sec">
+              <h5>주문자 정보</h5>
+              <div class="receipt-row"><span>주문자</span><span>${escapeHtml(o.name)}</span></div>
+              <div class="receipt-row"><span>연락처</span><span>${escapeHtml(o.phone)}</span></div>
+              <div class="receipt-row block"><span>배송지</span><span>(우) ${escapeHtml(o.zip)}<br />${escapeHtml(o.address)}</span></div>
+            </div>
+            <div class="receipt-sec">
+              <h5>주문 상품</h5>
+              <div class="receipt-row"><span>상품</span><span>${escapeHtml(o.product)}</span></div>
+              <div class="receipt-row"><span>화질</span><span>${escapeHtml(o.res)}</span></div>
+              <div class="receipt-row"><span>색상</span><span>${escapeHtml(o.color)}</span></div>
+              <div class="receipt-row"><span>메모리</span><span>${escapeHtml(o.mem)}</span></div>
+              <div class="receipt-row"><span>세트</span><span>${escapeHtml(o.pkg)}</span></div>
+              <div class="receipt-row"><span>수량</span><span>${o.qty}세트</span></div>
+            </div>
+            <div class="receipt-sec">
+              <h5>결제 금액</h5>
+              <div class="receipt-row"><span>상품 금액</span><span>${won(o.subTotal)}</span></div>
+              ${discLine}
+              <div class="receipt-row"><span>배송비</span><span>0원 (무료배송)</span></div>
+              <div class="receipt-total"><span>최종 입금 금액</span><span>${won(o.total)}</span></div>
+            </div>
+            <div class="receipt-sec">
+              <h5>입금 안내</h5>
+              <div class="receipt-row"><span>입금 계좌</span><span>${PC_STORE.bank} ${PC_STORE.account}</span></div>
+              <div class="receipt-row"><span>입금자명</span><span>${escapeHtml(o.depositor)}</span></div>
+              <div class="receipt-row"><span>입금 상태</span><span><span class="receipt-status">입금 대기 · 입금자명 확인 후 발송</span></span></div>
+            </div>
+          </div>
+          <div class="receipt-foot">
+            <strong>입금 안내</strong> · 위 계좌로 <strong>${won(o.total)}</strong>을 입금하시면 입금자명 확인 후 순차 발송됩니다.<br />
+            문의 시 주문번호 <strong>${escapeHtml(o.orderNo)}</strong>를 알려 주세요.
+          </div>
+        </div>`;
+      slot.style.display = 'block';
+      document.getElementById('receiptActions').style.display = 'block';
+    }
+
+    // 캔버스로 영수증 PNG를 그립니다(외부 라이브러리 없이).
+    function receiptCanvas(o) {
+      const S = 2;
+      const W = 760;
+      const PAD = 46;
+      const INK = '#0f172a', INK2 = '#334155', MUTED = '#64748b', AMBER = '#0e7490', LINE = '#cfd8e3';
+      const FONT = '"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+      const tmp = document.createElement('canvas');
+      tmp.width = W * S;
+      tmp.height = 2100 * S;
+      const ctx = tmp.getContext('2d');
+      ctx.scale(S, S);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, 2100);
+      const setFont = (weight, size) => { ctx.font = `${weight} ${size}px ${FONT}`; };
+      const dashes = (yy) => {
+        ctx.save();
+        ctx.strokeStyle = LINE;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(PAD, yy + 0.5);
+        ctx.lineTo(W - PAD, yy + 0.5);
+        ctx.stroke();
+        ctx.restore();
+      };
+      const wrapText = (text, maxW) => {
+        const lines = [];
+        let line = '';
+        for (const ch of String(text)) {
+          const test = line + ch;
+          if (ctx.measureText(test).width > maxW && line) {
+            lines.push(line);
+            line = ch === ' ' ? '' : ch;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines.length ? lines : [''];
+      };
+
+      const BAND = 104;
+      ctx.fillStyle = '#0a0a0c';
+      ctx.fillRect(0, 0, W, BAND);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#ffffff';
+      setFont(900, 27);
+      ctx.fillText('POVCAM™', PAD, 52);
+      ctx.fillStyle = '#5cecff';
+      setFont(600, 14);
+      ctx.fillText('@povcam.kr · 공식 한국 스토어', PAD, 77);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffffff';
+      setFont(800, 16);
+      ctx.fillText('주문확인서', W - PAD, 48);
+      ctx.fillStyle = '#94a3b8';
+      setFont(600, 10.5);
+      ctx.fillText('ORDER RECEIPT', W - PAD, 68);
+
+      let yy = BAND + 38;
+
+      const kv = (label, value, opt = {}) => {
+        const size = opt.size || 14;
+        setFont(500, size);
+        ctx.fillStyle = opt.labelColor || MUTED;
+        ctx.textAlign = 'left';
+        ctx.fillText(label, PAD, yy);
+        setFont(700, size);
+        ctx.fillStyle = opt.color || INK;
+        ctx.textAlign = 'right';
+        ctx.fillText(value, W - PAD, yy);
+        yy += Math.round(size * 1.75);
+      };
+      const blockRow = (label, value) => {
+        setFont(500, 12);
+        ctx.fillStyle = MUTED;
+        ctx.textAlign = 'left';
+        ctx.fillText(label, PAD, yy);
+        yy += 21;
+        setFont(600, 14);
+        ctx.fillStyle = INK;
+        wrapText(value, W - PAD * 2).forEach((line) => {
+          ctx.fillText(line, PAD, yy);
+          yy += 21;
+        });
+        yy += 2;
+      };
+      const section = (title) => {
+        yy += 14;
+        dashes(yy - 7);
+        yy += 16;
+        setFont(900, 11);
+        ctx.fillStyle = AMBER;
+        ctx.textAlign = 'left';
+        ctx.fillText(title, PAD, yy);
+        yy += 21;
+      };
+
+      setFont(750, 20);
+      ctx.fillStyle = INK;
+      ctx.textAlign = 'left';
+      ctx.fillText(o.orderNo, PAD, yy);
+      yy += 22;
+      setFont(500, 12);
+      ctx.fillStyle = MUTED;
+      ctx.fillText(`주문일시 ${o.orderedAtLabel}`, PAD, yy);
+      yy += 6;
+
+      section('주문자 정보');
+      kv('주문자', o.name);
+      kv('연락처', o.phone);
+      blockRow('배송지', `(우) ${o.zip}  ${o.address}`);
+
+      section('주문 상품');
+      kv('상품', o.product);
+      kv('화질', o.res);
+      kv('색상', o.color);
+      kv('메모리', o.mem);
+      kv('세트', `${o.pkg} × ${o.qty}`);
+
+      section('결제 금액');
+      kv('상품 금액', won(o.subTotal));
+      if (o.discount > 0) {
+        kv(`쿠폰 할인 (${o.coupon})`, `-${won(o.discount)}`, { color: '#047857' });
+      } else {
+        kv('쿠폰 할인', '적용 없음');
+      }
+      kv('배송비', '0원 (전 상품 무료배송)');
+
+      yy += 6;
+      ctx.save();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(PAD, yy);
+      ctx.lineTo(W - PAD, yy);
+      ctx.stroke();
+      ctx.restore();
+      yy += 30;
+      setFont(800, 14);
+      ctx.fillStyle = INK;
+      ctx.textAlign = 'left';
+      ctx.fillText('최종 입금 금액', PAD, yy);
+      setFont(900, 25);
+      ctx.textAlign = 'right';
+      ctx.fillText(won(o.total), W - PAD, yy);
+      yy += 8;
+
+      section('입금 안내');
+      kv('입금 계좌', `${PC_STORE.bank} ${PC_STORE.account}`);
+      kv('입금자명', o.depositor);
+
+      const label = '입금 대기 · 입금자명 확인 후 발송';
+      setFont(500, 12);
+      ctx.fillStyle = MUTED;
+      ctx.textAlign = 'left';
+      ctx.fillText('입금 상태', PAD, yy);
+      setFont(800, 11.5);
+      const tw = ctx.measureText(label).width;
+      ctx.textAlign = 'right';
+      const bx = W - PAD - tw - 20;
+      ctx.fillStyle = '#fff7ed';
+      if (ctx.roundRect) {
+        ctx.beginPath();
+        ctx.roundRect(bx, yy - 15, tw + 20, 22, 6);
+        ctx.fill();
+        ctx.strokeStyle = '#fed7aa';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#b45309';
+      ctx.fillText(label, W - PAD - 10, yy);
+      yy += 16;
+
+      yy += 20;
+      dashes(yy);
+      yy += 24;
+      setFont(700, 11.5);
+      ctx.fillStyle = INK2;
+      ctx.textAlign = 'left';
+      ctx.fillText('※ 입금자명 확인 후 순차 발송됩니다. 문의 시 주문번호를 알려 주세요.', PAD, yy);
+      yy += 19;
+      setFont(500, 11);
+      ctx.fillStyle = MUTED;
+      ctx.fillText('문의 · 인스타그램 @povcam.kr DM', PAD, yy);
+      yy += 17;
+      ctx.fillText('POVCAM™ · 본 영수증은 주문 확인용으로 발급되었습니다.', PAD, yy);
+      yy += 34;
+
+      const H = Math.ceil(yy);
+      const out = document.createElement('canvas');
+      out.width = W * S;
+      out.height = H * S;
+      out.getContext('2d').drawImage(tmp, 0, 0, W * S, H * S, 0, 0, W * S, H * S);
+      return out;
+    }
+
+    function saveReceiptImage() {
+      if (!lastOrder) return;
+      const btn = document.getElementById('saveReceiptBtn');
+      const reset = () => { btn.textContent = '🧾 영수증 이미지 저장'; };
+      try {
+        const canvas = receiptCanvas(lastOrder);
+        const filename = `povcam-receipt-${lastOrder.orderNo}.png`;
+        const trigger = (href, revoke) => {
+          const a = document.createElement('a');
+          a.href = href;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (revoke) setTimeout(() => URL.revokeObjectURL(href), 8000);
+        };
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (!blob) { trigger(toDataURLSafe(canvas), false); }
+            else { trigger(URL.createObjectURL(blob), true); }
+            btn.textContent = '✅ 영수증 이미지를 저장했습니다';
+            setTimeout(reset, 2200);
+          }, 'image/png');
+        } else {
+          trigger(toDataURLSafe(canvas), false);
+          btn.textContent = '✅ 영수증 이미지를 저장했습니다';
+          setTimeout(reset, 2200);
+        }
+      } catch (err) {
+        btn.textContent = '⚠️ 저장에 실패했습니다. 다시 시도해 주세요';
+        setTimeout(reset, 2600);
+      }
+    }
+    function toDataURLSafe(canvas) {
+      try { return canvas.toDataURL('image/png'); } catch (e) { return ''; }
+    }
+
+    function copyAccountNumber() {
+      const btn = document.getElementById('copyAccountBtn');
+      const done = () => {
+        btn.textContent = '✅ 복사되었습니다';
+        setTimeout(() => { btn.textContent = '계좌번호 복사'; }, 1800);
+      };
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = PC_STORE.account;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (_) {}
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PC_STORE.account).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    document.getElementById('copyAccountBtn').addEventListener('click', copyAccountNumber);
+    document.getElementById('saveReceiptBtn').addEventListener('click', saveReceiptImage);
+
+    function optionText() {
+      return `${RES[state.res].label} · ${state.color} · ${MEM[state.mem].short} · ${PACKS[state.pack].label}`;
+    }
+
+    function updateSummary() {
+      const p = priceOf(state.res, state.mem, state.pack);
+      const sub = p.price * state.qty;
+      const disc = couponDiscount(sub);
+      const total = Math.max(0, sub - disc);
+      const saved = p.list * state.qty - total;
+
+      document.getElementById('sumOptionText').textContent = `${optionText()} × ${state.qty}`;
+      document.getElementById('sumUnitText').textContent = won(sub);
+      document.getElementById('subTotalText').textContent = won(sub);
+      document.getElementById('saveText').textContent = won(Math.max(0, saved));
+      document.getElementById('discountRow').style.display = disc ? 'flex' : 'none';
+      if (disc) {
+        document.getElementById('discountLabel').textContent = `쿠폰 할인 (${state.coupon.code})`;
+        document.getElementById('discountAmount').textContent = `-${won(disc)}`;
+      }
+      document.getElementById('finalTotalText').textContent = won(total);
+      return total;
+    }
+
+    // 화질 · 메모리 카드 가격 표시
+    function updateOptionPrices() {
+      document.getElementById('resPriceFhd').textContent = won(priceOf('fhd', state.mem, state.pack).price);
+      document.getElementById('resPriceUhd').textContent = won(priceOf('uhd', state.mem, state.pack).price);
+      const s = priceOf(state.res, state.mem, 'single');
+      const d = priceOf(state.res, state.mem, 'duo');
+      document.getElementById('packPriceSingle').textContent = won(s.price);
+      document.getElementById('packPriceDuo').textContent = won(d.price);
+      document.getElementById('packCouponSingle').textContent = `쿠폰 적용 시 ${won(Math.max(0, s.price - COUPON_AMOUNT))}`;
+      document.getElementById('packCouponDuo').textContent = `쿠폰 적용 시 ${won(Math.max(0, d.price - COUPON_AMOUNT))}`;
+      document.getElementById('includedMem').textContent = state.mem === 's64' ? '(64GB 카드 포함)' : '(메모리카드 미포함)';
+    }
+
+    // 선택된 화질·메모리 조합의 색상별 재고 표시 · 매진 처리
+    function updateStockUI() {
+      document.querySelectorAll('#colorGrid .opt-card').forEach((card) => {
+        const s = STOCK[stockKey(state.res, card.dataset.color, state.mem)] || { inStock: true, stock: 0 };
+        const small = card.querySelector('[data-stock]');
+        const sold = !s.inStock || s.stock < unitsPerPack();
+        card.classList.toggle('sold', sold);
+        card.setAttribute('aria-disabled', sold ? 'true' : 'false');
+        if (!s.inStock || s.stock === 0) {
+          small.textContent = '매진';
+          small.style.color = '#ff9b9b';
+        } else if (s.stock <= 10) {
+          small.textContent = `잔여 ${s.stock}대`;
+          small.style.color = '#ffb4a8';
+        } else {
+          small.textContent = '재고 충분';
+          small.style.color = '#7ee0a1';
+        }
+        let tag = card.querySelector('.sold-tag');
+        if (sold && !tag) {
+          tag = document.createElement('span');
+          tag.className = 'sold-tag';
+          tag.textContent = s.stock > 0 ? `잔여 ${s.stock}대` : '매진';
+          card.appendChild(tag);
+        } else if (!sold && tag) {
+          tag.remove();
+        }
+      });
+
+      // 세트 카드: 필요한 대수(2대)보다 재고가 적으면 듀오 매진
+      document.querySelectorAll('.bundle-card[data-pack]').forEach((card) => {
+        const need = PACKS[card.dataset.pack].units;
+        const s = stockInfo();
+        const sold = !s.inStock || s.stock < need;
+        card.classList.toggle('sold', sold);
+        card.setAttribute('aria-disabled', sold ? 'true' : 'false');
+        let tag = card.querySelector('.sold-tag');
+        if (sold && !tag) {
+          tag = document.createElement('span');
+          tag.className = 'sold-tag';
+          tag.textContent = '매진';
+          card.appendChild(tag);
+        } else if (!sold && tag) {
+          tag.remove();
+        }
+      });
+
+      const s = stockInfo();
+      const note = document.getElementById('stockNote');
+      note.className = 'stock-note' + (s.stock > 10 ? ' ok' : '');
+      note.textContent = s.inStock
+        ? (s.stock <= 10 ? `· ${state.color} 잔여 ${s.stock}대` : `· ${state.color} 재고 충분`)
+        : `· ${state.color} 매진`;
+    }
+
+    function renderAll() {
+      const p = priceOf(state.res, state.mem, state.pack);
+      const sub = p.price * state.qty;
+
+      // 금액이 최소 구매 조건 아래로 내려가면 쿠폰 자동 해제
+      if (state.coupon && sub < COUPON_MIN) {
+        state.coupon = null;
+        const msgEl = document.getElementById('couponMsg');
+        if (msgEl) {
+          msgEl.style.color = '#ffb4a8';
+          msgEl.textContent = '주문 금액이 25,000원 미만이라 쿠폰이 해제되었습니다.';
+        }
+      }
+
+      const off = Math.max(0, Math.round((1 - p.price / p.list) * 100));
+      document.getElementById('offBadge').textContent = `${off}% OFF`;
+      document.getElementById('priceMain').textContent = won(p.price);
+      document.getElementById('priceOld').textContent = won(p.list);
+      document.getElementById('couponPrice').textContent = won(Math.max(0, p.price - COUPON_AMOUNT));
+
+      document.getElementById('resSelLabel').textContent = `선택됨: ${RES[state.res].label}`;
+      document.getElementById('colorSelLabel').textContent = `선택됨: ${state.color}`;
+      document.getElementById('memSelLabel').textContent = `선택됨: ${MEM[state.mem].label}`;
+      document.getElementById('packSelLabel').textContent = `선택됨: ${PACKS[state.pack].label}`;
+      document.getElementById('qtyVal').textContent = state.qty;
+      document.getElementById('editionBadge').textContent = state.mem === 's64' ? `${state.color} · 64GB 포함` : `${state.color} · 메모리 미포함`;
+
+      updateOptionPrices();
+      updateStockUI();
+
+      const sold = isSoldOut();
+      const submitBtn = document.querySelector('#orderForm button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = !!sold;
+        submitBtn.textContent = sold ? '선택한 옵션이 매진되었습니다' : '결제하기 (주문 완료)';
+      }
+      const cta = document.getElementById('heroCta');
+      if (cta) {
+        cta.style.pointerEvents = sold ? 'none' : '';
+        cta.style.opacity = sold ? '0.45' : '';
+        cta.textContent = sold ? '선택한 옵션이 매진되었습니다' : '선택 옵션으로 주문서 작성하기';
+      }
+      updateSummary();
+      syncFloatingBar();
+    }
+
+    // ── 갤러리 썸네일
+    document.querySelectorAll('.thumb').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const stage = document.getElementById('mainImg');
+        const thumbImg = btn.querySelector('img');
+        if (stage && thumbImg) stage.src = thumbImg.src;
+      });
+    });
+
+    // ── 화질 선택
+    document.querySelectorAll('#resGrid .opt-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.res === state.res) return;
+        state.res = btn.dataset.res;
+        document.querySelectorAll('#resGrid .opt-card').forEach((b) => b.classList.toggle('active', b === btn));
+        // 화질이 바뀌어 재고가 없는 조합이면 세트를 단품으로 되돌린다.
+        const s = stockInfo();
+        if (s.stock < unitsPerPack()) {
+          state.pack = 'single';
+          document.querySelectorAll('.bundle-card').forEach((b) => b.classList.toggle('active', b.dataset.pack === 'single'));
+        }
+        state.qty = Math.min(state.qty, maxQty());
+        renderAll();
+      });
+    });
+
+    // ── 색상 선택
+    document.querySelectorAll('#colorGrid .opt-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const color = btn.dataset.color;
+        const s = STOCK[stockKey(state.res, color, state.mem)] || { inStock: false, stock: 0 };
+        if (!s.inStock || s.stock < 1) return;
+        state.color = color;
+        document.querySelectorAll('#colorGrid .opt-card').forEach((b) => b.classList.toggle('active', b === btn));
+        if (s.stock < unitsPerPack()) {
+          state.pack = 'single';
+          document.querySelectorAll('.bundle-card').forEach((b) => b.classList.toggle('active', b.dataset.pack === 'single'));
+        }
+        state.qty = Math.min(state.qty, maxQty());
+        renderAll();
+      });
+    });
+
+    // ── 메모리 선택
+    document.querySelectorAll('#memGrid .opt-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.mem === state.mem) return;
+        state.mem = btn.dataset.mem;
+        document.querySelectorAll('#memGrid .opt-card').forEach((b) => b.classList.toggle('active', b === btn));
+        const s = stockInfo();
+        if (!s.inStock || s.stock < unitsPerPack()) {
+          state.pack = 'single';
+          document.querySelectorAll('.bundle-card').forEach((b) => b.classList.toggle('active', b.dataset.pack === 'single'));
+        }
+        state.qty = Math.min(state.qty, maxQty());
+        renderAll();
+      });
+    });
+
+    // ── 세트 선택
+    document.querySelectorAll('.bundle-card[data-pack]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('sold')) return;
+        state.pack = btn.dataset.pack;
+        state.qty = Math.min(state.qty, maxQty());
+        document.querySelectorAll('.bundle-card').forEach((b) => b.classList.toggle('active', b === btn));
+        renderAll();
+      });
+    });
+
+    // ── 수량
+    function setQty(delta) {
+      const next = state.qty + delta;
+      if (next < 1) return;
+      if (next > maxQty()) return;
+      state.qty = next;
+      if (state.coupon && priceOf(state.res, state.mem, state.pack).price * state.qty < COUPON_MIN) {
+        state.coupon = null;
+        const msg = document.getElementById('couponMsg');
+        msg.style.color = '#ffb4a8';
+        msg.textContent = '쿠폰은 25,000원 이상 구매 시 사용할 수 있어요.';
+      }
+      renderAll();
+    }
+    document.getElementById('qtyMinus').addEventListener('click', () => setQty(-1));
+    document.getElementById('qtyPlus').addEventListener('click', () => setQty(1));
+
+    document.getElementById('fillCouponBtn').addEventListener('click', () => {
+      document.getElementById('couponInput').value = COUPON_CODE;
+      document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('applyCouponBtn').addEventListener('click', () => {
+      const raw = document.getElementById('couponInput').value;
+      const msg = document.getElementById('couponMsg');
+      const sub = priceOf(state.res, state.mem, state.pack).price * state.qty;
+      const coupon = findCoupon(raw);
+      if (coupon) {
+        if (sub < COUPON_MIN) {
+          state.coupon = null;
+          msg.style.color = '#ffb4a8';
+          msg.textContent = `쿠폰은 25,000원 이상 구매 시 사용할 수 있어요. (지금 주문 금액 ${won(sub)})`;
+        } else {
+          // 한 번에 쿠폰 1개만 — 이전 할인은 해제되고 새 코드로 교체됩니다.
+          state.coupon = coupon;
+          msg.style.color = '#4ade80';
+          msg.textContent = `쿠폰이 적용되었습니다! (-${won(coupon.amount)} 할인)`;
+        }
+      } else {
+        state.coupon = null;
+        msg.style.color = '#ff6b60';
+        msg.textContent = '유효한 쿠폰 코드가 아닙니다. (지정 코드 전용)';
+      }
+      renderAll();
+    });
+
+    document.getElementById('sameNameBtn').addEventListener('click', () => {
+      document.getElementById('oDepositor').value = document.getElementById('oName').value;
+    });
+
+    function openBankModal(isOrderDone, totalAmount) {
+      document.getElementById('modalTitle').textContent = isOrderDone ? '✅ 주문이 완료되었습니다!' : '🏦 입금 계좌 안내';
+      document.getElementById('modalDesc').textContent = isOrderDone
+        ? '아래 국민은행 계좌로 입금해 주시면 확인 후 바로 발송해 드립니다. 주문확인서는 이미지로 저장해 두실 수 있어요.'
+        : '결제 시 아래 국민은행 계좌로 입금하실 수 있습니다.';
+      document.getElementById('modalPayRow').textContent = totalAmount ? `입금 금액: ${totalAmount.toLocaleString()}원` : '';
+      const showReceipt = Boolean(isOrderDone && lastOrder);
+      document.getElementById('receiptSlot').style.display = showReceipt ? 'block' : 'none';
+      document.getElementById('receiptActions').style.display = showReceipt ? 'block' : 'none';
+      document.getElementById('bankModal').classList.add('open');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('bankModal').classList.remove('open');
+    });
+    document.getElementById('bankModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bankModal') e.target.classList.remove('open');
+    });
+
+    // 주문 알림 (Google Forms 직접 전송 — 서버 없이 100% 수신)
+    // 폼: [POVCAM 스토어] 신규 주문 접수 (mig308906@gmail.com)
+    const ORDER_FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLScMOK4kKbO-mM7s90kE2nq1niS4hjCvkUhp9pEpuFQqXJVlow/formResponse';
+    const ORDER_FORM_ENTRY = 'entry.1324134959';
+
+    function sendOrderNotification(order) {
+      try {
+        const params = new URLSearchParams();
+        params.append(ORDER_FORM_ENTRY, JSON.stringify(order));
+        fetch(ORDER_FORM_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (isSoldOut()) {
+        const msg = document.getElementById('couponMsg');
+        msg.style.color = '#ffb4a8';
+        msg.textContent = '선택한 옵션이 매진되었습니다. 다른 옵션을 골라 주세요.';
+        return;
+      }
+      const p = priceOf(state.res, state.mem, state.pack);
+      const total = updateSummary();
+      const subTotal = p.price * state.qty;
+      const discount = couponDiscount(subTotal);
+      const now = new Date();
+      const addr1 = document.getElementById('oAddr1').value.trim();
+      const addr2 = document.getElementById('oAddr2').value.trim();
+      const order = {
+        store: 'povcam',
+        orderNo: makeOrderNo(now),
+        orderedAt: now.toISOString(),
+        orderedAtLabel: formatDateTime(now),
+        name: document.getElementById('oName').value.trim(),
+        phone: document.getElementById('oPhone').value.trim(),
+        pccc: document.getElementById('oPccc').value.trim().toUpperCase(),
+        zip: document.getElementById('oZip').value.trim(),
+        address: `${addr1} ${addr2}`.trim(),
+        memo: document.getElementById('oMemoSelect').value,
+        depositor: document.getElementById('oDepositor').value.trim(),
+        product: PC_STORE.product,
+        res: RES[state.res].label,
+        color: state.color,
+        mem: MEM[state.mem].label,
+        pkg: PACKS[state.pack].label,
+        qty: state.qty,
+        unitPrice: p.price,
+        subTotal,
+        discount,
+        coupon: discount > 0 ? state.coupon.code : null,
+        total
+      };
+      lastOrder = order;
+      try {
+        localStorage.setItem('povcam_last_order', JSON.stringify(order));
+      } catch (_) {}
+      renderReceipt(order);
+      openBankModal(true, total);
+      sendOrderNotification(order);
+    });
+
+    // 플로팅 바: 선택 옵션·가격 동기화 + 주문서 영역 도달 시 자동 숨김
+    const floatingBar = document.getElementById('floatingBar');
+    const floatingOptText = document.getElementById('floatingOptText');
+    const floatingPriceText = document.getElementById('floatingPriceText');
+    function syncFloatingBar() {
+      const p = priceOf(state.res, state.mem, state.pack);
+      const subTotal = p.price * state.qty;
+      const eligible = subTotal >= COUPON_MIN;
+      const applied = couponDiscount(subTotal);
+      const total = Math.max(0, subTotal - applied);
+      floatingOptText.textContent = `${optionText()} × ${state.qty}`;
+      if (applied > 0) {
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>쿠폰 적용됨</small>`;
+      } else if (eligible) {
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>코드 적용 시 ${Math.max(0, total - COUPON_AMOUNT).toLocaleString()}원</small>`;
+      } else {
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>25,000원 이상 쿠폰</small>`;
+      }
+    }
+    syncFloatingBar();
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.bundle-card, #qtyMinus, #qtyPlus, #applyCouponBtn, #fillCouponBtn, .opt-card')) {
+        setTimeout(syncFloatingBar, 0);
+      }
+    });
+    const checkoutEl = document.getElementById('checkout-section');
+    if (checkoutEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        floatingBar.classList.toggle('hidden', entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(checkoutEl);
+    }
+
+    // 푸터 약관 모달
+    const POLICIES = {
+      terms: {
+        title: '📜 이용약관',
+        html: `
+          <h4>1. 운영 주체</h4>
+          <p>POVCAM™ (포브캠) 공식 한국 스토어 (문의: 인스타그램 @povcam.kr DM)</p>
+          <h4>2. 주문 및 결제</h4>
+          <p>주문 접수 후 안내되는 계좌로 입금이 확인되면 순차적으로 해외 발주가 진행됩니다. 입금자명이 주문서와 다를 경우 확인이 지연될 수 있습니다.</p>
+          <h4>3. 배송 기간</h4>
+          <p>해외 직구 발송 상품으로 입금 확인 후 영업일 기준 평균 7~14일 정도 소요되며, 통관 및 현지 택배 사정에 따라 변동될 수 있습니다.</p>
+        `
+      },
+      privacy: {
+        title: '🔒 개인정보처리방침',
+        html: `
+          <h4>1. 수집 항목</h4>
+          <p>수령인 성함, 연락처, 배송지 주소, 개인통관고유부호, 입금자명</p>
+          <h4>2. 이용 목적</h4>
+          <p>상품 주문 접수, 해외 배송 및 국내 통관 처리, 배송·교환 관련 고객 안내</p>
+          <h4>3. 보관 및 파기</h4>
+          <p>배송 및 CS 처리가 완료된 후 관련 법령에 따른 보관 기간이 지나면 지체 없이 파기합니다. (제3자 마케팅 제공 없음)</p>
+        `
+      },
+      refund: {
+        title: '📦 교환 · 환불 안내',
+        html: `
+          <h4>1. 파손 및 오배송</h4>
+          <p>배송 중 파손 또는 초기 불량·오배송 시 수령 후 7일 이내에 제품 사진을 @povcam.kr DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다.</p>
+          <h4>2. 주문 취소 및 단순 변심</h4>
+          <p>해외 발주 진행 전에는 전액 취소가 가능하며, 해외 출고 이후 단순 변심에 의한 반품·교환 시에는 왕복 국제 배송비가 발생할 수 있습니다.</p>
+          <h4>3. 반품 제한</h4>
+          <p>상품 포장 훼손 또는 사용 흔적이 있는 경우 단순 변심 반품이 어려울 수 있습니다.</p>
+        `
+      }
+    };
+    const policyModal = document.getElementById('policyModal');
+    const policyTitle = document.getElementById('policyTitle');
+    const policyBody = document.getElementById('policyBody');
+    document.querySelectorAll('.footer-links button[data-policy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = POLICIES[btn.dataset.policy];
+        if (!p) return;
+        policyTitle.textContent = p.title;
+        policyBody.innerHTML = p.html;
+        policyModal.classList.add('open');
+      });
+    });
+    document.getElementById('closePolicyBtn').addEventListener('click', () => {
+      policyModal.classList.remove('open');
+    });
+    policyModal.addEventListener('click', (e) => {
+      if (e.target === policyModal) policyModal.classList.remove('open');
+    });
+
+    // FAQ 접기/펼치기
+    document.querySelectorAll('.faq-q').forEach((q) => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+
+    // 후기 카드: 기본은 별점 + 작성자 + 옵션만 보이고 클릭 시 본문·사진 펼침
+    document.querySelectorAll('.rev-card').forEach((card) => {
+      const top = card.querySelector('.rev-top');
+      const meta = card.querySelector('.rev-meta');
+      if (!top || !meta) return;
+      const stars = top.querySelector('.stars')?.textContent || '★★★★★';
+      const rightLabel = top.children[1]?.textContent || '';
+      const nameText = meta.textContent.replace('· 구매 인증', '').trim();
+      const bodyNodes = Array.from(card.children).filter(el => el !== top && el !== meta);
+
+      const summary = document.createElement('div');
+      summary.className = 'rev-summary';
+      summary.innerHTML = `<div class="rev-summary-left"><span class="stars">${stars}</span><strong>${nameText}</strong><span style="color:var(--muted); font-size:11.5px;">${rightLabel}</span></div><span class="rev-toggle-hint">자세히 ▾</span>`;
+
+      const body = document.createElement('div');
+      body.className = 'rev-body';
+      bodyNodes.forEach(n => body.appendChild(n));
+
+      card.innerHTML = '';
+      card.appendChild(summary);
+      card.appendChild(body);
+      card.addEventListener('click', () => {
+        const isOpen = card.classList.toggle('open');
+        summary.querySelector('.rev-toggle-hint').textContent = isOpen ? '접기 ▴' : '자세히 ▾';
+      });
+    });
+
+    // ── 실시간 주문 알림 토스트 ─────────────────────────
+    (function initOrderToast() {
+      const toast = document.getElementById('orderToast');
+      const textEl = document.getElementById('orderToastText');
+      const closeBtn = document.getElementById('orderToastClose');
+      if (!toast || !textEl || !closeBtn) return;
+
+      const CLOSED_KEY = 'pcOrderToastClosed';
+      let closed = false;
+      try { closed = sessionStorage.getItem(CLOSED_KEY) === '1'; } catch (e) { closed = false; }
+      if (closed) return;
+
+      const ORDERS = [
+        { region: '서울', name: '김**', item: '4K 매트 블랙 단품', particle: '을', time: '방금 전' },
+        { region: '경기', name: '이**', item: 'FHD 퓨어 화이트 64GB', particle: '를', time: '2분 전' },
+        { region: '부산', name: '박**', item: '4K 1+1 듀오', particle: '를', time: '5분 전' },
+        { region: '인천', name: '최**', item: 'FHD 매트 블랙 단품', particle: '을', time: '8분 전' },
+        { region: '대구', name: '정**', item: '4K 매트 블랙 64GB', particle: '를', time: '12분 전' },
+        { region: '광주', name: '한**', item: 'FHD 1+1 듀오', particle: '를', time: '16분 전' },
+        { region: '대전', name: '윤**', item: 'FHD 퓨어 화이트 단품', particle: '을', time: '21분 전' },
+        { region: '수원', name: '강**', item: '4K 퓨어 화이트 64GB', particle: '를', time: '26분 전' },
+        { region: '청주', name: '조**', item: 'FHD 매트 블랙 64GB', particle: '를', time: '31분 전' },
+        { region: '제주', name: '오**', item: '4K 퓨어 화이트 단품', particle: '을', time: '38분 전' }
+      ];
+
+      const rand = (min, max) => min + Math.random() * (max - min);
+      let queue = [];
+      function nextOrder() {
+        if (!queue.length) {
+          queue = ORDERS.slice();
+          for (let i = queue.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [queue[i], queue[j]] = [queue[j], queue[i]];
+          }
+        }
+        return queue.pop();
+      }
+
+      let cycleTimer = null;
+      let hideTimer = null;
+
+      function isModalOpen() {
+        return !!document.querySelector('.modal-backdrop.open');
+      }
+
+      function hideToast() {
+        toast.classList.remove('show');
+        toast.setAttribute('aria-hidden', 'true');
+      }
+
+      function showToast() {
+        if (closed) return;
+        if (isModalOpen()) {
+          cycleTimer = setTimeout(showToast, 4000);
+          return;
+        }
+        const o = nextOrder();
+        textEl.innerHTML = `<strong>${o.region} ${o.name}님</strong>이 <b>${o.item}</b>${o.particle} 주문했습니다<span class="ot-time">${o.time}</span>`;
+        toast.setAttribute('aria-hidden', 'false');
+        toast.classList.add('show');
+
+        const visible = rand(4200, 5000);
+        hideTimer = setTimeout(() => {
+          hideToast();
+          schedule(rand(12000, 18000) - visible);
+        }, visible);
+      }
+
+      function schedule(delay) {
+        clearTimeout(cycleTimer);
+        cycleTimer = setTimeout(showToast, Math.max(1200, delay));
+      }
+
+      closeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closed = true;
+        try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch (err) {}
+        clearTimeout(cycleTimer);
+        clearTimeout(hideTimer);
+        hideToast();
+      });
+
+      schedule(rand(3200, 4000));
+    })();
+
+    // 최초 화면 그리기
+    renderAll();
+
+    // 영수증 미리보기(검수용): 주소 끝에 ?preview=receipt 를 붙이면 샘플 주문으로 주문확인서만 그립니다.
+    (function receiptPreview() {
+      let want = '';
+      try { want = new URLSearchParams(location.search).get('preview') || ''; } catch (e) { want = ''; }
+      if (want !== 'receipt') return;
+      state.res = 'uhd'; state.mem = 's64'; state.color = '매트 블랙'; state.pack = 'single';
+      document.querySelectorAll('#resGrid .opt-card').forEach((b) => b.classList.toggle('active', b.dataset.res === 'uhd'));
+      document.querySelectorAll('#memGrid .opt-card').forEach((b) => b.classList.toggle('active', b.dataset.mem === 's64'));
+      renderAll();
+      const p = priceOf(state.res, state.mem, state.pack);
+      const sample = {
+        store: 'povcam',
+        orderNo: makeOrderNo(new Date()),
+        orderedAt: new Date().toISOString(),
+        orderedAtLabel: formatDateTime(new Date()),
+        name: '홍길동',
+        phone: '010-0000-0000',
+        pccc: 'P123456789012',
+        zip: '52300',
+        address: '경상남도 하동군 옥종면 예시로 1',
+        memo: '문 앞에 놓아주세요.',
+        depositor: '홍길동',
+        product: PC_STORE.product,
+        res: RES[state.res].label,
+        color: state.color,
+        mem: MEM[state.mem].label,
+        pkg: PACKS[state.pack].label,
+        qty: 1,
+        unitPrice: p.price,
+        subTotal: p.price,
+        discount: 0,
+        coupon: null,
+        total: p.price
+      };
+      lastOrder = sample;
+      renderReceipt(sample);
+      openBankModal(true, sample.total);
+    })();
+  </script>
+</body>
+</html>
