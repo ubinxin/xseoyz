@@ -6,7 +6,7 @@
 <title>RunBeam 런빔 | LED 신발 클립 — 밤에 뛰어도 차가 먼저 봅니다</title>
 <meta name="description" content="신발 뒤꿈치에 1초 만에 끼우는 LED 클립. 야간 러닝·라이딩·산책에서 멀리서도 눈에 띄게. 3단 점등, 버튼 건전지 포함, 무료배송." />
 <meta property="og:title" content="RunBeam 런빔 — 밤에 뛰어도, 차가 먼저 봅니다" />
-<meta property="og:description" content="신발 뒤꿈치 LED 클립. 1쌍 29,900원 · 크리스마스 특가 · 무료배송" />
+<meta property="og:description" content="신발 뒤꿈치 LED 클립. 1쌍 19,900원 · 크리스마스 특가 · 무료배송" />
 <meta property="og:image" content="hero.jpg" />
 <link rel="icon" href="logo.png" />
 <style>
@@ -438,11 +438,11 @@
 
         <div class="price-box">
           <div class="price-row">
-            <span class="off" id="offBadge">25% OFF</span>
-            <span class="price-main" id="priceMain">29,900원</span>
-            <span class="price-old" id="priceOld">39,900원</span>
+            <span class="off" id="offBadge">33% OFF</span>
+            <span class="price-main" id="priceMain">19,900원</span>
+            <span class="price-old" id="priceOld">29,900원</span>
           </div>
-          <p class="price-note">● 주문서에서 쿠폰 <b>"크리스마스2026"</b> 입력 시 <b id="couponPrice">19,900원</b>에 구매 가능! <span style="color:#7d8b99;">(25,000원 이상)</span></p>
+          <p class="price-note">● 주문서에서 쿠폰 <b>"크리스마스2026"</b> 입력 시 <b id="couponPrice">14,900원</b>에 구매 가능! <span style="color:#7d8b99;">(15,000원 이상)</span></p>
         </div>
 
         <div class="step-head">
@@ -569,7 +569,7 @@
           </tr>
           <tr>
             <td>가격</td>
-            <td class="col-us yes">1쌍 29,900원</td>
+            <td class="col-us yes">1쌍 19,900원</td>
             <td>3,000원대</td>
             <td>무료지만 불편</td>
             <td class="no">10만 원대</td>
@@ -787,7 +787,7 @@
         <h3>주문 요약</h3>
         <p class="ph">쿠폰을 적용하면 금액이 바로 바뀝니다.</p>
         <div class="sum-line"><span>선택 옵션</span><b id="sumOptionText">그린 · 1쌍 (2개) × 1</b></div>
-        <div class="sum-line"><span>상품 금액</span><span id="subTotalText">29,900원</span></div>
+        <div class="sum-line"><span>상품 금액</span><span id="subTotalText">19,900원</span></div>
         <div class="sum-line"><span>정가 대비 절약</span><span id="saveText" style="color:#c8ff3d;">10,000원</span></div>
         <div class="sum-line" id="discountRow" style="display:none;color:#c8ff3d;font-weight:800;">
           <span id="discountLabel">쿠폰 할인</span><span id="discountAmount">-0원</span>
@@ -798,7 +798,7 @@
           <button type="button" id="applyCouponBtn">적용</button>
         </div>
         <div id="couponMsg" style="font-size:11.5px;min-height:18px;margin-top:4px;color:#8fa0b0;"></div>
-        <div class="total-line"><span>최종 입금금액</span><b id="finalTotalText">29,900원</b></div>
+        <div class="total-line"><span>최종 입금금액</span><b id="finalTotalText">19,900원</b></div>
         <button type="submit" class="cta-big" style="margin-top:14px;height:50px;font-size:15px;" id="submitBtn">주문 완료하기</button>
         <div class="bank-card">
           <div class="bk">입금 계좌 (국민은행)</div>
@@ -904,7 +904,7 @@
   <div class="fb-in">
     <div>
       <span class="floating-opt" id="floatingOptText">그린 · 1쌍 (2개) × 1</span>
-      <span class="floating-price" id="floatingPriceText">29,900원 <small>코드 적용 시 19,900원</small></span>
+      <span class="floating-price" id="floatingPriceText">19,900원 <small>코드 적용 시 14,900원</small></span>
     </div>
     <button type="button" class="fb-btn" id="floatingCta">주문하기</button>
   </div>
@@ -950,12 +950,12 @@
   // ══════════════════════════════════════════════════════════
   //  RUNBEAM · 상품 정의 · 가격 · 재고 · 상태
   // ══════════════════════════════════════════════════════════
-  const COUPON_MIN = 25000;
+  const COUPON_MIN = 15000;
   const COUPON_CODE = '크리스마스2026';
-  const COUPON_AMOUNT = 10000;
+  const COUPON_AMOUNT = 5000;
   const COUPONS = {
-    '크리스마스2026': { code: '크리스마스2026', amount: 10000 },
-    'GIFT4U': { code: 'GIFT4U', amount: 15000 }
+    '크리스마스2026': { code: '크리스마스2026', amount: 5000 },
+    'GIFT4U': { code: 'GIFT4U', amount: 8000 }
   };
   function findCoupon(raw) {
     const key = String(raw == null ? '' : raw).trim().toUpperCase();
@@ -975,9 +975,9 @@
   ];
 
   const PACKS = [
-    { key: 'pair',   name: '1쌍', sub: '클립 2개 · 양발', pieces: 2, price: 29900, list: 39900, tag: '기본' },
-    { key: 'duo',    name: '2쌍', sub: '클립 4개 · 커플·가족', pieces: 4, price: 49900, list: 79800, tag: '최다 구매' },
-    { key: 'family', name: '4쌍', sub: '클립 8개 · 동호회·선물', pieces: 8, price: 84900, list: 159600, tag: '개당 최저' }
+    { key: 'pair',   name: '1쌍', sub: '클립 2개 · 양발', pieces: 2, price: 19900, list: 29900, tag: '기본' },
+    { key: 'duo',    name: '2쌍', sub: '클립 4개 · 커플·가족', pieces: 4, price: 29900, list: 59800, tag: '최다 구매' },
+    { key: 'family', name: '4쌍', sub: '클립 8개 · 동호회·선물', pieces: 8, price: 49900, list: 119600, tag: '개당 최저' }
   ];
   const MAX_PIECES = 10; // 알리 1회 10개까지 주문 가능
 
@@ -1035,7 +1035,7 @@
       return `<button type="button" class="opt-card ${state.color === c.key ? 'active' : ''}" data-color="${c.key}" aria-pressed="${state.color === c.key}">
         <span class="dot" style="background:${c.hex};box-shadow:0 0 12px ${c.hex}88;"></span>
         ${c.key}
-        <small>${pairs > 0 ? '1쌍 ' + won(29900) : '재고 확인 중'}</small>
+        <small>${pairs > 0 ? '1쌍 ' + won(PACKS[0].price) : '재고 확인 중'}</small>
         ${low ? `<span class="stock-tag">잔여 ${pairs}쌍</span>` : ''}
       </button>`;
     }).join('');
@@ -1163,7 +1163,7 @@
       if (sub < COUPON_MIN) {
         state.coupon = null;
         msg.style.color = '#ffb4a8';
-        msg.textContent = `쿠폰은 25,000원 이상 구매 시 사용할 수 있어요. (지금 ${won(sub)})`;
+        msg.textContent = `쿠폰은 15,000원 이상 구매 시 사용할 수 있어요. (지금 ${won(sub)})`;
       } else {
         state.coupon = coupon;
         msg.style.color = '#c8ff3d';
@@ -1374,7 +1374,7 @@
   const POLICIES = {
     terms: {
       title: '이용약관',
-      html: `<h4>1. 목적</h4>본 약관은 RunBeam(이하 "판매자")이 운영하는 주문 페이지의 이용 조건을 정합니다.<h4>2. 주문</h4>주문서 제출 후 입금이 확인된 시점에 주문이 확정됩니다. 입금이 확인되지 않으면 주문은 자동 취소될 수 있습니다.<h4>3. 가격</h4>표시 가격은 원화 기준이며, 쿠폰 할인은 25,000원 이상 주문에 적용됩니다.<h4>4. 배송</h4>해외 직배송 상품으로 평균 7~14영업일이 소요되며, 통관 상황에 따라 지연될 수 있습니다.<h4>5. 관세</h4>배송 중 발생하는 관세·부가세는 판매자가 부담합니다.`
+      html: `<h4>1. 목적</h4>본 약관은 RunBeam(이하 "판매자")이 운영하는 주문 페이지의 이용 조건을 정합니다.<h4>2. 주문</h4>주문서 제출 후 입금이 확인된 시점에 주문이 확정됩니다. 입금이 확인되지 않으면 주문은 자동 취소될 수 있습니다.<h4>3. 가격</h4>표시 가격은 원화 기준이며, 쿠폰 할인은 15,000원 이상 주문에 적용됩니다.<h4>4. 배송</h4>해외 직배송 상품으로 평균 7~14영업일이 소요되며, 통관 상황에 따라 지연될 수 있습니다.<h4>5. 관세</h4>배송 중 발생하는 관세·부가세는 판매자가 부담합니다.`
     },
     privacy: {
       title: '개인정보처리방침',
@@ -1519,7 +1519,7 @@
       name: '홍길동', phone: '010-0000-0000', pccc: 'P123456789012', zip: '52300',
       address: '경상남도 하동군 옥종면 예시로 1', memo: '문 앞에 놓아주세요.', depositor: '홍길동',
       product: RB_STORE.product, color: '그린', pkg: '1쌍 (2개)', qty: 1, pieces: 2,
-      unitPrice: 29900, subTotal: 29900, discount: 10000, coupon: '크리스마스2026', total: 19900
+      unitPrice: 19900, subTotal: 19900, discount: 5000, coupon: '크리스마스2026', total: 14900
     };
     renderReceipt(lastOrder);
     openBankModal(true, lastOrder.total);
