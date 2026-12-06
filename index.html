@@ -1373,7 +1373,7 @@
           <div class="sum-lines">
             <div class="row"><span>상품 금액</span><span id="subTotalText">45,900원</span></div>
             <div class="row" id="discountRow" style="display:none; color:var(--mint-dark); font-weight:800;">
-              <span>쿠폰 할인 (크리스마스2026)</span><span>-10,000원</span>
+              <span id="discountLabel">쿠폰 할인</span><span id="discountAmount">-0원</span>
             </div>
             <div class="row"><span>배송비</span><span>0원 (전 상품 무료배송)</span></div>
             <div class="row total"><span>최종 입금금액</span><span id="finalTotalText">45,900원</span></div>
@@ -1462,8 +1462,22 @@
       pkg: '기본 단품 1개',
       unitPrice: 45900,
       qty: 1,
-      couponApplied: false
+      coupon: null // { code, label, discount } — 쿠폰은 한 번에 1개만 적용됩니다.
     };
+
+    // 쿠폰 테이블. 화면(배너·placeholder·안내 문구·FAQ)에는 노출하지 않고 이 로직 안에서만 처리합니다.
+    const COUPON_TABLE = [
+      { code: '크리스마스2026', label: '크리스마스2026', discount: 10000 },
+      { code: 'GIFT4U', label: '시크릿 쿠폰', discount: 15000 }
+    ];
+    function findCoupon(raw) {
+      const value = String(raw == null ? '' : raw).trim().toUpperCase();
+      if (!value) return null;
+      return COUPON_TABLE.find((c) => c.code.toUpperCase() === value) || null;
+    }
+    function couponDiscount() {
+      return state.coupon ? state.coupon.discount : 0;
+    }
 
     // ── 주문 영수증(주문확인서) ────────────────────────
     const WC_STORE = {
@@ -1804,14 +1818,16 @@
 
     function updateSummary() {
       const sub = state.unitPrice * state.qty;
-      const disc = state.couponApplied ? 10000 : 0;
+      const disc = Math.min(couponDiscount(), sub);
       const total = Math.max(0, sub - disc);
 
       document.getElementById('sumOptionText').textContent = `${state.color} · ${state.pkg} × ${state.qty}세트`;
-      document.getElementById('sumUnitText').textContent = `${sub.toLocaleString()}원`;
-      document.getElementById('subTotalText').textContent = `${sub.toLocaleString()}원`;
-      document.getElementById('discountRow').style.display = state.couponApplied ? 'flex' : 'none';
-      document.getElementById('finalTotalText').textContent = `${total.toLocaleString()}원`;
+      document.getElementById('sumUnitText').textContent = `${sub.toLocaleString('ko-KR')}원`;
+      document.getElementById('subTotalText').textContent = `${sub.toLocaleString('ko-KR')}원`;
+      document.getElementById('discountRow').style.display = state.coupon ? 'flex' : 'none';
+      document.getElementById('discountLabel').textContent = state.coupon ? `쿠폰 할인 (${state.coupon.label})` : '쿠폰 할인';
+      document.getElementById('discountAmount').textContent = `-${disc.toLocaleString('ko-KR')}원`;
+      document.getElementById('finalTotalText').textContent = `${total.toLocaleString('ko-KR')}원`;
       return total;
     }
 
@@ -1858,16 +1874,20 @@
     });
 
     document.getElementById('applyCouponBtn').addEventListener('click', () => {
-      const code = document.getElementById('couponInput').value.trim();
+      const input = document.getElementById('couponInput');
       const msg = document.getElementById('couponMsg');
-      if (code === '크리스마스2026') {
-        state.couponApplied = true;
+      const found = findCoupon(input.value);
+      if (found) {
+        // 새로 입력한 쿠폰이 기존 쿠폰을 교체합니다. (중복·합산 적용 없음)
+        state.coupon = { code: found.code, label: found.label, discount: found.discount };
         msg.style.color = '#059669';
-        msg.textContent = '쿠폰이 적용되었습니다! (-10,000원 할인)';
+        msg.textContent = `쿠폰이 적용되었습니다! (-${found.discount.toLocaleString('ko-KR')}원 할인)`;
+        input.value = '';
       } else {
-        state.couponApplied = false;
         msg.style.color = '#dc2626';
-        msg.textContent = '유효한 쿠폰 코드가 아닙니다. (크리스마스2026 전용)';
+        msg.textContent = state.coupon
+          ? '유효한 쿠폰 코드가 아닙니다. (현재 적용된 쿠폰은 그대로 유지됩니다)'
+          : '유효한 쿠폰 코드가 아닙니다.';
       }
       updateSummary();
     });
@@ -1915,7 +1935,7 @@
       e.preventDefault();
       const total = updateSummary();
       const subTotal = state.unitPrice * state.qty;
-      const discount = state.couponApplied ? Math.min(10000, subTotal) : 0;
+      const discount = Math.min(couponDiscount(), subTotal);
       const now = new Date();
       const addr1 = document.getElementById('oAddr1').value.trim();
       const addr2 = document.getElementById('oAddr2').value.trim();
@@ -1936,7 +1956,8 @@
         unitPrice: state.unitPrice,
         subTotal,
         discount,
-        coupon: state.couponApplied ? '크리스마스2026' : null,
+        coupon: state.coupon ? state.coupon.label : null,
+        couponCode: state.coupon ? state.coupon.code : null,
         total
       };
       lastOrder = order;
@@ -1957,10 +1978,10 @@
     const floatingPriceText = document.getElementById('floatingPriceText');
     function syncFloatingBar() {
       const subTotal = state.unitPrice * state.qty;
-      const total = Math.max(0, subTotal - (state.couponApplied ? 10000 : 0));
+      const total = Math.max(0, subTotal - Math.min(couponDiscount(), subTotal));
       const pkgShort = state.pkg.includes('듀오') ? '듀오' : '단품';
       floatingOptText.textContent = `${state.color} · ${pkgShort} × ${state.qty}`;
-      if (state.couponApplied) {
+      if (state.coupon) {
         floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>쿠폰 적용됨</small>`;
       } else {
         floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>코드 적용 시 ${(Math.max(0, total - 10000)).toLocaleString()}원</small>`;
