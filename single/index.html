@@ -1022,8 +1022,7 @@
 </head>
 <body>
   <div class="top-bar">
-    <span class="top-pill">🎄 크리스마스 혜택</span>
-    <span>쿠폰 코드 <button type="button" class="coupon-tag" id="fillCouponBtn">크리스마스2026</button> 입력 시 <strong>10,000원 추가 할인</strong></span>
+    <span>🚚 전 상품 무료배송 · 당일 출고 · 비밀 안전 포장</span>
   </div>
 
   <header>
@@ -1087,7 +1086,7 @@
               <span class="price-main">45,900원</span>
               <span class="price-old">55,900원</span>
             </div>
-            <p class="price-banner-sub">● 결제 단계에서 시크릿 쿠폰 <strong>"크리스마스2026"</strong> 입력 시 <strong>35,900원</strong>에 구매 가능!</p>
+            <p class="price-banner-sub">● 전 상품 무료배송 · 당일 출고</p>
           </div>
 
           <div class="step-head">
@@ -1145,7 +1144,7 @@
             <button type="button" class="bundle-card duo" data-pkg="2개 듀오 번들 세트" data-unit="75900">
               <div class="bundle-top"><span class="bundle-tag">15,900원 추가 절약</span><span class="bundle-price">75,900원</span></div>
               <strong style="font-size:13.5px; display:block;">2개 듀오 번들 세트</strong>
-              <small style="font-size:11.5px; color:var(--muted);">개당 37,950원 · 쿠폰 시 개당 32,950원</small>
+              <small style="font-size:11.5px; color:var(--muted);">개당 37,950원</small>
             </button>
           </div>
 
@@ -1289,8 +1288,8 @@
         </div>
         <div class="rev-card">
           <div class="rev-top"><span class="stars">★★★★★</span><span>블랙 (Black)</span></div>
-          <h3>쿠폰 써서 3만원대에 득템</h3>
-          <p>크리스마스2026 쿠폰 먹여서 35,900원 무배로 샀는데 5만원대 퀄리티 나옵니다. 알루미늄 쉘이라 튼튼해서 좋아요.</p>
+          <h3>가격대비 만족스러운 퀄리티</h3>
+          <p>45,900원 무배로 샀는데 5만원대 퀄리티 나옵니다. 알루미늄 쉘이라 튼튼해서 좋아요.</p>
           <div class="rev-meta"><strong>정*윤 · 구매 인증</strong></div>
         </div>
         <div class="rev-card">
@@ -1365,7 +1364,7 @@
 
           <div style="margin-top:14px; font-size:12.5px; font-weight:800;">할인 쿠폰 코드 <span style="color:var(--muted); font-weight:600;">· 지정 코드 전용</span></div>
           <div class="coupon-row">
-            <input type="text" id="couponInput" placeholder="쿠폰 코드 입력 (예: 크리스마스2026)" />
+            <input type="text" id="couponInput" placeholder="비밀 할인 쿠폰 코드를 입력하세요" />
             <button type="button" id="applyCouponBtn">적용</button>
           </div>
           <div id="couponMsg" style="font-size:12px; min-height:18px;"></div>
@@ -1411,7 +1410,7 @@
     <div class="floating-inner">
       <div class="floating-info">
         <span class="floating-opt" id="floatingOptText">블랙 (Black) · 단품 (1개)</span>
-        <span class="floating-price" id="floatingPriceText">45,900원 <small>코드 적용 시 35,900원</small></span>
+        <span class="floating-price" id="floatingPriceText">45,900원</span>
       </div>
       <a href="#checkout-section" class="floating-cta">바로 주문하기</a>
     </div>
@@ -1467,7 +1466,6 @@
 
     // 쿠폰 테이블. 화면(배너·placeholder·안내 문구·FAQ)에는 노출하지 않고 이 로직 안에서만 처리합니다.
     const COUPON_TABLE = [
-      { code: '크리스마스2026', label: '크리스마스2026', discount: 10000 },
       { code: 'GIFT4U', label: '시크릿 쿠폰', discount: 15000 }
     ];
     function findCoupon(raw) {
@@ -1868,11 +1866,6 @@
       updateSummary();
     });
 
-    document.getElementById('fillCouponBtn').addEventListener('click', () => {
-      document.getElementById('couponInput').value = '크리스마스2026';
-      document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' });
-    });
-
     document.getElementById('applyCouponBtn').addEventListener('click', () => {
       const input = document.getElementById('couponInput');
       const msg = document.getElementById('couponMsg');
@@ -1984,12 +1977,12 @@
       if (state.coupon) {
         floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>쿠폰 적용됨</small>`;
       } else {
-        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>코드 적용 시 ${(Math.max(0, total - 10000)).toLocaleString()}원</small>`;
+        floatingPriceText.innerHTML = `${total.toLocaleString()}원`;
       }
     }
     syncFloatingBar();
     document.addEventListener('click', (e) => {
-      if (e.target.closest('.select-card, .bundle-card, #qtyMinus, #qtyPlus, #applyCouponBtn, #fillCouponBtn')) {
+      if (e.target.closest('.select-card, .bundle-card, #qtyMinus, #qtyPlus, #applyCouponBtn')) {
         setTimeout(syncFloatingBar, 0);
       }
     });
