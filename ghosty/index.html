@@ -59,9 +59,9 @@
       max-height:34px;opacity:1;overflow:hidden;margin-bottom:8px;
       transition:max-height .24s ease,opacity .16s ease,margin .24s ease}
     header.mini .brandrow{max-height:0;opacity:0;margin-bottom:0}
-    .brand{display:flex;align-items:baseline;gap:6px;margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em}
+    .brand{display:flex;align-items:baseline;gap:0;margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em}
     .brand i{font-style:normal;color:var(--brand)}
-    .brand em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+    .brand em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:8px}
     .total{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
 
     .search{position:relative;display:flex;align-items:center}
@@ -132,7 +132,8 @@
     .usd{font-size:11.5px;color:var(--muted)}
     .krw{font-size:11.5px;font-weight:700;color:var(--ok)}
 
-    .acts{display:grid;grid-template-columns:1fr auto auto;gap:5px}
+    .acts{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+    .acts .btn:last-child:nth-child(odd){grid-column:span 2}
     .btn{height:34px;border-radius:9px;border:1px solid transparent;display:inline-flex;align-items:center;
       justify-content:center;gap:4px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;
       transition:transform .1s,background .15s,opacity .15s;white-space:nowrap;padding:0 10px}
@@ -339,12 +340,12 @@
          (krw?'<span class="krw">'+krw+'</span>':"")+'</div>';
     h += '</div></div>';
     if(link){
-      h += '<div class="acts">'+
-           '<button type="button" class="btn primary" data-act="copy-raw" data-url="'+esc(it.raw||it.hipo)+'">📋 링크 복사</button>'+
-           (it.hipo && it.raw ? '<button type="button" class="btn hipo" data-act="copy-hipo" data-url="'+esc(it.hipo)+'">Hipo</button>' : '')+
-           '<a class="btn open" href="'+esc(it.raw||it.hipo)+'" target="_blank" rel="noopener noreferrer" aria-label="원본 링크 열기">원본'+ARROW+'</a>'+
-           (it.hipo ? '<a class="btn open" href="'+esc(it.hipo)+'" target="_blank" rel="noopener noreferrer" aria-label="HipoBuy 열기">HipoBuy'+ARROW+'</a>' : '')+
-           '</div>';
+      var acts = [];
+      acts.push('<button type="button" class="btn primary" data-act="copy-raw" data-url="'+esc(it.raw||it.hipo)+'">📋 링크 복사</button>');
+      if(it.raw && it.hipo) acts.push('<button type="button" class="btn hipo" data-act="copy-hipo" data-url="'+esc(it.hipo)+'">Hipo 링크</button>');
+      if(it.raw) acts.push('<a class="btn open" href="'+esc(it.raw)+'" target="_blank" rel="noopener noreferrer">원본 열기'+ARROW+'</a>');
+      if(it.hipo) acts.push('<a class="btn open" href="'+esc(it.hipo)+'" target="_blank" rel="noopener noreferrer">HipoBuy 열기'+ARROW+'</a>');
+      h += '<div class="acts">'+acts.join("")+'</div>';
     }else{
       h += '<div class="nolink-note">📱 섹션 표시 항목 · 연결 링크 없음</div>';
     }
