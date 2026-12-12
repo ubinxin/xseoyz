@@ -108,8 +108,8 @@
     @keyframes rise{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
     @media (prefers-reduced-motion:reduce){.card{animation:none}}
     .card.nolink{background:var(--surface-2);box-shadow:none;border-style:dashed}
-    .top{display:grid;grid-template-columns:82px minmax(0,1fr);gap:11px;align-items:start}
-    .thumbwrap{position:relative;width:82px;height:82px;border-radius:12px;overflow:hidden;background:var(--surface-2);
+    .top{display:grid;grid-template-columns:84px minmax(0,1fr);gap:11px;align-items:start}
+    .thumbwrap{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--surface-2);
       border:1px solid var(--border);cursor:zoom-in;flex:0 0 auto}
     .thumbwrap img{width:100%;height:100%;object-fit:cover;display:block;background:var(--surface-2)}
     .thumbwrap.ph{display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--faint);cursor:default}
@@ -326,7 +326,7 @@
     var h = '<article class="card'+(link?"":" nolink")+'" data-i="'+it.idx+'">';
     h += '<div class="top">';
     if(it.img){
-      h += '<div class="thumbwrap" data-act="zoom"><img src="'+esc(it.img)+'" alt="'+esc(it.ko)+'" loading="lazy" decoding="async" width="82" height="82"></div>';
+      h += '<div class="thumbwrap" data-act="zoom"><img src="'+esc(it.img)+'" alt="'+esc(it.ko)+'" loading="lazy" decoding="async" width="84" height="84"></div>';
     }else{
       h += '<div class="thumbwrap ph" aria-hidden="true">📱</div>';
     }
@@ -335,8 +335,9 @@
          '<button type="button" class="fav'+(fav?" on":"")+'" data-act="fav" aria-pressed="'+(fav?"true":"false")+'" aria-label="찜하기">'+(fav?"★":"☆")+'</button></div>';
     h += '<h2 class="ko">'+esc(it.ko)+'</h2>';
     h += '<p class="en" lang="en">'+esc(it.en)+'</p>';
-    h += '<div class="price"><span class="cny">'+esc(it.cny||"—")+'</span>'+
-         (it.usd?'<span class="usd">'+esc(it.usd)+'</span>':"")+
+    h += '<div class="price">'+
+         ((it.cny && it.cny.trim() && it.cny.trim()!=="-") ? '<span class="cny">'+esc(it.cny.trim())+'</span>' : "")+
+         ((it.usd && it.usd.trim().charAt(0)==="$") ? '<span class="usd">'+esc(it.usd.trim())+'</span>' : "")+
          (krw?'<span class="krw">'+krw+'</span>':"")+'</div>';
     h += '</div></div>';
     if(link){
