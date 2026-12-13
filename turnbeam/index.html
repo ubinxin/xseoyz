@@ -2361,6 +2361,8 @@
         document.getElementById('discountAmount').textContent = `-${won(disc)}`;
       }
       document.getElementById('finalTotalText').textContent = won(total);
+      // 화면 금액이 바뀔 때마다 카카오페이 송금 링크도 그 금액용으로 맞춰 둡니다.
+      syncKakaoPay(total);
       return total;
     }
 
