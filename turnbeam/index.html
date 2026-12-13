@@ -1335,7 +1335,7 @@
             </div>
 
             <div class="total-line">
-              <span>총 상품금액</span>
+              <span id="heroTotalLabel">총 상품금액</span>
               <strong id="heroTotal">39,900원</strong>
             </div>
 
@@ -1918,6 +1918,39 @@
       return Math.max(0, Math.min(state.coupon.amount, sub));
     }
 
+    // ── DM 전용 비밀 링크(?c=g) 자동 적용 ──────────────
+    // 링크로 들어온 방문자에게는 쿠폰을 이미 적용된 상태로 보여 주고,
+    // 코드 문자열은 화면 어디에도 남기지 않습니다.
+    const LINK_COUPON_PARAM = 'c';
+    const LINK_COUPON_TRIGGER = 'g';
+    function autoApplyLinkCoupon() {
+      let trigger = '';
+      try {
+        trigger = String(new URLSearchParams(location.search).get(LINK_COUPON_PARAM) || '').trim().toLowerCase();
+      } catch (e) {
+        trigger = '';
+      }
+      if (trigger !== LINK_COUPON_TRIGGER) return false;
+      const coupon = findCoupon('GIFT4U');
+      if (!coupon) return false;
+      state.coupon = coupon;
+      state.couponLocked = true;
+      const input = document.getElementById('couponInput');
+      const btn = document.getElementById('applyCouponBtn');
+      if (input) {
+        input.value = '';
+        input.placeholder = '비밀 쿠폰 자동 적용됨';
+        input.disabled = true;
+      }
+      if (btn) btn.disabled = true;
+      const msg = document.getElementById('couponMsg');
+      if (msg) {
+        msg.style.color = 'var(--ok)';
+        msg.textContent = `비밀 쿠폰 적용됨 (${won(coupon.amount)} 할인)`;
+      }
+      return true;
+    }
+
     const PRODUCT = {
       prefix: 'TB',
       name: 'TurnBeam™ 자전거 레이저 방향지시등',
@@ -1929,7 +1962,7 @@
       ]
     };
 
-    const state = { packId: 'b1', qty: 1, coupon: null };
+    const state = { packId: 'b1', qty: 1, coupon: null, couponLocked: false };
 
     function curPack() { return PRODUCT.packs.find((x) => x.id === state.packId) || PRODUCT.packs[0]; }
 
@@ -1983,7 +2016,7 @@
       if (!slot || !o) return;
       syncKakaoPay(o.total);
       const discLine = o.discount > 0
-        ? `<div class="receipt-row disc"><span>쿠폰 할인 (${escapeHtml(o.coupon)})</span><span>-${won(o.discount)}</span></div>`
+        ? `<div class="receipt-row disc"><span>쿠폰 할인 (비밀 쿠폰)</span><span>-${won(o.discount)}</span></div>`
         : `<div class="receipt-row"><span>쿠폰 할인</span><span>적용 없음</span></div>`;
       slot.innerHTML = `
         <div class="receipt-card" id="receiptCard">
@@ -2156,7 +2189,7 @@
       section('결제 금액');
       kv('상품 금액', won(o.subTotal));
       if (o.discount > 0) {
-        kv(`쿠폰 할인 (${o.coupon})`, `-${won(o.discount)}`, { color: '#047857' });
+        kv('쿠폰 할인 (비밀 쿠폰)', `-${won(o.discount)}`, { color: '#047857' });
       } else {
         kv('쿠폰 할인', '적용 없음');
       }
@@ -2324,7 +2357,7 @@
       document.getElementById('saveText').textContent = won(Math.max(0, saved));
       document.getElementById('discountRow').style.display = disc ? 'flex' : 'none';
       if (disc) {
-        document.getElementById('discountLabel').textContent = `쿠폰 할인 (${state.coupon.code})`;
+        document.getElementById('discountLabel').textContent = '비밀 쿠폰 적용됨';
         document.getElementById('discountAmount').textContent = `-${won(disc)}`;
       }
       document.getElementById('finalTotalText').textContent = won(total);
@@ -2342,13 +2375,38 @@
           msgEl.textContent = '주문 금액이 25,000원 미만이라 쿠폰이 해제되었습니다.';
         }
       }
+      const couponOn = Boolean(state.coupon);
+      const packDisc = couponOn ? Math.min(state.coupon.amount, pack.price) : 0;
+
       document.getElementById('pkgSelLabel').textContent = pack.label;
-      document.getElementById('offBadge').textContent = pack.off;
-      document.getElementById('priceMain').textContent = won(pack.price);
-      document.getElementById('priceOld').textContent = `정가 ${won(pack.list)}`;
+      document.getElementById('offBadge').textContent = couponOn ? '쿠폰 할인가' : pack.off;
+      document.getElementById('priceMain').textContent = won(Math.max(0, pack.price - packDisc));
+      const priceOldEl = document.getElementById('priceOld');
+      if (couponOn) {
+        priceOldEl.style.textDecoration = 'none';
+        priceOldEl.innerHTML = `원래 판매가 <s>${won(pack.price)}</s> · 정가 ${won(pack.list)}`;
+      } else {
+        priceOldEl.style.textDecoration = '';
+        priceOldEl.textContent = `정가 ${won(pack.list)}`;
+      }
+
+      // 세트 구성 카드도 쿠폰 적용가 기준으로 표시
+      document.querySelectorAll('.opt').forEach((btn) => {
+        const p = PRODUCT.packs.find((x) => x.id === btn.dataset.id);
+        if (!p) return;
+        const d = couponOn ? Math.min(state.coupon.amount, p.price) : 0;
+        const strongEl = btn.querySelector('.opt-price strong');
+        const smallEl = btn.querySelector('.opt-price small');
+        if (strongEl) strongEl.textContent = won(Math.max(0, p.price - d));
+        if (smallEl) smallEl.textContent = won(couponOn ? p.price : p.list);
+      });
+
       document.getElementById('qtyVal').textContent = state.qty;
       const sub = pack.price * state.qty;
-      document.getElementById('heroTotal').textContent = won(sub);
+      const subDisc = couponDiscount(sub);
+      const heroLabel = document.getElementById('heroTotalLabel');
+      if (heroLabel) heroLabel.textContent = subDisc > 0 ? '쿠폰 적용 금액' : '총 상품금액';
+      document.getElementById('heroTotal').textContent = won(Math.max(0, sub - subDisc));
       updateSummary();
       syncFloatingBar();
     }
@@ -2397,6 +2455,8 @@
 
     // ── 쿠폰
     document.getElementById('applyCouponBtn').addEventListener('click', () => {
+      // 링크로 자동 적용된 비밀 쿠폰은 빈 입력값으로 덮어쓰지 않습니다.
+      if (state.couponLocked) return;
       const raw = document.getElementById('couponInput').value;
       const msg = document.getElementById('couponMsg');
       const sub = curPack().price * state.qty;
@@ -2626,7 +2686,8 @@
       });
     });
 
-    // 최초 화면 그리기
+    // 최초 화면 그리기 (DM 링크 ?c=g 로 들어오면 비밀 쿠폰이 자동 적용된 상태로 시작)
+    autoApplyLinkCoupon();
     renderAll();
 
     // 스크롤 등장 (JS가 있을 때만 — 없으면 처음부터 보입니다)
