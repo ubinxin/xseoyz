@@ -5,31 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TurnBeam 턴빔 — 자전거 레이저 방향지시등</title>
   <meta name="description" content="리모컨 한 번이면 내 뒤 도로에 화살표가 그려집니다. 50루멘 레드 후미등 겸 자전거 레이저 방향지시등 턴빔." />
+  <meta name="theme-color" content="#ffffff" />
   <style>
     :root {
-      --bg: #ffffff;
-      --soft: #f7f7f8;
-      --soft-2: #f3f4f6;
-      --line: #e5e7eb;
-      --line-2: #d1d5db;
-      --ink: #111827;
-      --ink-2: #374151;
-      --sub: #6b7280;
-      --muted: #9ca3af;
-      --black: #111111;
-      --accent: #ea580c;
-      --accent-soft: #fff7ed;
+      --paper: #ffffff;
+      --paper-2: #f5f5f2;
+      --paper-3: #ececE7;
+      --ink: #0d0d0c;
+      --ink-2: #2b2b28;
+      --sub: #6d6d66;
+      --muted: #9a9a92;
+      --line: #e3e3dd;
+      --line-2: #cfcfc7;
+      --amber: #b45309;
+      --amber-2: #e8a33f;
+      --amber-soft: #faf3e8;
+      --night: #0b0b0a;
+      --night-2: #151513;
       --ok: #15803d;
+      --err: #c62828;
+      --f-sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+      --f-cond: "Barlow Condensed", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background: var(--bg);
+      font-family: var(--f-sans);
+      background: var(--paper);
       color: var(--ink);
       line-height: 1.6;
       letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       padding-bottom: env(safe-area-inset-bottom);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -37,526 +46,783 @@
     img { display: block; max-width: 100%; }
     a { color: inherit; }
     button { font-family: inherit; }
-    ::selection { background: #111827; color: #fff; }
+    ::selection { background: var(--ink); color: #fff; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-    @media (max-width: 480px) { .wrap { padding: 0 16px; } }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 520px) { .wrap { padding: 0 18px; } }
 
-    /* ── 상단 공지 바 ── */
-    .notice {
-      background: var(--soft-2);
-      color: var(--ink-2);
-      font-size: 11.5px;
-      letter-spacing: 0.01em;
+    .label {
+      font-family: var(--f-cond);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sub);
+    }
+    .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+    /* ── 최상단 안내 바 ── */
+    .topbar {
+      background: var(--night);
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
       text-align: center;
-      padding: 9px 16px;
+      padding: 9px 18px;
       line-height: 1.4;
     }
-    .notice span { color: var(--muted); padding: 0 6px; }
+    .topbar b { color: #fff; font-weight: 600; }
+    .topbar i {
+      font-style: normal;
+      color: var(--amber-2);
+      padding: 0 9px;
+    }
 
     /* ── 헤더 ── */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(16px) saturate(1.5);
+      -webkit-backdrop-filter: blur(16px) saturate(1.5);
       border-bottom: 1px solid var(--line);
     }
     .nav {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 20px;
-      height: 58px;
+      padding: 0 24px;
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
-    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); min-width: 0; }
-    .brand img { width: 30px; height: 30px; border-radius: 50%; flex: none; }
-    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: 0.06em; }
-    .brand-sub { font-size: 10.5px; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin-left: 2px; }
-    .nav-links { display: none; gap: 26px; }
-    .nav-links a { font-size: 13px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-cta {
-      display: none;
-      background: var(--black);
-      color: #fff;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 8px;
-    }
-    @media (min-width: 860px) {
-      .nav-links { display: flex; }
-      .nav-cta { display: inline-block; }
-    }
-    @media (max-width: 859px) {
-      .nav-cta { display: inline-block; padding: 8px 13px; font-size: 12px; border-radius: 7px; }
-    }
-    @media (max-width: 480px) { .brand-sub { display: none; } }
-
-    /* ── 버튼 ── */
-    .btn {
+    @media (max-width: 520px) { .nav { padding: 0 18px; height: 56px; } }
+    .brand {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 16px 18px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      gap: 10px;
       text-decoration: none;
-      cursor: pointer;
-      transition: background 0.15s, opacity 0.15s;
+      color: var(--ink);
+      min-width: 0;
     }
-    .btn-black { background: var(--black); color: #fff; }
-    .btn-black:hover { background: #000; }
-    .btn-black:active { opacity: 0.88; }
-    .btn-line { background: #fff; color: var(--ink); border: 1px solid var(--line-2); }
-    .btn-line:hover { border-color: var(--ink); }
+    .brand-mark { width: 26px; height: 26px; flex: none; display: block; }
+    .brand-mark svg { width: 100%; height: 100%; display: block; }
+    .brand-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .nav-links { display: none; gap: 30px; }
+    .nav-links a {
+      position: relative;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 0;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 100%;
+      bottom: 0;
+      height: 1px;
+      background: var(--ink);
+      transition: right 0.2s ease;
+    }
+    .nav-links a:hover::after { right: 0; }
+    .nav-region {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    @media (min-width: 900px) { .nav-links { display: flex; } }
 
-    main section[id], .hero { scroll-margin-top: 72px; }
+    main section[id], .hero { scroll-margin-top: 76px; }
 
     /* ── 히어로 ── */
-    .hero { padding: 32px 0 44px; }
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
-    @media (min-width: 880px) {
-      .hero { padding: 48px 0 64px; }
-      .hero-grid { grid-template-columns: 1.02fr 1fr; gap: 56px; }
-      .gallery-col { position: sticky; top: 78px; }
+    .hero { padding: clamp(26px, 4vw, 54px) 0 clamp(42px, 6vw, 78px); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(26px, 4vw, 40px); }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+      .gallery-col { position: sticky; top: 86px; }
     }
 
-    /* 갤러리 */
     .stage {
       position: relative;
       aspect-ratio: 1 / 1;
-      background: var(--soft-2);
-      border-radius: 4px;
+      background: var(--paper-3);
+      border-radius: 3px;
       overflow: hidden;
+      box-shadow: 0 28px 60px -42px rgba(13, 13, 12, 0.7);
     }
     .stage img { width: 100%; height: 100%; object-fit: cover; }
-    .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+    .stage-idx {
+      position: absolute;
+      top: 12px; left: 12px;
+      z-index: 2;
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2px;
+      padding: 4px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .gal-cap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-family: var(--f-cond);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 10px; }
     .thumb {
       padding: 0;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      background: var(--soft-2);
+      border: 1px solid transparent;
+      border-radius: 2px;
+      background: var(--paper-3);
       aspect-ratio: 1 / 1;
       overflow: hidden;
       cursor: pointer;
-      opacity: 0.55;
-      transition: opacity 0.15s, border-color 0.15s;
+      opacity: 0.5;
+      transition: opacity 0.18s, border-color 0.18s;
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .thumb:hover { opacity: 0.85; }
+    .thumb:hover { opacity: 0.82; }
     .thumb.active { opacity: 1; border-color: var(--ink); }
 
-    /* 상품 정보 */
     .eyebrow {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      color: var(--muted);
+      font-family: var(--f-cond);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-    }
-    .p-name {
-      font-size: 27px;
-      line-height: 1.24;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      margin-top: 10px;
-    }
-    @media (min-width: 880px) { .p-name { font-size: 36px; } }
-    .rating { display: flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 12px; color: var(--sub); }
-    .stars { color: var(--accent); letter-spacing: 1px; font-size: 12px; }
-    .rating b { color: var(--ink); font-weight: 700; }
-
-    .p-desc {
-      margin-top: 16px;
-      font-size: 13.5px;
-      line-height: 1.75;
       color: var(--sub);
     }
-    .p-desc strong { color: var(--ink-2); font-weight: 600; }
+    .hero-h1 {
+      margin-top: 16px;
+      font-size: clamp(31px, 4.6vw, 46px);
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+    }
+    .hero-h1 em { font-style: normal; color: var(--amber); }
+    .hero-sub {
+      margin-top: 18px;
+      font-size: 13.5px;
+      line-height: 1.82;
+      color: var(--sub);
+      max-width: 44ch;
+    }
+    .hero-sub b { color: var(--ink-2); font-weight: 600; }
+
+    .rating { display: flex; align-items: center; gap: 9px; margin-top: 18px; font-size: 12px; color: var(--sub); }
+    .stars { color: var(--amber-2); letter-spacing: 1.5px; font-size: 11px; }
+    .rating b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 
     .price {
-      margin-top: 22px;
+      margin-top: clamp(24px, 3vw, 32px);
       padding-top: 22px;
       border-top: 1px solid var(--line);
     }
-    .price-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .off { font-size: 15px; font-weight: 800; color: var(--accent); }
-    .price-main { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; }
-    .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
-    .price-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+    .price-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .price-main {
+      font-size: clamp(27px, 3.6vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .off {
+      display: inline-flex;
+      align-items: center;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 3px 7px;
+      border-radius: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-old {
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
 
     .opt-head {
-      margin: 26px 0 10px;
+      margin: clamp(24px, 3vw, 30px) 0 9px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
     }
-    .opt-head em { font-style: normal; font-weight: 500; font-size: 11.5px; color: var(--sub); }
-    .opt-head .sel { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+    .opt-head .sel { font-size: 11.5px; color: var(--sub); font-weight: 500; }
 
-    .opts { display: grid; gap: 8px; }
+    .opts {
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+    }
     .opt {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       width: 100%;
       text-align: left;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 13px 14px;
+      background: var(--paper);
+      border: none;
+      padding: 14px 15px;
       cursor: pointer;
       color: var(--ink);
-      transition: border-color 0.15s, background 0.15s;
+      transition: background 0.16s, color 0.16s;
     }
-    .opt:hover { border-color: var(--line-2); }
-    .opt.active { border-color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+    .opt + .opt { border-top: 1px solid var(--line); }
+    .opt:hover:not(.active) { background: var(--paper-2); }
     .opt .radio {
-      width: 16px; height: 16px;
+      width: 15px; height: 15px;
       border-radius: 50%;
       border: 1px solid var(--line-2);
       flex: none;
       position: relative;
+      transition: box-shadow 0.16s, background 0.16s, border-color 0.16s;
     }
-    .opt.active .radio { border-color: var(--ink); border-width: 5px; }
+    .opt.active { background: var(--ink); color: #fff; }
+    .opt.active .radio { background: #fff; border-color: #fff; box-shadow: inset 0 0 0 4px var(--ink); }
     .opt-main { flex: 1; min-width: 0; }
-    .opt-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
-    .opt-tag { font-size: 9.5px; font-weight: 700; color: #fff; background: var(--ink); border-radius: 3px; padding: 1px 5px; letter-spacing: 0; }
-    .opt-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .opt-name { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; letter-spacing: -0.015em; }
+    .opt-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 2px;
+      padding: 2px 5px;
+    }
+    .opt.active .opt-tag { background: var(--amber-2); color: #1b1206; }
+    .opt-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .opt.active .opt-sub { color: rgba(255, 255, 255, 0.58); }
     .opt-price { text-align: right; flex: none; }
-    .opt-price strong { display: block; font-size: 13.5px; font-weight: 800; }
-    .opt-price small { display: block; font-size: 11px; color: var(--muted); text-decoration: line-through; margin-top: 1px; }
+    .opt-price strong { display: block; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .opt-price small { display: block; font-size: 10.5px; color: var(--muted); text-decoration: line-through; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .opt.active .opt-price small { color: rgba(255, 255, 255, 0.42); }
 
     .qty-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 8px;
+      margin-top: 10px;
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 11px 14px;
+      border-radius: 3px;
+      padding: 10px 15px;
     }
-    .qty-row span { font-size: 12.5px; font-weight: 600; }
-    .qty { display: flex; align-items: center; gap: 2px; }
+    .qty-row > span { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .qty { display: flex; align-items: center; gap: 4px; }
     .qty button {
-      width: 30px; height: 30px;
-      border-radius: 6px;
+      width: 28px; height: 28px;
       border: 1px solid var(--line);
+      border-radius: 2px;
       background: #fff;
       color: var(--ink);
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1;
       cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .qty button:active { background: var(--soft-2); }
-    .qty strong { min-width: 32px; text-align: center; font-size: 13px; font-weight: 700; }
+    .qty button:hover { border-color: var(--line-2); }
+    .qty button:active { background: var(--paper-2); }
+    .qty strong {
+      min-width: 34px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
 
     .total-line {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin: 20px 0 10px;
-      font-size: 12.5px;
-      color: var(--sub);
+      margin: 18px 0 12px;
     }
-    .total-line strong { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-
-    .p-notes {
-      list-style: none;
-      margin-top: 14px;
-      display: grid;
-      gap: 5px;
-    }
-    .p-notes li { font-size: 11.5px; color: var(--sub); padding-left: 12px; position: relative; }
-    .p-notes li::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 8px;
-      width: 3px; height: 3px;
-      border-radius: 50%;
-      background: var(--line-2);
-    }
-
-    details.spec {
-      margin-top: 18px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    details.spec summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 14px 2px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    details.spec summary::-webkit-details-marker { display: none; }
-    details.spec summary .pm { color: var(--muted); font-size: 15px; font-weight: 400; }
-    details.spec[open] summary .pm { transform: rotate(45deg); }
-    details.spec summary .pm { transition: transform 0.15s; display: inline-block; }
-    .spec-body { padding: 0 2px 16px; }
-    .spec-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .spec-table th, .spec-table td { text-align: left; padding: 7px 0; border-top: 1px solid var(--soft-2); vertical-align: top; }
-    .spec-table th { color: var(--muted); font-weight: 500; width: 34%; }
-    .spec-table td { color: var(--ink-2); font-weight: 600; }
-    .incl { margin-top: 12px; padding: 12px 14px; background: var(--soft); border-radius: 8px; }
-    .incl p { font-size: 11.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
-    .incl ul { list-style: none; display: grid; gap: 3px; }
-    .incl li { font-size: 11.5px; color: var(--sub); }
-
-    /* ── 신뢰 스트립 ── */
-    .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    @media (min-width: 720px) { .trust-grid { grid-template-columns: repeat(4, 1fr); } }
-    .trust-grid div {
-      padding: 18px 6px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
-    .trust-grid div + div { border-left: 1px solid var(--line); }
-    .trust-grid small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
-    @media (max-width: 719px) {
-      .trust-grid div:nth-child(3), .trust-grid div:nth-child(4) { border-top: 1px solid var(--line); }
-      .trust-grid div:nth-child(3) { border-left: none; }
-    }
-
-    /* ── 섹션 공통 ── */
-    section.block { padding: 64px 0; }
-    @media (min-width: 880px) { section.block { padding: 88px 0; } }
-    .tint { background: var(--soft); }
-    .sec-head { margin-bottom: 28px; }
-    .sec-head h2 {
-      font-size: 22px;
+    .total-line span { font-size: 11.5px; color: var(--sub); letter-spacing: 0.01em; }
+    .total-line strong {
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.35;
-      margin-top: 8px;
-    }
-    @media (min-width: 880px) { .sec-head h2 { font-size: 28px; } }
-    .sec-head p { font-size: 13px; color: var(--sub); margin-top: 8px; max-width: 620px; }
-    .sec-head.center { text-align: center; }
-    .sec-head.center p { margin-left: auto; margin-right: auto; }
-
-    /* ── 핵심 포인트 ── */
-    .feat-grid { display: grid; grid-template-columns: 1fr; gap: 28px 24px; }
-    @media (min-width: 720px) { .feat-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 28px; } }
-    .feat img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--soft-2); }
-    .feat h3 { font-size: 15.5px; font-weight: 700; margin-top: 14px; letter-spacing: -0.02em; }
-    .feat p { font-size: 13px; color: var(--sub); margin-top: 5px; line-height: 1.7; }
-
-    .stat-row {
-      margin-top: 40px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .stat-row div { padding: 18px 8px; text-align: center; }
-    .stat-row div + div { border-left: 1px solid var(--line); }
-    .stat-row strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
-    .stat-row small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-
-    /* ── 비교표 ── */
-    .table-box { background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-    .t-row {
-      display: grid;
-      grid-template-columns: 1.7fr 0.8fr 0.8fr;
-      align-items: center;
-      gap: 4px;
-      padding: 13px 16px;
-      font-size: 12.5px;
-      border-top: 1px solid var(--line);
-    }
-    .t-row:first-child { border-top: none; }
-    .t-row > div:nth-child(2), .t-row > div:nth-child(3) { text-align: center; }
-    .t-row.head { background: var(--soft-2); font-size: 11px; font-weight: 700; color: var(--sub); padding-top: 14px; padding-bottom: 14px; }
-    .t-row.head > div:nth-child(2) { color: var(--ink); font-size: 12px; }
-    .t-row strong { font-weight: 600; }
-    .t-row .y { color: var(--accent); font-weight: 800; }
-    .t-row .n { color: #d1d5db; }
-    @media (max-width: 480px) {
-      .t-row { padding: 12px 12px; font-size: 12px; grid-template-columns: 1.45fr 0.78fr 0.78fr; gap: 2px; }
-      .t-row.head { font-size: 10.5px; }
-      .t-row.head > div:nth-child(2) { font-size: 11.5px; }
+      font-variant-numeric: tabular-nums;
     }
 
-    /* ── 장착 3단계 ── */
-    .steps { display: grid; grid-template-columns: 1fr; gap: 24px; }
-    @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-    .step img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--soft-2); }
-    .step .no {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px; height: 22px;
-      border-radius: 50%;
+      width: 100%;
+      border: none;
+      border-radius: 3px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn-black { background: var(--ink); color: #fff; }
+    .btn-black:hover { opacity: 0.86; }
+    .btn-buy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
       background: var(--ink);
       color: #fff;
-      font-size: 11px;
+      text-decoration: none;
+      border-radius: 3px;
+      padding: 16px 18px;
+      font-size: 14.5px;
       font-weight: 700;
-      margin-right: 8px;
-      vertical-align: 1px;
+      transition: opacity 0.15s;
     }
-    .step h3 { font-size: 14px; font-weight: 700; margin-top: 13px; display: flex; align-items: center; }
-    .step p { font-size: 12.5px; color: var(--sub); margin-top: 5px; line-height: 1.7; }
+    .btn-buy:hover { opacity: 0.86; }
+    .btn-buy .arrow { font-size: 16px; font-weight: 400; line-height: 1; }
+    .btn-buy small { display: block; font-size: 10.5px; font-weight: 500; color: rgba(255, 255, 255, 0.6); margin-top: 3px; letter-spacing: 0; }
+
+    .p-notes { list-style: none; margin-top: 16px; display: grid; gap: 6px; }
+    .p-notes li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 11.5px;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+    .p-notes li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 9px;
+      width: 5px; height: 1px;
+      background: var(--line-2);
+    }
+
+    details.spec { margin-top: 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    details.spec summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.spec summary::-webkit-details-marker { display: none; }
+    details.spec summary .t {
+      font-family: var(--f-cond);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sub);
+    }
+    details.spec summary .pm {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 0.2s;
+    }
+    details.spec[open] summary .pm { transform: rotate(135deg); }
+    .spec-body { padding: 2px 0 18px; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .spec-table th, .spec-table td { text-align: left; padding: 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+    .spec-table tr:first-child th, .spec-table tr:first-child td { border-top: none; }
+    .spec-table th { color: var(--muted); font-weight: 500; width: 32%; }
+    .spec-table td { color: var(--ink-2); font-weight: 600; }
+    .incl { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .incl p { font-size: 11px; font-family: var(--f-cond); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .incl ul { list-style: none; display: grid; gap: 4px; }
+    .incl li { font-size: 11.5px; color: var(--sub); }
+
+    /* ── 핵심 수치 스트립 ── */
+    .facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (max-width: 520px) { .facts-grid { padding: 0 18px; } }
+    @media (min-width: 760px) { .facts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .fact { padding: 20px 12px 20px 0; }
+    .fact + .fact { border-left: 1px solid var(--line); padding-left: 20px; }
+    .fact strong {
+      display: block;
+      font-family: var(--f-cond);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .fact small { display: block; margin-top: 4px; font-size: 10.5px; color: var(--muted); letter-spacing: 0; }
+    @media (max-width: 759px) {
+      .fact:nth-child(3), .fact:nth-child(4) { border-top: 1px solid var(--line); }
+      .fact:nth-child(3) { border-left: none; padding-left: 0; }
+    }
+
+    /* ── 섹션 공통 ── */
+    section.block { padding: clamp(60px, 8vw, 104px) 0; }
+    .tint { background: var(--paper-2); }
+    .sec-head { display: grid; gap: 10px; margin-bottom: clamp(30px, 4vw, 48px); }
+    @media (min-width: 900px) { .sec-head { grid-template-columns: 210px minmax(0, 1fr); gap: 36px; align-items: start; } }
+    .sec-kick { display: flex; align-items: baseline; gap: 10px; padding-top: 5px; }
+    .sec-kick .n { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; }
+    .sec-kick .t { font-family: var(--f-cond); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sub); }
+    .sec-head h2 {
+      font-size: clamp(23px, 3.1vw, 33px);
+      font-weight: 800;
+      letter-spacing: -0.038em;
+      line-height: 1.3;
+    }
+    .sec-head p { margin-top: 12px; font-size: 13px; line-height: 1.8; color: var(--sub); max-width: 58ch; }
+
+    /* ── 에디토리얼 벤토 ── */
+    .bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .bento-media {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--paper-3);
+      box-shadow: 0 26px 50px -38px rgba(13, 13, 12, 0.65);
+    }
+    .bento-media img { width: 100%; height: 100%; object-fit: cover; }
+    .bento-ov {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 2;
+      padding: 70px 22px 20px;
+      color: #fff;
+      background: linear-gradient(to top, rgba(6, 6, 5, 0.9), rgba(6, 6, 5, 0.55) 42%, rgba(6, 6, 5, 0));
+    }
+    .bento-ov h3, .bento-ov p { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+    @media (min-width: 900px) {
+      .b-d .bento-ov {
+        background: linear-gradient(to right, rgba(6, 6, 5, 0.88) 0%, rgba(6, 6, 5, 0.62) 38%, rgba(6, 6, 5, 0) 72%);
+        padding: 24px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 100%;
+      }
+      .b-d .bento-ov h3 { font-size: 19px; }
+      .b-d .bento-ov p { max-width: 42ch; }
+    }
+    .bento-ov .label { color: rgba(255, 255, 255, 0.66); }
+    .bento-ov h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.025em; margin-top: 6px; line-height: 1.35; }
+    .bento-ov p { font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, 0.74); margin-top: 5px; }
+    .bento-cap .label { display: block; margin-bottom: 8px; }
+    .bento-cap h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.025em; }
+    .bento-cap p { font-size: 12.5px; line-height: 1.78; color: var(--sub); margin-top: 7px; }
+    .pull { border-left: 1px solid var(--amber); padding: 2px 0 2px 20px; }
+    .pull p {
+      font-size: clamp(17px, 2.1vw, 20px);
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .pull p span { color: var(--muted); display: block; font-weight: 600; }
+    .pull small { display: block; margin-top: 14px; font-size: 12px; line-height: 1.75; color: var(--sub); }
+
+    @media (min-width: 900px) {
+      .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 34px 30px; align-items: start; }
+      .b-a { grid-column: span 7; }
+      .b-a .bento-media { aspect-ratio: 4 / 5; }
+      .b-q { grid-column: span 5; padding-top: 26px; }
+      .b-b { grid-column: span 5; }
+      .b-c { grid-column: span 7; }
+      .b-b .bento-media, .b-c .bento-media { height: 420px; }
+      @media (min-width: 1180px) { .b-b .bento-media, .b-c .bento-media { height: 470px; } }
+      .b-d { grid-column: span 12; margin-top: 14px; }
+      .b-d .bento-media { aspect-ratio: 21 / 8; }
+    }
+    @media (max-width: 899px) {
+      .b-a .bento-media { aspect-ratio: 4 / 5; }
+      .b-b .bento-media, .b-c .bento-media { aspect-ratio: 4 / 3; }
+      .b-d .bento-media { aspect-ratio: 3 / 2; }
+      .b-q { padding: 4px 0 2px; }
+    }
+
+    /* ── 나이트 섹션 ── */
+    .night { background: var(--night); color: #f4f2ec; padding: clamp(28px, 4vw, 40px) 0 clamp(48px, 6vw, 72px); }
+    .night-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    @media (max-width: 520px) { .night-wrap { padding: 0 18px; } }
+    .night-media {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      height: clamp(330px, 48vw, 520px);
+      background: var(--night-2);
+    }
+    .night-media img { width: 100%; height: 100%; object-fit: cover; opacity: 0.94; }
+    .night-ov {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: clamp(24px, 4vw, 44px);
+      background: linear-gradient(to top, rgba(5, 5, 4, 0.92), rgba(5, 5, 4, 0.5) 46%, rgba(5, 5, 4, 0));
+    }
+    .night-ov .label { color: var(--amber-2); }
+    @media (max-width: 640px) {
+      .night-ov .label { color: var(--amber-2); }
+    }
+    .night-ov h2 {
+      margin-top: 14px;
+      font-size: clamp(23px, 3.6vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.28;
+      color: #fff;
+      max-width: 24ch;
+      text-wrap: balance;
+    }
+    .night-ov h2 em { font-style: normal; color: var(--amber-2); }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: clamp(28px, 4vw, 40px);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    @media (min-width: 760px) { .spec-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .spec-cell { padding: 20px 10px 0 0; }
+    .spec-cell + .spec-cell { border-left: 1px solid rgba(255, 255, 255, 0.12); padding-left: 22px; }
+    .spec-cell strong {
+      display: block;
+      font-family: var(--f-cond);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .spec-cell strong i { font-style: normal; font-size: 13px; color: rgba(255, 255, 255, 0.55); margin-left: 3px; letter-spacing: 0.04em; }
+    .spec-cell small { display: block; margin-top: 7px; font-size: 10.5px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.5); }
+    @media (max-width: 759px) {
+      .spec-cell:nth-child(3), .spec-cell:nth-child(4) { border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 18px; }
+      .spec-cell:nth-child(3) { border-left: none; padding-left: 0; }
+    }
+
+    /* ── 비교 ── */
+    .cmp { border-top: 1px solid var(--ink); }
+    .t-row { display: grid; grid-template-columns: 1.7fr 1fr 1fr; }
+    .t-row > div {
+      padding: 15px 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+    }
+    .t-row > div:nth-child(2), .t-row > div:nth-child(3) { justify-content: center; text-align: center; }
+    .t-row > div:nth-child(2) { background: var(--paper-2); font-weight: 600; color: var(--ink); }
+    .t-row > div:nth-child(1) { color: var(--ink-2); }
+    .t-row > div:nth-child(3) { color: var(--sub); }
+    .t-row.head > div {
+      border-bottom: 1px solid var(--line);
+      font-family: var(--f-cond);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .t-row.head > div:nth-child(2) { color: var(--ink); background: var(--paper-2); }
+    .t-row.head > div:nth-child(1) { padding-left: 2px; }
+    .ck { color: var(--amber); font-size: 13px; font-weight: 700; line-height: 1; }
+    .nz { color: var(--line-2); font-size: 13px; line-height: 1; }
+    .t-row .wk { color: var(--sub); font-size: 12px; }
+    @media (max-width: 520px) {
+      .t-row { grid-template-columns: 1.5fr 0.85fr 0.85fr; }
+      .t-row > div { padding: 13px 6px; font-size: 11.5px; }
+      .t-row > div:nth-child(1) { padding-left: 0; }
+      .t-row.head > div { font-size: 9.5px; letter-spacing: 0.1em; }
+    }
+
+    /* ── 장착 ── */
+    .steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    @media (min-width: 780px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; } }
+    .step-media { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 3px; background: var(--paper-3); }
+    .step-media img { width: 100%; height: 100%; object-fit: cover; }
+    .step-no {
+      display: block;
+      margin-top: 16px;
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+    }
+    .step h3 { margin-top: 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.025em; }
+    .step p { margin-top: 6px; font-size: 12.5px; line-height: 1.78; color: var(--sub); }
 
     /* ── 후기 ── */
-    .rev-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 26px;
-      flex-wrap: wrap;
+    .rev-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    @media (min-width: 900px) {
+      .rev-layout { grid-template-columns: 250px minmax(0, 1fr); gap: 56px; align-items: start; }
+      .rev-score-box { position: sticky; top: 92px; }
     }
-    .rev-score { display: flex; align-items: baseline; gap: 8px; }
-    .rev-score strong { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
-    .rev-score span { font-size: 12px; color: var(--sub); }
-    .reviews { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 760px) { .reviews { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-    .review {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      align-self: start;
+    .rev-score-box { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+    @media (min-width: 900px) { .rev-score-box { display: block; } }
+    .rev-score {
+      font-family: var(--f-cond);
+      font-size: 64px;
+      font-weight: 500;
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
     }
-    .review.open { border-color: var(--line-2); }
+    .rev-score-meta { margin-top: 10px; }
+    .rev-score-meta .stars { font-size: 12px; }
+    .rev-score-meta span { display: block; margin-top: 6px; font-size: 11.5px; color: var(--sub); }
+
+    .reviews { border-top: 1px solid var(--ink); }
+    .review { border-bottom: 1px solid var(--line); }
     .rev-toggle {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 12px;
       background: none;
       border: none;
-      padding: 14px 15px;
+      padding: 16px 2px;
       cursor: pointer;
       text-align: left;
       color: var(--ink);
     }
-    .rev-toggle .stars { font-size: 11px; letter-spacing: 0.5px; flex: none; }
+    .rev-toggle .stars { font-size: 10px; letter-spacing: 0.5px; flex: none; }
     .rev-title {
       flex: 1;
       min-width: 0;
       font-size: 13px;
       font-weight: 600;
       line-height: 1.45;
+      letter-spacing: -0.015em;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
     .rev-name { flex: none; font-size: 11px; color: var(--muted); }
-    .rev-caret { flex: none; font-size: 11px; color: var(--muted); transition: transform 0.15s; }
+    .rev-caret { flex: none; font-size: 10px; color: var(--muted); transition: transform 0.2s; }
     .review.open .rev-caret { transform: rotate(180deg); }
-    .rev-body { display: none; padding: 0 15px 16px; }
+    .rev-body { display: none; padding: 2px 2px 20px; }
     .review.open .rev-body { display: block; }
-    .rev-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+    .rev-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; max-width: 340px; }
     .rev-photos.one { grid-template-columns: 1fr; }
-    .rev-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; background: var(--soft-2); }
-    .rev-photos.one img { aspect-ratio: 4 / 3; }
-    .rev-body p { font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
-    .rev-meta { margin-top: 9px; font-size: 11px; color: var(--muted); }
+    .rev-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; background: var(--paper-3); }
+    .rev-photos.one img { aspect-ratio: 16 / 10; }
+    .rev-body p { font-size: 12.5px; line-height: 1.8; color: var(--ink-2); max-width: 62ch; }
+    .rev-meta { margin-top: 10px; font-size: 10.5px; color: var(--muted); letter-spacing: 0.01em; }
 
     /* ── 주문서 ── */
-    .checkout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-    @media (min-width: 880px) { .checkout { grid-template-columns: 1.15fr 0.85fr; gap: 24px; } }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
-    .card + .card { margin-top: 16px; }
+    .checkout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (min-width: 900px) { .checkout { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 32px; } }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 22px; }
+    .card + .card { margin-top: 14px; }
     .card-title {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 14px;
+      gap: 10px;
+      font-size: 13.5px;
       font-weight: 700;
-      margin-bottom: 16px;
       letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
-    .step-no {
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      background: var(--soft-2);
-      color: var(--ink-2);
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .card-title .no {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
       flex: none;
     }
-    .field { margin-bottom: 13px; }
+    .field { margin-bottom: 14px; }
     .field:last-child { margin-bottom: 0; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 7px; }
     .field label .opt-mark { color: var(--muted); font-weight: 500; }
     .field input, .field select {
       width: 100%;
-      height: 44px;
+      height: 46px;
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 0 12px;
+      border-radius: 3px;
+      padding: 0 13px;
       color: var(--ink);
       font-size: 13px;
       font-family: inherit;
       outline: none;
       appearance: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     .field input::placeholder { color: var(--muted); }
-    .field input:focus, .field select:focus { border-color: var(--ink); }
+    .field input:focus, .field select:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(13, 13, 12, 0.06);
+    }
     .field select {
-      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a9a92' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
       padding-right: 36px;
     }
-    .field .hint { display: block; font-size: 11px; color: var(--sub); margin-top: 6px; line-height: 1.55; }
+    .field .hint { display: block; font-size: 10.5px; color: var(--sub); margin-top: 7px; line-height: 1.6; }
     .field .link {
       display: inline-block;
-      margin-top: 5px;
-      font-size: 11.5px;
+      margin-top: 6px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--ink-2);
       text-decoration: underline;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--line-2);
     }
-    .field .err { display: none; font-size: 11.5px; color: #dc2626; margin-top: 5px; font-weight: 600; line-height: 1.5; }
+    .field .link:hover { text-decoration-color: var(--ink); }
+    .field .err { display: none; font-size: 11px; color: var(--err); margin-top: 6px; font-weight: 600; line-height: 1.5; }
     .label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .text-btn {
       background: none;
       border: none;
       padding: 0;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--sub);
       text-decoration: underline;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
       cursor: pointer;
     }
     .pay-box {
@@ -564,162 +830,258 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--soft);
-      border-radius: 8px;
-      padding: 13px 14px;
-      margin-bottom: 15px;
+      background: var(--paper-2);
+      border-radius: 3px;
+      padding: 14px;
+      margin-bottom: 16px;
     }
     .pay-box > div { min-width: 0; }
-    .pay-box strong { display: block; font-size: 13px; font-weight: 700; }
-    .pay-box small { display: block; font-size: 11.5px; color: var(--sub); margin-top: 2px; }
-    .pay-box .fee { flex: none; white-space: nowrap; font-size: 10.5px; font-weight: 700; color: var(--sub); background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 3px 7px; }
-
-    .sum-card {
+    .pay-box strong { display: block; font-size: 12.5px; font-weight: 700; }
+    .pay-box small { display: block; font-size: 11px; color: var(--sub); margin-top: 3px; line-height: 1.5; }
+    .pay-box .fee {
+      flex: none;
+      white-space: nowrap;
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--sub);
       background: #fff;
-      border: 1px solid var(--ink);
-      border-radius: 6px;
-      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 3px 7px;
     }
-    @media (min-width: 880px) { .sum-card { position: sticky; top: 76px; } }
-    .sum-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
-    .sum-prod { background: var(--soft); border-radius: 8px; padding: 14px; }
-    .sum-prod strong { display: block; font-size: 13px; font-weight: 700; }
-    .sum-prod .opt-text { font-size: 12px; color: var(--sub); margin-top: 3px; }
-    .sum-prod .unit { font-size: 15px; font-weight: 800; margin-top: 8px; }
 
-    .coupon-label { margin-top: 16px; font-size: 12px; font-weight: 600; }
-    .coupon-label span { color: var(--muted); font-weight: 400; }
-    .coupon-row { display: flex; gap: 6px; margin-top: 7px; }
+    /* 다크 주문 요약 카드 */
+    .sum-card {
+      background: var(--night);
+      color: #f4f2ec;
+      border-radius: 3px;
+      padding: 24px;
+      --ok: #7fd79b;
+      --err: #ffa6a6;
+    }
+    @media (min-width: 900px) { .sum-card { position: sticky; top: 86px; } }
+    .sum-card h3 {
+      font-family: var(--f-cond);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 16px;
+    }
+    .sum-prod { padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .sum-prod strong { display: block; font-size: 13px; font-weight: 700; color: #fff; letter-spacing: -0.015em; line-height: 1.45; }
+    .sum-prod .opt-text { font-size: 11.5px; color: rgba(255, 255, 255, 0.55); margin-top: 5px; }
+    .sum-prod .unit {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 12px;
+      color: #fff;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .coupon-label { margin-top: 18px; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.78); }
+    .coupon-label span { color: rgba(255, 255, 255, 0.38); font-weight: 400; }
+    .coupon-row { display: flex; gap: 6px; margin-top: 8px; }
     .coupon-row input {
       flex: 1;
       min-width: 0;
       height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
       padding: 0 12px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-family: inherit;
       outline: none;
-      color: var(--ink);
+      color: #fff;
+      transition: border-color 0.15s;
     }
-    .coupon-row input::placeholder { color: var(--muted); }
-    .coupon-row input:focus { border-color: var(--ink); }
+    .coupon-row input::placeholder { color: rgba(255, 255, 255, 0.4); }
+    .coupon-row input:focus { border-color: rgba(255, 255, 255, 0.6); }
     .coupon-row button {
       flex: none;
       height: 42px;
       padding: 0 16px;
-      border-radius: 8px;
-      border: 1px solid var(--ink);
-      background: #fff;
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 700;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: transparent;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s;
     }
-    .coupon-row button:active { background: var(--soft-2); }
-    #couponMsg { font-size: 11.5px; min-height: 17px; margin-top: 5px; line-height: 1.5; }
+    .coupon-row button:hover { background: rgba(255, 255, 255, 0.08); }
+    #couponMsg { font-size: 11px; min-height: 18px; margin-top: 7px; line-height: 1.5; }
 
-    .sum-lines { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
-    .sum-lines .row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--sub); padding: 4px 0; }
-    .sum-lines .row b { color: var(--ink-2); font-weight: 600; }
-    .sum-lines .row.total {
-      margin-top: 10px;
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-      align-items: baseline;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 13px;
+    .sum-lines { margin-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 14px; }
+    .sum-lines .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      padding: 5px 0;
     }
-    .sum-lines .row.total span:last-child { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
-    .sum-note { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 10px; text-align: center; }
-    .sum-card .btn { margin-top: 14px; }
+    .sum-lines .row b { color: rgba(255, 255, 255, 0.9); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .sum-lines .row.total {
+      margin-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 16px;
+      align-items: baseline;
+      color: #fff;
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 0;
+    }
+    .sum-lines .row.total span:last-child {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .sum-note {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.42);
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+    .sum-note strong { color: rgba(255, 255, 255, 0.7); font-weight: 600; }
+    .sum-card .btn { margin-top: 18px; background: #fff; color: var(--ink); }
+    .sum-card .btn:hover { opacity: 0.88; }
 
     /* ── FAQ ── */
-    .faq { border-top: 1px solid var(--line); }
+    .faq { border-top: 1px solid var(--ink); }
     .faq-item { border-bottom: 1px solid var(--line); }
     .faq-q {
       width: 100%;
-      display: flex;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) 22px;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: none;
       border: none;
-      padding: 17px 2px;
+      padding: 18px 2px;
       text-align: left;
       font-size: 13px;
       font-weight: 600;
+      letter-spacing: -0.02em;
       color: var(--ink);
       cursor: pointer;
     }
-    .faq-q .pm { flex: none; color: var(--muted); font-size: 16px; font-weight: 400; transition: transform 0.15s; }
-    .faq-item.open .faq-q .pm { transform: rotate(45deg); }
-    .faq-a { display: none; padding: 0 2px 18px; font-size: 12.5px; line-height: 1.8; color: var(--sub); }
+    .faq-q .qn {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      font-weight: 400;
+    }
+    .faq-q .pm {
+      justify-self: end;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 0.2s;
+    }
+    .faq-item.open .faq-q .pm { transform: rotate(135deg); }
+    .faq-a {
+      display: none;
+      padding: 0 32px 20px 36px;
+      font-size: 12.5px;
+      line-height: 1.85;
+      color: var(--sub);
+    }
     .faq-item.open .faq-a { display: block; }
+    @media (max-width: 520px) { .faq-a { padding-left: 2px; } }
 
     /* ── 푸터 ── */
-    footer { background: var(--soft); border-top: 1px solid var(--line); padding: 36px 0 calc(72px + env(safe-area-inset-bottom)); }
-    .foot-top { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 20px; }
+    footer {
+      background: var(--night);
+      color: #eae7e1;
+      padding: 46px 0 calc(80px + env(safe-area-inset-bottom));
+    }
+    .foot-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    }
+    .foot-brand .brand-mark { width: 26px; height: 26px; }
+    .foot-brand span { font-size: 12px; font-weight: 800; letter-spacing: 0.24em; }
+    .foot-brand small { margin-left: auto; font-family: var(--f-mono); font-size: 9.5px; color: rgba(255, 255, 255, 0.4); letter-spacing: 0.08em; }
+    .foot-top { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 0; }
     .foot-top button {
       background: none;
       border: none;
       padding: 0;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
       cursor: pointer;
     }
-    .foot-top button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    footer p { font-size: 11px; color: var(--muted); line-height: 1.8; }
+    .foot-top button:hover { color: #fff; }
+    footer p { font-size: 10.5px; color: rgba(255, 255, 255, 0.36); line-height: 1.85; }
+    footer p + p { margin-top: 4px; }
 
     /* ── 모달 ── */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.5);
+      background: rgba(11, 11, 10, 0.58);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 90;
     }
     .modal.open { display: flex; }
     .modal-box {
       background: #fff;
-      border-radius: 10px;
-      padding: 22px;
+      border-radius: 4px;
+      padding: 24px;
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       max-height: 88vh;
       overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(17, 24, 39, 0.22);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.34);
     }
-    .modal-box h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
-    .modal-desc { font-size: 12.5px; color: var(--sub); margin-top: 5px; line-height: 1.6; }
+    .modal-box h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
+    .modal-desc { font-size: 12px; color: var(--sub); margin-top: 6px; line-height: 1.65; }
     .bank-card {
-      margin-top: 14px;
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 16px;
+      margin-top: 16px;
+      background: var(--paper-2);
+      border-radius: 3px;
+      padding: 18px;
       text-align: center;
     }
-    .bank-name { font-size: 12px; font-weight: 700; color: var(--ink-2); }
-    .bank-num { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; margin: 6px 0 10px; }
-    .bank-card .small { font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+    .bank-name { font-family: var(--f-cond); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sub); }
+    .bank-num {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin: 8px 0 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bank-card .small { font-size: 10px; color: var(--muted); margin-top: 8px; }
     .btn-copy {
       background: #fff;
       border: 1px solid var(--ink);
       color: var(--ink);
-      border-radius: 8px;
+      border-radius: 3px;
       padding: 8px 16px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .btn-copy:active { background: var(--soft-2); }
-    .modal-pay { margin-top: 12px; font-size: 14px; font-weight: 800; }
+    .btn-copy:active { background: var(--paper-3); }
+    .modal-pay { margin-top: 14px; font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .btn-kakao {
       display: flex;
       align-items: center;
@@ -728,40 +1090,40 @@
       width: 100%;
       margin-top: 14px;
       padding: 13px 14px;
-      border-radius: 8px;
+      border-radius: 3px;
       background: #fee500;
       color: #191600;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       text-decoration: none;
     }
-    .kakao-note { margin-top: 7px; font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+    .kakao-note { margin-top: 8px; font-size: 10px; color: var(--muted); line-height: 1.6; }
     .pccc-notice {
       display: none;
       margin-top: 14px;
       padding: 12px 13px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      border: 1px solid #fed7aa;
-      font-size: 12.5px;
+      border-radius: 3px;
+      background: var(--amber-soft);
+      border: 1px solid #f2ddbe;
+      font-size: 12px;
       line-height: 1.65;
-      color: #9a3412;
+      color: #8a4a0c;
     }
     .pccc-notice strong { font-weight: 700; }
-    .pccc-notice .sub { font-size: 11px; color: #b45309; }
+    .pccc-notice .sub { font-size: 10.5px; color: #a76a2c; }
     .dm-box {
-      margin-top: 15px;
-      background: var(--soft);
-      border-radius: 8px;
+      margin-top: 16px;
+      background: var(--paper-2);
+      border-radius: 3px;
       padding: 13px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-2);
       text-align: center;
-      line-height: 1.65;
+      line-height: 1.7;
     }
     .dm-box strong { font-weight: 700; }
-    .policy-body { margin-top: 14px; font-size: 12.5px; color: var(--ink-2); line-height: 1.8; }
-    .policy-body h4 { font-size: 12.5px; font-weight: 700; margin: 14px 0 4px; }
+    .policy-body { margin-top: 16px; font-size: 12px; color: var(--ink-2); line-height: 1.85; }
+    .policy-body h4 { font-size: 12px; font-weight: 700; margin: 16px 0 5px; }
     .policy-body h4:first-child { margin-top: 0; }
 
     /* ── 영수증 ── */
@@ -769,9 +1131,9 @@
       background: #fff;
       color: var(--ink);
       border: 1px solid var(--line-2);
-      border-radius: 8px;
+      border-radius: 3px;
       padding: 16px;
-      margin-top: 15px;
+      margin-top: 16px;
       font-size: 11.5px;
     }
     .receipt-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--ink); padding-bottom: 9px; margin-bottom: 10px; gap: 8px; }
@@ -789,18 +1151,18 @@
     .receipt-row.block { align-items: flex-start; }
     .receipt-row.disc span:last-child { color: var(--ok); font-weight: 700; }
     .receipt-total { display: flex; justify-content: space-between; border-top: 1.5px solid var(--ink); margin-top: 7px; padding-top: 7px; font-size: 12.5px; font-weight: 800; }
-    .receipt-status { background: var(--accent-soft); color: #b45309; border: 1px solid #fed7aa; border-radius: 4px; padding: 1px 6px; font-size: 9.5px; font-weight: 700; }
+    .receipt-status { background: var(--amber-soft); color: #8a4a0c; border: 1px solid #f2ddbe; border-radius: 2px; padding: 1px 6px; font-size: 9.5px; font-weight: 700; }
     .receipt-foot { margin-top: 10px; border-top: 1px dashed var(--line-2); padding-top: 8px; font-size: 10px; color: var(--sub); line-height: 1.6; }
-    .receipt-actions { margin-top: 11px; display: none; }
+    .receipt-actions { margin-top: 12px; display: none; }
     .btn-receipt {
       width: 100%;
       height: 44px;
-      border-radius: 8px;
+      border-radius: 3px;
       border: 1px solid var(--ink);
       background: #fff;
       color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -810,54 +1172,83 @@
       left: 0; right: 0;
       bottom: 0;
       z-index: 45;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px) saturate(1.4);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
       border-top: 1px solid var(--line);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
       transform: translateY(0);
-      transition: transform 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    .float-bar.hidden { transform: translateY(115%); }
-    .float-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .float-bar.hidden { transform: translateY(120%); }
+    .float-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .float-info { min-width: 0; display: flex; flex-direction: column; }
-    .float-opt { font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .float-price { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
-    .float-price small { font-size: 10px; font-weight: 600; color: var(--accent); margin-left: 4px; }
+    .float-opt { font-size: 10.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .float-price { font-size: 16px; font-weight: 800; letter-spacing: -0.025em; margin-top: 1px; font-variant-numeric: tabular-nums; }
+    .float-price small { font-size: 9.5px; font-weight: 600; color: var(--amber); margin-left: 5px; letter-spacing: 0; }
     .float-cta {
       flex: none;
-      background: var(--black);
+      background: var(--ink);
       color: #fff;
-      border-radius: 8px;
+      border-radius: 3px;
       padding: 12px 20px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
     }
     @media (max-width: 380px) { .float-cta { padding: 12px 14px; } }
+    @media (min-width: 900px) {
+      .float-bar {
+        left: 50%;
+        right: auto;
+        bottom: 18px;
+        width: min(470px, calc(100% - 48px));
+        border: 1px solid var(--line);
+        border-radius: 400px;
+        padding: 8px 8px 8px 22px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 18px 44px -20px rgba(13, 13, 12, 0.45);
+        transform: translateX(-50%) translateY(0);
+      }
+      .float-bar.hidden { transform: translateX(-50%) translateY(180%); }
+      .float-cta { border-radius: 400px; padding: 11px 20px; }
+    }
+
+    /* ── 등장 애니메이션 ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="notice">
-    전 상품 무료배송 <span>|</span> 주문 즉시 해외 직발송 (영업일 5~9일)
+  <div class="topbar">
+    전 상품 <b>무료배송</b><i>·</i>주문 즉시 해외 직발송 <b>(영업일 5~9일)</b>
   </div>
 
   <header>
     <div class="nav">
-      <a href="#top" class="brand">
-        <img src="logo.png" alt="TurnBeam 로고" />
+      <a href="#top" class="brand" aria-label="TurnBeam 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="16" r="16" fill="#0d0d0c"></circle><path d="M9.5 10.5L15.5 16.5L9.5 22.5" fill="none" stroke="#e8a33f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16.5 10.5L22.5 16.5L16.5 22.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
         <span class="brand-name">TURNBEAM</span>
-        <span class="brand-sub">턴빔 · 자전거 안전 라이트</span>
       </a>
-      <nav class="nav-links">
-        <a href="#features">제품 특징</a>
+      <nav class="nav-links" aria-label="제품 메뉴">
+        <a href="#features">제품</a>
         <a href="#compare">비교</a>
-        <a href="#install">장착 방법</a>
+        <a href="#install">장착</a>
         <a href="#reviews">후기</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="#checkout-section" class="nav-cta">주문하기</a>
+      <span class="nav-region" aria-hidden="true">KR / KRW</span>
     </div>
   </header>
 
@@ -868,42 +1259,43 @@
         <div class="hero-grid">
           <div class="gallery-col">
             <div class="stage">
+              <span class="stage-idx" id="stageIdx">01 / 06</span>
               <img id="mainImg" src="hero.jpg" alt="TurnBeam 턴빔 자전거 레이저 방향지시등" />
             </div>
+            <p class="gal-cap" id="galCap">PRODUCT — 전체</p>
             <div class="thumbs" id="thumbs">
-              <button type="button" class="thumb active" data-img="hero.jpg" aria-label="제품 전체"><img src="hero.jpg" alt="제품 전체" /></button>
-              <button type="button" class="thumb" data-img="arrow-road.jpg" aria-label="바닥 화살표 투사"><img src="arrow-road.jpg" alt="바닥 화살표 투사" /></button>
-              <button type="button" class="thumb" data-img="rider-night.jpg" aria-label="야간 주행"><img src="rider-night.jpg" alt="야간 주행" /></button>
-              <button type="button" class="thumb" data-img="remote-hand.jpg" aria-label="핸들바 리모컨"><img src="remote-hand.jpg" alt="핸들바 리모컨" /></button>
-              <button type="button" class="thumb" data-img="mounted-day.jpg" aria-label="안장 장착"><img src="mounted-day.jpg" alt="안장 장착" /></button>
-              <button type="button" class="thumb" data-img="kit.jpg" aria-label="구성품"><img src="kit.jpg" alt="구성품" /></button>
+              <button type="button" class="thumb active" data-img="hero.jpg" data-cap="PRODUCT — 전체" aria-label="제품 전체"><img src="hero.jpg" alt="제품 전체" /></button>
+              <button type="button" class="thumb" data-img="arrow-road.jpg" data-cap="PROJECTION — 바닥 화살표" aria-label="바닥 화살표 투사"><img src="arrow-road.jpg" alt="바닥 화살표 투사" /></button>
+              <button type="button" class="thumb" data-img="rider-night.jpg" data-cap="NIGHT — 야간 주행" aria-label="야간 주행"><img src="rider-night.jpg" alt="야간 주행" /></button>
+              <button type="button" class="thumb" data-img="remote-hand.jpg" data-cap="REMOTE — 핸들바 리모컨" aria-label="핸들바 리모컨"><img src="remote-hand.jpg" alt="핸들바 리모컨" /></button>
+              <button type="button" class="thumb" data-img="mounted-day.jpg" data-cap="SETUP — 안장 장착" aria-label="안장 장착"><img src="mounted-day.jpg" alt="안장 장착" /></button>
+              <button type="button" class="thumb" data-img="detail-closeup.jpg" data-cap="DETAIL — 마감과 하우징" aria-label="제품 디테일"><img src="detail-closeup.jpg" alt="제품 디테일" /></button>
             </div>
           </div>
 
           <div>
-            <p class="eyebrow">TurnBeam™ 공식 스토어</p>
-            <h1 class="p-name">자전거 레이저<br />방향지시등, 턴빔</h1>
+            <p class="eyebrow">TURNBEAM™ — Turn Signal System</p>
+            <h1 class="hero-h1">리모컨 한 번,<br />도로 위에 <em>화살표</em>.</h1>
+            <p class="hero-sub">
+              자전거 레이저 방향지시등, 턴빔. 핸들에서 손을 떼지 않고 좌·우회전을 알리고,
+              신호가 없을 때는 <b>50루멘 레드 후미등</b>으로 계속 켜져 있습니다.
+            </p>
             <div class="rating">
               <span class="stars" aria-label="5점 만점에 4.8점">★★★★★</span>
-              <span><b>4.8</b> / 5.0 · 구매 인증 후기</span>
+              <span><b>4.8</b> / 5.0 · 구매 인증 후기 8건</span>
             </div>
 
             <div class="price">
               <div class="price-top">
-                <span class="off" id="offBadge">29% OFF</span>
                 <span class="price-main" id="priceMain">39,900원</span>
-                <span class="price-old" id="priceOld">55,900원</span>
+                <span class="off" id="offBadge">29% OFF</span>
               </div>
+              <p class="price-old" id="priceOld">정가 55,900원</p>
               <p class="price-note">전 상품 무료배송 · 주문 즉시 해외 직발송 (영업일 5~9일)</p>
             </div>
 
-            <p class="p-desc">
-              리모컨 버튼 한 번이면 내 뒤 도로에 <strong>노란 화살표</strong>가 그려집니다.
-              손을 핸들에서 떼지 않고 좌·우회전을 알리고, 신호가 없을 때는 50루멘 레드 후미등으로 계속 켜져 있습니다.
-            </p>
-
             <div class="opt-head">
-              <span>세트 구성</span>
+              <span class="label">세트 구성</span>
               <span class="sel" id="pkgSelLabel">기본 단품 1세트</span>
             </div>
             <div class="opts" role="radiogroup" aria-label="세트 구성 선택">
@@ -947,16 +1339,18 @@
               <strong id="heroTotal">39,900원</strong>
             </div>
 
-            <a href="#checkout-section" class="btn btn-black">바로 주문하기</a>
+            <a href="#checkout-section" class="btn-buy">
+              <span>바로 주문하기<small>무료배송 · 영업일 5~9일</small></span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
 
             <ul class="p-notes">
-              <li>무료배송 · 주문 즉시 해외 직발송 (영업일 5~9일)</li>
               <li>파손·초기 불량 시 100% 재발송</li>
               <li>입금 확인 후 해외 발주 · 입금 전 전액 취소 가능</li>
             </ul>
 
             <details class="spec">
-              <summary>구성품 · 스펙 보기 <span class="pm" aria-hidden="true">+</span></summary>
+              <summary><span class="t">구성품 · 스펙 보기</span><span class="pm" aria-hidden="true">+</span></summary>
               <div class="spec-body">
                 <table class="spec-table">
                   <tr><th>투사 방식</th><td>레이저 화살표 (좌·우)</td></tr>
@@ -967,7 +1361,7 @@
                   <tr><th>재질 / 장착</th><td>ABS + 실리콘 하우징 · 22~32mm 시트포스트</td></tr>
                 </table>
                 <div class="incl">
-                  <p>박스 기본 포함 구성품 (1세트)</p>
+                  <p>In the box — 1세트</p>
                   <ul>
                     <li>· 턴빔 후미등 본체 1개 (레드 10 + 앰버 18 LED)</li>
                     <li>· 무선 핸들바 리모컨 1개 (워치 배터리 포함)</li>
@@ -982,99 +1376,152 @@
       </div>
     </section>
 
-    <div class="trust">
-      <div class="trust-grid">
-        <div>전 상품 무료배송<small>추가 배송비 없음</small></div>
-        <div>최대 16시간 사용<small>1200mAh · USB-C</small></div>
-        <div>무선 리모컨<small>핸들바에서 바로</small></div>
-        <div>파손 시 100% 재발송<small>수령 후 7일 이내</small></div>
+    <!-- ── 핵심 수치 ── -->
+    <div class="facts">
+      <div class="facts-grid">
+        <div class="fact"><strong>무료배송</strong><small>전 상품 · 추가 배송비 없음</small></div>
+        <div class="fact"><strong>5–9일</strong><small>입금 즉시 해외 직발송</small></div>
+        <div class="fact"><strong>16시간</strong><small>한 번 충전 최대 사용</small></div>
+        <div class="fact"><strong>100%</strong><small>파손·초기 불량 재발송</small></div>
       </div>
     </div>
 
-    <!-- ── 핵심 포인트 ── -->
+    <!-- ── 핵심 포인트 (에디토리얼 벤토) ── -->
     <section class="block" id="features">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Why TurnBeam</p>
-          <h2>밤길에서 “어디로 가는지”가<br />화살표로 보입니다</h2>
-          <p>손짓은 어둠에 묻히고, 운전자는 늦게 알아챕니다. 턴빔은 내 뒤 도로 위에 방향을 직접 그립니다.</p>
-        </div>
-
-        <div class="feat-grid">
-          <div class="feat">
-            <img src="arrow-road.jpg" alt="바닥에 투사된 화살표" />
-            <h3>바닥에 그려지는 화살표</h3>
-            <p>리모컨을 누르면 뒷바퀴 옆 도로에 앰버 화살표가 투사됩니다. 뒤따르는 차가 멀리서도 방향을 읽습니다.</p>
-          </div>
-          <div class="feat">
-            <img src="remote-hand.jpg" alt="핸들바 무선 리모컨" />
-            <h3>손은 핸들 위에 그대로</h3>
-            <p>무선 리모컨을 엄지 아래에 장착합니다. 좌·우 버튼만 누르면 되고, 프레임을 따라가는 선은 없습니다.</p>
-          </div>
-          <div class="feat">
-            <img src="rear-red.jpg" alt="레드 후미등" />
-            <h3>신호가 없을 때도 후미등</h3>
-            <p>레드 10구 + 앰버 18구, 최대 50루멘. 좌·우 방향지시, 비상등, 상시 점등까지 6가지 모드입니다.</p>
-          </div>
-          <div class="feat">
-            <img src="mounted-day.jpg" alt="시트포스트 장착" />
-            <h3>공구 없이 3분 장착</h3>
-            <p>안장 아래 시트포스트에 브래킷을 걸고 실리콘 스트랩으로 조이면 끝. 22~32mm에 대부분 맞습니다.</p>
+        <div class="sec-head" data-rv>
+          <div class="sec-kick"><span class="n">01</span><span class="t">Why TurnBeam</span></div>
+          <div>
+            <h2>밤길에서 “어디로 가는지”가<br />화살표로 보입니다</h2>
+            <p>손짓은 어둠에 묻히고, 운전자는 늦게 알아챕니다. 턴빔은 내 뒤 도로 위에 방향을 직접 그립니다.</p>
           </div>
         </div>
 
-        <div class="stat-row">
-          <div><strong>50루멘</strong><small>레드 후미등 최대 밝기</small></div>
-          <div><strong>16시간</strong><small>한 번 충전 최대 사용</small></div>
-          <div><strong>IPX5</strong><small>생활방수</small></div>
+        <div class="bento">
+          <figure class="b-a">
+            <div class="bento-media">
+              <img src="arrow-road.jpg" alt="바닥에 투사된 화살표" />
+              <div class="bento-ov">
+                <span class="label">Projection — 2 arrows</span>
+                <h3>도로 위에 그려지는 방향</h3>
+              </div>
+            </div>
+          </figure>
+
+          <div class="b-q">
+            <div class="pull">
+              <p>손짓은 어둠에 묻히고,<br /><span>운전자는 늦게 알아챕니다.</span></p>
+              <small>턴빔은 내 바로 뒤 도로에 앰버 화살표 두 개를 비춥니다. 뒤따르는 차가 멀리서도 방향을 읽습니다.</small>
+            </div>
+          </div>
+
+          <figure class="b-b">
+            <div class="bento-media">
+              <img src="remote-hand.jpg" alt="핸들바 무선 리모컨" />
+            </div>
+            <figcaption class="bento-cap" style="margin-top:16px;">
+              <span class="label">Remote</span>
+              <h3>손은 핸들 위에 그대로</h3>
+              <p>무선 리모컨을 엄지 아래에 두고 좌·우 버튼만 누릅니다. 프레임을 따라가는 선은 없습니다.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="b-c">
+            <div class="bento-media">
+              <img src="rear-red.jpg" alt="레드 후미등" />
+            </div>
+            <figcaption class="bento-cap" style="margin-top:16px;">
+              <span class="label">Taillight</span>
+              <h3>신호가 없을 때도 후미등</h3>
+              <p>레드 10구 + 앰버 18구, 최대 50루멘. 좌·우 방향지시·비상등·상시 점등까지 6가지 모드입니다.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="b-d">
+            <div class="bento-media">
+              <img src="mounted-day.jpg" alt="시트포스트 장착" />
+              <div class="bento-ov">
+                <span class="label">Setup — 3 min</span>
+                <h3>공구 없이 3분, 브래킷과 스트랩뿐</h3>
+                <p>안장 아래 시트포스트에 걸고 조이면 끝. 22~32mm에 대부분 맞습니다.</p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 나이트 배너 + 스펙 ── -->
+    <section class="night" id="night">
+      <div class="night-wrap">
+        <div class="night-media" data-rv>
+          <img src="rider-night.jpg" alt="야간 라이딩 중 바닥에 투사된 화살표" />
+          <div class="night-ov">
+            <span class="label">Night Test — 20:40</span>
+            <h2>어두운 도로에서,<br />방향은 <em>빛보다 멀리</em> 보입니다</h2>
+          </div>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-cell"><strong>50<i>lm</i></strong><small>레드 후미등 최대 밝기</small></div>
+          <div class="spec-cell"><strong>16<i>h</i></strong><small>1200mAh · 한 번 충전</small></div>
+          <div class="spec-cell"><strong>IPX5</strong><small>생활방수 · 비 오는 날도</small></div>
+          <div class="spec-cell"><strong>6<i>modes</i></strong><small>방향지시 · 비상등 · 상시</small></div>
         </div>
       </div>
     </section>
 
     <!-- ── 비교 ── -->
-    <section class="block tint" id="compare">
+    <section class="block" id="compare">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Compare</p>
-          <h2>일반 후미등과 비교</h2>
-          <p>일반 후미등은 “내가 여기 있다”까지만 알려 줍니다. 턴빔은 “어디로 간다”까지 알려 줍니다.</p>
+        <div class="sec-head" data-rv>
+          <div class="sec-kick"><span class="n">02</span><span class="t">Compare</span></div>
+          <div>
+            <h2>일반 후미등과 무엇이 다른가</h2>
+            <p>일반 후미등은 “내가 여기 있다”까지만 알려 줍니다. 턴빔은 “어디로 간다”까지 알려 줍니다.</p>
+          </div>
         </div>
-        <div class="table-box">
-          <div class="t-row head"><div>비교 항목</div><div>TurnBeam™</div><div>일반 후미등</div></div>
-          <div class="t-row"><div><strong>바닥 화살표 투사</strong></div><div class="y">✓</div><div class="n">✕</div></div>
-          <div class="t-row"><div><strong>앰버 좌·우 방향지시</strong></div><div class="y">✓</div><div class="n">✕</div></div>
-          <div class="t-row"><div><strong>무선 핸들바 리모컨</strong></div><div class="y">✓</div><div class="n">✕</div></div>
-          <div class="t-row"><div><strong>두 손으로 핸들 잡고 신호</strong></div><div class="y">✓</div><div class="n">✕</div></div>
-          <div class="t-row"><div><strong>레드 후미등 상시 점등</strong></div><div class="y">✓</div><div>✓</div></div>
-          <div class="t-row"><div><strong>USB-C 충전 · 1200mAh</strong></div><div class="y">✓</div><div class="n">✕</div></div>
-          <div class="t-row"><div><strong>IPX5 생활방수</strong></div><div class="y">✓</div><div class="n">✕</div></div>
-          <div class="t-row"><div><strong>6가지 라이트 모드</strong></div><div class="y">✓</div><div class="n">✕</div></div>
+
+        <div class="cmp" data-rv>
+          <div class="t-row head"><div>항목</div><div>TurnBeam™</div><div>일반 후미등</div></div>
+          <div class="t-row"><div>바닥 화살표 투사</div><div><span class="ck">✓</span></div><div><span class="nz">—</span></div></div>
+          <div class="t-row"><div>앰버 좌·우 방향지시</div><div><span class="ck">✓</span></div><div><span class="nz">—</span></div></div>
+          <div class="t-row"><div>무선 핸들바 리모컨</div><div><span class="ck">✓</span></div><div><span class="nz">—</span></div></div>
+          <div class="t-row"><div>두 손으로 핸들 잡고 신호</div><div><span class="ck">✓</span></div><div><span class="nz">—</span></div></div>
+          <div class="t-row"><div>레드 후미등 상시 점등</div><div><span class="ck">✓</span></div><div><span class="ck">✓</span></div></div>
+          <div class="t-row"><div>USB-C 충전 · 1200mAh</div><div><span class="ck">✓</span></div><div><span class="nz">—</span></div></div>
+          <div class="t-row"><div>IPX5 생활방수</div><div><span class="ck">✓</span></div><div><span class="nz">—</span></div></div>
+          <div class="t-row"><div>6가지 라이트 모드</div><div><span class="ck">✓</span></div><div><span class="nz">—</span></div></div>
         </div>
       </div>
     </section>
 
     <!-- ── 장착 ── -->
-    <section class="block" id="install">
+    <section class="block tint" id="install">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Setup</p>
-          <h2>장착은 3분</h2>
-          <p>공구도, 배선도 필요 없습니다. 받자마자 3분이면 끝.</p>
+        <div class="sec-head" data-rv>
+          <div class="sec-kick"><span class="n">03</span><span class="t">Setup</span></div>
+          <div>
+            <h2>장착은 3분</h2>
+            <p>공구도, 배선도 필요 없습니다. 받자마자 3분이면 끝.</p>
+          </div>
         </div>
         <div class="steps">
-          <div class="step">
-            <img src="mounted-day.jpg" alt="시트포스트에 장착" />
-            <h3><span class="no">1</span>안장 아래에 걸기</h3>
+          <div class="step" data-rv>
+            <div class="step-media"><img src="mounted-day.jpg" alt="시트포스트에 장착" /></div>
+            <span class="step-no">STEP 01</span>
+            <h3>안장 아래에 걸기</h3>
             <p>시트포스트 브래킷을 안장 바로 아래에 대고 실리콘 스트랩으로 조입니다. 렌치 없이 손으로 조이는 방식.</p>
           </div>
-          <div class="step">
-            <img src="remote-hand.jpg" alt="핸들바에 리모컨 장착" />
-            <h3><span class="no">2</span>리모컨은 엄지 아래로</h3>
+          <div class="step" data-rv>
+            <div class="step-media"><img src="remote-hand.jpg" alt="핸들바에 리모컨 장착" /></div>
+            <span class="step-no">STEP 02</span>
+            <h3>리모컨은 엄지 아래로</h3>
             <p>무선 리모컨을 핸들바 왼쪽, 엄지가 닿는 자리에 스트랩으로 고정합니다. 워치 배터리는 이미 들어 있습니다.</p>
           </div>
-          <div class="step">
-            <img src="arrow-road.jpg" alt="화살표 투사 확인" />
-            <h3><span class="no">3</span>버튼을 눌러 확인</h3>
+          <div class="step" data-rv>
+            <div class="step-media"><img src="arrow-road.jpg" alt="화살표 투사 확인" /></div>
+            <span class="step-no">STEP 03</span>
+            <h3>버튼을 눌러 확인</h3>
             <p>전원을 켜고 좌·우 버튼을 눌러 바닥 화살표를 확인하세요. 처음 사용 전에는 USB-C로 완충해 주세요.</p>
           </div>
         </div>
@@ -1082,168 +1529,176 @@
     </section>
 
     <!-- ── 후기 ── -->
-    <section class="block tint" id="reviews">
+    <section class="block" id="reviews">
       <div class="wrap">
-        <div class="rev-head">
+        <div class="sec-head" data-rv>
+          <div class="sec-kick"><span class="n">04</span><span class="t">Reviews</span></div>
           <div>
-            <p class="eyebrow">Real Reviews</p>
-            <h2 style="font-size:22px; font-weight:800; letter-spacing:-0.03em; margin-top:8px;">구매자 포토후기</h2>
-            <p style="font-size:13px; color:var(--sub); margin-top:6px;">실제로 구매하신 분들이 올려 주신 사진 후기입니다.</p>
-          </div>
-          <div class="rev-score">
-            <strong>4.8</strong>
-            <span>★★★★★ · 포토후기 8건</span>
+            <h2>구매자 포토후기</h2>
+            <p>실제로 구매하신 분들이 올려 주신 사진 후기입니다.</p>
           </div>
         </div>
 
-        <div class="reviews">
-          <article class="review open">
-            <button type="button" class="rev-toggle" aria-expanded="true">
+        <div class="rev-layout">
+          <div class="rev-score-box" data-rv>
+            <div class="rev-score">4.8</div>
+            <div class="rev-score-meta">
               <span class="stars" aria-hidden="true">★★★★★</span>
-              <span class="rev-title">불 켜보고 놀랐음</span>
-              <span class="rev-name">박*진</span>
-              <span class="rev-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="rev-body">
-              <div class="rev-photos">
-                <img src="rev-buyer-01.jpg" alt="개봉 후 불 켜본 사진" />
-                <img src="rev-buyer-02.jpg" alt="구성품 놓은 사진" />
-              </div>
-              <p>받자마자 거실 바닥에 비춰봤는데 화살표가 생각보다 크고 선명해요. 리모컨도 누르니까 바로 작동. 설명서가 한글이라 설치도 금방 했습니다.</p>
-              <div class="rev-meta">2026.11.28 · 기본 단품 1세트 · 구매 인증</div>
+              <span>포토후기 8건 · 구매 인증</span>
             </div>
-          </article>
+          </div>
 
-          <article class="review">
-            <button type="button" class="rev-toggle" aria-expanded="false">
-              <span class="stars" aria-hidden="true">★★★★★</span>
-              <span class="rev-title">출퇴근길에 뒤차가 확실히 비켜줌</span>
-              <span class="rev-name">자전거밤길**</span>
-              <span class="rev-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="rev-body">
-              <div class="rev-photos one">
-                <img src="rev-buyer-05.jpg" alt="야간 자전거 후미등 사진" />
+          <div class="reviews">
+            <article class="review open">
+              <button type="button" class="rev-toggle" aria-expanded="true">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="rev-title">불 켜보고 놀랐음</span>
+                <span class="rev-name">박*진</span>
+                <span class="rev-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="rev-body">
+                <div class="rev-photos">
+                  <img src="rev-buyer-01.jpg" alt="개봉 후 불 켜본 사진" />
+                  <img src="rev-buyer-02.jpg" alt="구성품 놓은 사진" />
+                </div>
+                <p>받자마자 거실 바닥에 비춰봤는데 화살표가 생각보다 크고 선명해요. 리모컨도 누르니까 바로 작동. 설명서가 한글이라 설치도 금방 했습니다.</p>
+                <div class="rev-meta">2026.11.28 · 기본 단품 1세트 · 구매 인증</div>
               </div>
-              <p>국도라 어두운데 이거 켜면 바닥에 화살표가 생겨서 뒤에서 오는 차가 미리 속도를 줄여요. 손 들고 신호할 때보다 훨씬 편함. 배터리는 사흘에 한 번 충전하는 정도입니다.</p>
-              <div class="rev-meta">2026.11.30 · 기본 단품 1세트 · 구매 인증</div>
-            </div>
-          </article>
+            </article>
 
-          <article class="review">
-            <button type="button" class="rev-toggle" aria-expanded="false">
-              <span class="stars" aria-hidden="true">★★★★☆</span>
-              <span class="rev-title">리모컨이 건전지식인 건 아쉬움</span>
-              <span class="rev-name">이*훈</span>
-              <span class="rev-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="rev-body">
-              <div class="rev-photos">
-                <img src="rev-buyer-07.jpg" alt="구성품 전체 사진" />
-                <img src="rev-buyer-03.jpg" alt="박스 구성품 사진" />
+            <article class="review">
+              <button type="button" class="rev-toggle" aria-expanded="false">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="rev-title">출퇴근길에 뒤차가 확실히 비켜줌</span>
+                <span class="rev-name">자전거밤길**</span>
+                <span class="rev-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="rev-body">
+                <div class="rev-photos one">
+                  <img src="rev-buyer-05.jpg" alt="야간 자전거 후미등 사진" />
+                </div>
+                <p>국도라 어두운데 이거 켜면 바닥에 화살표가 생겨서 뒤에서 오는 차가 미리 속도를 줄여요. 손 들고 신호할 때보다 훨씬 편함. 배터리는 사흘에 한 번 충전하는 정도입니다.</p>
+                <div class="rev-meta">2026.11.30 · 기본 단품 1세트 · 구매 인증</div>
               </div>
-              <p>본체, 리모컨, 케이블, 설명서 다 들어 있어요. 리모컨은 충전식이 아니라 CR2032 건전지(포함)라 나중에 따로 사야 하는 게 좀 아쉽습니다. 설치는 브래킷 끼우고 스트랩 조이면 끝.</p>
-              <div class="rev-meta">2026.12.01 · 기본 단품 1세트 · 구매 인증</div>
-            </div>
-          </article>
+            </article>
 
-          <article class="review">
-            <button type="button" class="rev-toggle" aria-expanded="false">
-              <span class="stars" aria-hidden="true">★★★★★</span>
-              <span class="rev-title">MTB에 달았습니다</span>
-              <span class="rev-name">김*우</span>
-              <span class="rev-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="rev-body">
-              <div class="rev-photos one">
-                <img src="rev-buyer-08.jpg" alt="MTB 장착 후 야간 사진" />
+            <article class="review">
+              <button type="button" class="rev-toggle" aria-expanded="false">
+                <span class="stars" aria-hidden="true">★★★★☆</span>
+                <span class="rev-title">리모컨이 건전지식인 건 아쉬움</span>
+                <span class="rev-name">이*훈</span>
+                <span class="rev-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="rev-body">
+                <div class="rev-photos">
+                  <img src="rev-buyer-07.jpg" alt="구성품 전체 사진" />
+                  <img src="rev-buyer-03.jpg" alt="박스 구성품 사진" />
+                </div>
+                <p>본체, 리모컨, 케이블, 설명서 다 들어 있어요. 리모컨은 충전식이 아니라 CR2032 건전지(포함)라 나중에 따로 사야 하는 게 좀 아쉽습니다. 설치는 브래킷 끼우고 스트랩 조이면 끝.</p>
+                <div class="rev-meta">2026.12.01 · 기본 단품 1세트 · 구매 인증</div>
               </div>
-              <p>시트포스트가 두꺼워서 브래킷 위치 잡는 데만 조금 걸렸고 나머지는 쉬웠어요. 밤에 집 앞에서 테스트해봤는데 화살표 잘 보입니다.</p>
-              <div class="rev-meta">2026.12.01 · 기본 단품 1세트 · 구매 인증</div>
-            </div>
-          </article>
+            </article>
 
-          <article class="review">
-            <button type="button" class="rev-toggle" aria-expanded="false">
-              <span class="stars" aria-hidden="true">★★★★★</span>
-              <span class="rev-title">화살표 밝기 실화임</span>
-              <span class="rev-name">최*영</span>
-              <span class="rev-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="rev-body">
-              <div class="rev-photos one">
-                <img src="rev-buyer-06.jpg" alt="거실 바닥에 비춘 사진" />
+            <article class="review">
+              <button type="button" class="rev-toggle" aria-expanded="false">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="rev-title">MTB에 달았습니다</span>
+                <span class="rev-name">김*우</span>
+                <span class="rev-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="rev-body">
+                <div class="rev-photos one">
+                  <img src="rev-buyer-08.jpg" alt="MTB 장착 후 야간 사진" />
+                </div>
+                <p>시트포스트가 두꺼워서 브래킷 위치 잡는 데만 조금 걸렸고 나머지는 쉬웠어요. 밤에 집 앞에서 테스트해봤는데 화살표 잘 보입니다.</p>
+                <div class="rev-meta">2026.12.01 · 기본 단품 1세트 · 구매 인증</div>
               </div>
-              <p>거실 타일에 비춰봤는데 이 정도. 어두운 데서 보면 더 선명해요. 대낮에는 잘 안 보이니까 밤에 쓰는 용도로 생각하시면 됩니다.</p>
-              <div class="rev-meta">2026.12.02 · 기본 단품 1세트 · 구매 인증</div>
-            </div>
-          </article>
+            </article>
 
-          <article class="review">
-            <button type="button" class="rev-toggle" aria-expanded="false">
-              <span class="stars" aria-hidden="true">★★★★☆</span>
-              <span class="rev-title">소리가 커서 놀랄 수 있음</span>
-              <span class="rev-name">정*아</span>
-              <span class="rev-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="rev-body">
-              <div class="rev-photos one">
-                <img src="rev-buyer-09.jpg" alt="핸들바 장착 사진" />
+            <article class="review">
+              <button type="button" class="rev-toggle" aria-expanded="false">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="rev-title">화살표 밝기 실화임</span>
+                <span class="rev-name">최*영</span>
+                <span class="rev-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="rev-body">
+                <div class="rev-photos one">
+                  <img src="rev-buyer-06.jpg" alt="거실 바닥에 비춘 사진" />
+                </div>
+                <p>거실 타일에 비춰봤는데 이 정도. 어두운 데서 보면 더 선명해요. 대낮에는 잘 안 보이니까 밤에 쓰는 용도로 생각하시면 됩니다.</p>
+                <div class="rev-meta">2026.12.02 · 기본 단품 1세트 · 구매 인증</div>
               </div>
-              <p>핸들바에 폰 거치대랑 같이 달았는데 자리 잘 잡혔어요. 다만 깜빡이 켤 때 삐- 소리가 꽤 커서 밤에 조용한 길에서는 좀 놀랍니다. 뒤에 오는 자전거가 알아채긴 확실해요.</p>
-              <div class="rev-meta">2026.12.03 · 기본 단품 1세트 · 구매 인증</div>
-            </div>
-          </article>
+            </article>
 
-          <article class="review">
-            <button type="button" class="rev-toggle" aria-expanded="false">
-              <span class="stars" aria-hidden="true">★★★★★</span>
-              <span class="rev-title">두 대 사서 하나는 동생 자전거에</span>
-              <span class="rev-name">한*석</span>
-              <span class="rev-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="rev-body">
-              <div class="rev-photos">
-                <img src="rev-buyer-10.jpg" alt="듀오 구성품 사진" />
-                <img src="rev-buyer-11.jpg" alt="제품 박스 사진" />
+            <article class="review">
+              <button type="button" class="rev-toggle" aria-expanded="false">
+                <span class="stars" aria-hidden="true">★★★★☆</span>
+                <span class="rev-title">소리가 커서 놀랄 수 있음</span>
+                <span class="rev-name">정*아</span>
+                <span class="rev-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="rev-body">
+                <div class="rev-photos one">
+                  <img src="rev-buyer-09.jpg" alt="핸들바 장착 사진" />
+                </div>
+                <p>핸들바에 폰 거치대랑 같이 달았는데 자리 잘 잡혔어요. 다만 깜빡이 켤 때 삐- 소리가 꽤 커서 밤에 조용한 길에서는 좀 놀랍니다. 뒤에 오는 자전거가 알아채긴 확실해요.</p>
+                <div class="rev-meta">2026.12.03 · 기본 단품 1세트 · 구매 인증</div>
               </div>
-              <p>듀오로 사서 제 자전거랑 동생 자전거에 하나씩 달았어요. 포장 꼼꼼하고 구성품도 빠짐없이 왔습니다. 이 가격이면 만족.</p>
-              <div class="rev-meta">2026.12.04 · 1+1 듀오 세트 · 구매 인증</div>
-            </div>
-          </article>
+            </article>
 
-          <article class="review">
-            <button type="button" class="rev-toggle" aria-expanded="false">
-              <span class="stars" aria-hidden="true">★★★★★</span>
-              <span class="rev-title">박스가 살짝 눌려 왔는데 제품은 이상 없음</span>
-              <span class="rev-name">김*진</span>
-              <span class="rev-caret" aria-hidden="true">▾</span>
-            </button>
-            <div class="rev-body">
-              <div class="rev-photos one">
-                <img src="rev-buyer-04.jpg" alt="제품 박스 사진" />
+            <article class="review">
+              <button type="button" class="rev-toggle" aria-expanded="false">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="rev-title">두 대 사서 하나는 동생 자전거에</span>
+                <span class="rev-name">한*석</span>
+                <span class="rev-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="rev-body">
+                <div class="rev-photos">
+                  <img src="rev-buyer-10.jpg" alt="듀오 구성품 사진" />
+                  <img src="rev-buyer-11.jpg" alt="제품 박스 사진" />
+                </div>
+                <p>듀오로 사서 제 자전거랑 동생 자전거에 하나씩 달았어요. 포장 꼼꼼하고 구성품도 빠짐없이 왔습니다. 이 가격이면 만족.</p>
+                <div class="rev-meta">2026.12.04 · 1+1 듀오 세트 · 구매 인증</div>
               </div>
-              <p>택배 받을 때 박스 모서리가 좀 찌그러져 있었는데 안에 완충재가 있어서 제품은 멀쩡했어요. 비 오는 날 잠깐 맞았는데 아직 잘 켜집니다.</p>
-              <div class="rev-meta">2026.12.04 · 기본 단품 1세트 · 구매 인증</div>
-            </div>
-          </article>
+            </article>
+
+            <article class="review">
+              <button type="button" class="rev-toggle" aria-expanded="false">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="rev-title">박스가 살짝 눌려 왔는데 제품은 이상 없음</span>
+                <span class="rev-name">김*진</span>
+                <span class="rev-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="rev-body">
+                <div class="rev-photos one">
+                  <img src="rev-buyer-04.jpg" alt="제품 박스 사진" />
+                </div>
+                <p>택배 받을 때 박스 모서리가 좀 찌그러져 있었는데 안에 완충재가 있어서 제품은 멀쩡했어요. 비 오는 날 잠깐 맞았는데 아직 잘 켜집니다.</p>
+                <div class="rev-meta">2026.12.04 · 기본 단품 1세트 · 구매 인증</div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ── 주문서 ── -->
-    <section class="block" id="checkout-section">
+    <section class="block tint" id="checkout-section">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">Order</p>
-          <h2>주문서 작성</h2>
-          <p>배송 정보를 입력하고 결제하기를 누르면 입금 계좌와 주문확인서가 바로 표시됩니다.</p>
+        <div class="sec-head" data-rv>
+          <div class="sec-kick"><span class="n">05</span><span class="t">Order</span></div>
+          <div>
+            <h2>주문서 작성</h2>
+            <p>배송 정보를 입력하고 결제하기를 누르면 입금 계좌와 주문확인서가 바로 표시됩니다.</p>
+          </div>
         </div>
 
         <form id="orderForm" class="checkout">
           <div>
             <div class="card">
-              <div class="card-title"><span class="step-no">1</span>배송지 정보</div>
+              <div class="card-title"><span class="no">01</span>배송지 정보</div>
               <div class="field">
                 <label for="oName">수령인 이름 *</label>
                 <input type="text" id="oName" placeholder="홍길동" required />
@@ -1254,7 +1709,7 @@
               </div>
               <div class="field">
                 <label for="oZip">우편번호 *</label>
-                <input type="text" id="oZip" placeholder="우편번호 (예: 06236)" required />
+                <input type="text" id="oZip" placeholder="우편번호 (예: 52300)" required />
               </div>
               <div class="field">
                 <label for="oAddr1">기본 주소 *</label>
@@ -1284,7 +1739,7 @@
             </div>
 
             <div class="card">
-              <div class="card-title"><span class="step-no">2</span>결제 방식</div>
+              <div class="card-title"><span class="no">02</span>결제 방식</div>
               <div class="pay-box">
                 <div>
                   <strong>무통장입금 (계좌이체)</strong>
@@ -1303,7 +1758,7 @@
           </div>
 
           <aside class="sum-card">
-            <h3>주문 내역</h3>
+            <h3>Order Summary</h3>
             <div class="sum-prod">
               <strong id="sumProdName">TurnBeam™ 자전거 레이저 방향지시등</strong>
               <div class="opt-text" id="sumOptionText">기본 단품 1세트 × 1</div>
@@ -1320,14 +1775,14 @@
             <div class="sum-lines">
               <div class="row"><span>상품 금액</span><b id="subTotalText">39,900원</b></div>
               <div class="row"><span>정가 대비 절약</span><b id="saveText">16,000원</b></div>
-              <div class="row" id="discountRow" style="display:none; color:var(--accent);">
-                <span id="discountLabel">쿠폰 할인</span><b id="discountAmount" style="color:var(--accent);">-0원</b>
+              <div class="row" id="discountRow" style="display:none; color:var(--amber-2);">
+                <span id="discountLabel">쿠폰 할인</span><b id="discountAmount" style="color:var(--amber-2);">-0원</b>
               </div>
               <div class="row"><span>배송비</span><b>0원 (무료배송)</b></div>
               <div class="row total"><span>최종 입금금액</span><span id="finalTotalText">39,900원</span></div>
             </div>
 
-            <button type="submit" class="btn btn-black">결제하기 (주문 완료)</button>
+            <button type="submit" class="btn">결제하기 · 주문 완료</button>
             <p class="sum-note">주문 완료 시 국민은행 입금 계좌와 주문확인서가 표시됩니다.<br />입금 후 <strong>@turnbeamkr</strong> DM 주시면 배송 상황을 안내해 드립니다.</p>
           </aside>
         </form>
@@ -1335,35 +1790,37 @@
     </section>
 
     <!-- ── FAQ ── -->
-    <section class="block tint" id="faq">
+    <section class="block" id="faq">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow">FAQ</p>
-          <h2>자주 묻는 질문</h2>
+        <div class="sec-head" data-rv>
+          <div class="sec-kick"><span class="n">06</span><span class="t">FAQ</span></div>
+          <div>
+            <h2>자주 묻는 질문</h2>
+          </div>
         </div>
-        <div class="faq">
+        <div class="faq" data-rv>
           <div class="faq-item">
-            <button type="button" class="faq-q">낮에도 화살표가 보이나요? <span class="pm" aria-hidden="true">+</span></button>
+            <button type="button" class="faq-q"><span class="qn">01</span><span>낮에도 화살표가 보이나요?</span><span class="pm" aria-hidden="true">+</span></button>
             <div class="faq-a">화살표 투사는 해 질 무렵·밤·터널·어두운 새벽에 가장 선명합니다. 대낮 정면 햇빛 아래에서는 옅어지지만, 앰버 방향지시등과 레드 후미등은 계속 깜빡여 신호 기능은 그대로 유지됩니다.</div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">충전은 얼마나 자주 해야 하나요? <span class="pm" aria-hidden="true">+</span></button>
+            <button type="button" class="faq-q"><span class="qn">02</span><span>충전은 얼마나 자주 해야 하나요?</span><span class="pm" aria-hidden="true">+</span></button>
             <div class="faq-a">1200mAh 배터리로 최대 16시간 사용할 수 있습니다. 매일 1시간씩 쓴다면 일주일 이상 충전 없이 사용 가능하며, USB-C 케이블로 스마트폰 충전기에서 충전합니다. 리모컨은 워치 배터리(CR2032)로 동작하며 교체형입니다.</div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">비 오는 날에도 써도 되나요? <span class="pm" aria-hidden="true">+</span></button>
+            <button type="button" class="faq-q"><span class="qn">03</span><span>비 오는 날에도 써도 되나요?</span><span class="pm" aria-hidden="true">+</span></button>
             <div class="faq-a">IPX5 생활방수 등급으로 가벼운 비와 물튀김은 문제없습니다. 다만 물에 담그거나 고압 세척기를 직접 대는 것은 피해 주세요.</div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">제 자전거에 장착할 수 있나요? <span class="pm" aria-hidden="true">+</span></button>
+            <button type="button" class="faq-q"><span class="qn">04</span><span>제 자전거에 장착할 수 있나요?</span><span class="pm" aria-hidden="true">+</span></button>
             <div class="faq-a">안장 아래 시트포스트에 장착하는 방식으로, 일반적인 22~32mm 시트포스트에 맞습니다. 실리콘 스트랩으로 조이기 때문에 공구가 필요 없고, 탈부착도 간단해 자전거를 바꿔도 그대로 옮겨 쓸 수 있습니다.</div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">배송은 얼마나 걸리나요? <span class="pm" aria-hidden="true">+</span></button>
+            <button type="button" class="faq-q"><span class="qn">05</span><span>배송은 얼마나 걸리나요?</span><span class="pm" aria-hidden="true">+</span></button>
             <div class="faq-a">해외 직구 상품이라 입금 확인 즉시 해외로 직발송되며, 영업일 기준 평균 5~9일 정도 걸립니다. 통관·현지 택배 사정에 따라 1~3일 더 걸릴 수 있습니다. 개인통관고유부호를 모르시면 비워 두셔도 되고, 출고 전에 연락드려 확인해 드립니다.</div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">파손되거나 안 될 때는요? <span class="pm" aria-hidden="true">+</span></button>
+            <button type="button" class="faq-q"><span class="qn">06</span><span>파손되거나 안 될 때는요?</span><span class="pm" aria-hidden="true">+</span></button>
             <div class="faq-a">수령 후 7일 이내에 제품 사진을 @turnbeamkr DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다. 해외 발주 전에는 전액 취소도 가능합니다.</div>
           </div>
         </div>
@@ -1373,12 +1830,19 @@
 
   <footer>
     <div class="wrap">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false"><circle cx="16" cy="16" r="16" fill="#ffffff"></circle><path d="M9.5 10.5L15.5 16.5L9.5 22.5" fill="none" stroke="#e8a33f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M16.5 10.5L22.5 16.5L16.5 22.5" fill="none" stroke="#0d0d0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </span>
+        <span>TURNBEAM</span>
+        <small>© 2026</small>
+      </div>
       <div class="foot-top">
         <button type="button" data-policy="terms">이용약관</button>
         <button type="button" data-policy="privacy">개인정보처리방침</button>
         <button type="button" data-policy="refund">교환 · 환불 안내</button>
       </div>
-      <p>© 2026 TurnBeam™ (턴빔) 공식 한국 스토어 · 운영: TurnBeam 고객센터 (@turnbeamkr)</p>
+      <p>TurnBeam™ (턴빔) 공식 한국 스토어 · 운영: TurnBeam 고객센터 (@turnbeamkr)</p>
       <p>본 사이트는 턴빔의 공식 판매 페이지입니다. 상품 사진은 실제 제품과 다를 수 있습니다.</p>
     </div>
   </footer>
@@ -1388,7 +1852,7 @@
     <div class="modal-box" style="max-width:460px;">
       <h3 id="policyTitle">이용약관</h3>
       <div class="policy-body" id="policyBody"></div>
-      <button type="button" id="closePolicyBtn" class="btn btn-black" style="margin-top:18px;">확인</button>
+      <button type="button" id="closePolicyBtn" class="btn btn-black" style="margin-top:20px;">확인</button>
     </div>
   </div>
 
@@ -1430,7 +1894,7 @@
         주문이 완료되었습니다!<br />
         배송 상황은 <strong>인스타그램 @turnbeamkr DM</strong>으로 안내해 드립니다.
       </div>
-      <button type="button" class="btn btn-black" id="closeModalBtn" style="margin-top:14px;">확인</button>
+      <button type="button" class="btn btn-black" id="closeModalBtn" style="margin-top:16px;">확인</button>
     </div>
   </div>
 
@@ -1572,7 +2036,7 @@
       const S = 2;
       const W = 760;
       const PAD = 46;
-      const INK = '#111827', INK2 = '#374151', MUTED = '#9ca3af', ACCENT = '#b45309', LINE = '#e5e7eb';
+      const INK = '#0d0d0c', INK2 = '#2b2b28', MUTED = '#9a9a92', ACCENT = '#b45309', LINE = '#e3e3dd';
       const FONT = '"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
       const tmp = document.createElement('canvas');
       tmp.width = W * S;
@@ -1611,21 +2075,21 @@
 
       // 헤더 밴드
       const BAND = 104;
-      ctx.fillStyle = '#111111';
+      ctx.fillStyle = '#0b0b0a';
       ctx.fillRect(0, 0, W, BAND);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = '#ffffff';
       setFont(800, 27);
       ctx.fillText('TURNBEAM™', PAD, 52);
-      ctx.fillStyle = '#d1d5db';
+      ctx.fillStyle = '#a8a8a0';
       setFont(500, 13);
       ctx.fillText('@turnbeamkr · 공식 한국 스토어', PAD, 77);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#ffffff';
       setFont(700, 16);
       ctx.fillText('주문확인서', W - PAD, 48);
-      ctx.fillStyle = '#9ca3af';
+      ctx.fillStyle = '#9a9a92';
       setFont(500, 10.5);
       ctx.fillText('ORDER RECEIPT', W - PAD, 68);
 
@@ -1732,12 +2196,12 @@
       const tw = ctx.measureText(label).width;
       ctx.textAlign = 'right';
       const bx = W - PAD - tw - 20;
-      ctx.fillStyle = '#fff7ed';
+      ctx.fillStyle = '#faf3e8';
       if (ctx.roundRect) {
         ctx.beginPath();
-        ctx.roundRect(bx, yy - 15, tw + 20, 22, 6);
+        ctx.roundRect(bx, yy - 15, tw + 20, 22, 3);
         ctx.fill();
-        ctx.strokeStyle = '#fed7aa';
+        ctx.strokeStyle = '#f2ddbe';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -1874,14 +2338,14 @@
         state.coupon = null;
         const msgEl = document.getElementById('couponMsg');
         if (msgEl) {
-          msgEl.style.color = '#dc2626';
+          msgEl.style.color = 'var(--err)';
           msgEl.textContent = '주문 금액이 25,000원 미만이라 쿠폰이 해제되었습니다.';
         }
       }
       document.getElementById('pkgSelLabel').textContent = pack.label;
       document.getElementById('offBadge').textContent = pack.off;
       document.getElementById('priceMain').textContent = won(pack.price);
-      document.getElementById('priceOld').textContent = won(pack.list);
+      document.getElementById('priceOld').textContent = `정가 ${won(pack.list)}`;
       document.getElementById('qtyVal').textContent = state.qty;
       const sub = pack.price * state.qty;
       document.getElementById('heroTotal').textContent = won(sub);
@@ -1890,13 +2354,19 @@
     }
 
     // ── 갤러리 썸네일
+    const stageIdx = document.getElementById('stageIdx');
+    const galCap = document.getElementById('galCap');
     document.querySelectorAll('.thumb').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('active'));
+        const all = document.querySelectorAll('.thumb');
+        all.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const thumbImg = btn.querySelector('img');
         const stage = document.getElementById('mainImg');
-        if (stage && thumbImg) stage.src = thumbImg.dataset ? thumbImg.getAttribute('src') : thumbImg.src;
+        if (stage && thumbImg) stage.src = thumbImg.getAttribute('src');
+        const i = Array.prototype.indexOf.call(all, btn) + 1;
+        if (stageIdx) stageIdx.textContent = `${pad2(i)} / ${pad2(all.length)}`;
+        if (galCap) galCap.textContent = btn.getAttribute('data-cap') || '';
       });
     });
 
@@ -1934,16 +2404,16 @@
       if (coupon) {
         if (sub < COUPON_MIN) {
           state.coupon = null;
-          msg.style.color = '#dc2626';
+          msg.style.color = 'var(--err)';
           msg.textContent = `쿠폰은 25,000원 이상 구매 시 사용할 수 있어요. (지금 주문 금액 ${won(sub)})`;
         } else {
           state.coupon = coupon;
-          msg.style.color = '#15803d';
+          msg.style.color = 'var(--ok)';
           msg.textContent = `쿠폰이 적용되었습니다. (-${won(coupon.amount)} 할인)`;
         }
       } else {
         state.coupon = null;
-        msg.style.color = '#dc2626';
+        msg.style.color = 'var(--err)';
         msg.textContent = '유효한 쿠폰 코드가 아닙니다. (지정 코드 전용)';
       }
       renderAll();
@@ -2158,6 +2628,24 @@
 
     // 최초 화면 그리기
     renderAll();
+
+    // 스크롤 등장 (JS가 있을 때만 — 없으면 처음부터 보입니다)
+    (function revealOnScroll() {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) return;
+      const els = Array.prototype.slice.call(document.querySelectorAll('[data-rv]'));
+      if (!els.length) return;
+      els.forEach((el) => el.classList.add('reveal'));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+      els.forEach((el) => io.observe(el));
+    })();
 
     // 영수증 미리보기(검수용): 주소 끝에 ?preview=receipt 를 붙이면 샘플 주문으로 주문확인서만 그립니다.
     // 실제 주문 접수(구글 폼 전송)는 하지 않습니다.
