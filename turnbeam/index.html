@@ -165,47 +165,56 @@
       box-shadow: 0 28px 60px -42px rgba(13, 13, 12, 0.7);
     }
     .stage img { width: 100%; height: 100%; object-fit: cover; }
-    .stage-idx {
+    .gal-src { display: none; }
+    .g-nav {
       position: absolute;
-      top: 12px; left: 12px;
+      bottom: 12px;
       z-index: 2;
-      font-family: var(--f-mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.82);
+      display: grid;
+      place-items: center;
+      width: 36px; height: 36px;
+      padding: 0 0 2px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-radius: 2px;
-      padding: 4px 8px;
-      font-variant-numeric: tabular-nums;
-    }
-    .gal-cap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      font-family: var(--f-cond);
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 10px; }
-    .thumb {
-      padding: 0;
-      border: 1px solid transparent;
-      border-radius: 2px;
-      background: var(--paper-3);
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1;
       cursor: pointer;
-      opacity: 0.5;
-      transition: opacity 0.18s, border-color 0.18s;
+      box-shadow: 0 2px 12px rgba(13, 13, 12, 0.12);
+      opacity: 0.55;
+      transition: opacity 0.18s ease, background 0.18s ease;
     }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .thumb:hover { opacity: 0.82; }
-    .thumb.active { opacity: 1; border-color: var(--ink); }
+    .g-nav:hover, .g-nav:focus-visible { background: #fff; opacity: 1; }
+    .g-nav.prev { left: 12px; }
+    .g-nav.next { right: 12px; }
+    .stage:hover .g-nav, .stage:focus-within .g-nav { opacity: 1; }
+    @media (max-width: 899px) {
+      /* 모바일은 그림 속 라벨을 가리지 않도록 스와이프·도트로만 이동 */
+      .g-nav { display: none; }
+    }
+    .dots { display: flex; justify-content: center; align-items: center; gap: 2px; margin-top: 8px; }
+    .dot {
+      display: grid;
+      place-items: center;
+      width: 22px; height: 22px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .dot::before {
+      content: "";
+      display: block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #d9d9d2;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .dot:hover::before { background: var(--line-2); }
+    .dot.active::before { background: var(--ink); transform: scale(1.15); }
 
     .eyebrow {
       font-family: var(--f-cond);
@@ -269,6 +278,19 @@
       font-variant-numeric: tabular-nums;
     }
     .price-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+
+    /* 모바일 첫 화면: 공지 + 헤더 + 사진 + 도트 + 상품명 + 별점 + 가격까지 한 화면에 */
+    @media (max-width: 899px) {
+      .hero { padding: 10px 0 34px; }
+      .hero-grid { gap: 18px; }
+      .hero-h1 { margin-top: 8px; font-size: 29px; line-height: 1.15; }
+      .hero-sub { margin-top: 9px; font-size: 12.5px; line-height: 1.7; }
+      .rating { margin-top: 11px; font-size: 11.5px; }
+      .price { margin-top: 14px; padding-top: 12px; }
+      .price-old { margin-top: 3px; }
+      .price-note { display: none; }
+      .dots { margin-top: 9px; }
+    }
 
     .opt-head {
       margin: clamp(24px, 3vw, 30px) 0 9px;
@@ -742,9 +764,8 @@
     .rev-body { display: none; padding: 2px 2px 20px; }
     .review.open .rev-body { display: block; }
     .rev-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; max-width: 340px; }
-    .rev-photos.one { grid-template-columns: 1fr; }
+    .rev-photos.one { grid-template-columns: 1fr; max-width: 230px; }
     .rev-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; background: var(--paper-3); }
-    .rev-photos.one img { aspect-ratio: 16 / 10; }
     .rev-body p { font-size: 12.5px; line-height: 1.8; color: var(--ink-2); max-width: 62ch; }
     .rev-meta { margin-top: 10px; font-size: 10.5px; color: var(--muted); letter-spacing: 0.01em; }
 
@@ -1258,31 +1279,29 @@
       <div class="wrap">
         <div class="hero-grid">
           <div class="gallery-col">
-            <div class="stage">
-              <span class="stage-idx" id="stageIdx">01 / 06</span>
-              <img id="mainImg" src="hero.jpg" alt="TurnBeam 턴빔 자전거 레이저 방향지시등" />
+            <div class="stage" id="stage">
+              <img id="mainImg" src="hero_info.jpg" alt="턴빔 작동 원리 인포그래픽" />
+              <button type="button" class="g-nav prev" id="galPrev" aria-label="이전 사진">‹</button>
+              <button type="button" class="g-nav next" id="galNext" aria-label="다음 사진">›</button>
             </div>
-            <p class="gal-cap" id="galCap">PRODUCT — 전체</p>
-            <div class="thumbs" id="thumbs">
-              <button type="button" class="thumb active" data-img="hero.jpg" data-cap="PRODUCT — 전체" aria-label="제품 전체"><img src="hero.jpg" alt="제품 전체" /></button>
-              <button type="button" class="thumb" data-img="arrow-road.jpg" data-cap="PROJECTION — 바닥 화살표" aria-label="바닥 화살표 투사"><img src="arrow-road.jpg" alt="바닥 화살표 투사" /></button>
-              <button type="button" class="thumb" data-img="rider-night.jpg" data-cap="NIGHT — 야간 주행" aria-label="야간 주행"><img src="rider-night.jpg" alt="야간 주행" /></button>
-              <button type="button" class="thumb" data-img="remote-hand.jpg" data-cap="REMOTE — 핸들바 리모컨" aria-label="핸들바 리모컨"><img src="remote-hand.jpg" alt="핸들바 리모컨" /></button>
-              <button type="button" class="thumb" data-img="mounted-day.jpg" data-cap="SETUP — 안장 장착" aria-label="안장 장착"><img src="mounted-day.jpg" alt="안장 장착" /></button>
-              <button type="button" class="thumb" data-img="detail-closeup.jpg" data-cap="DETAIL — 마감과 하우징" aria-label="제품 디테일"><img src="detail-closeup.jpg" alt="제품 디테일" /></button>
+            <div class="gal-src" hidden aria-hidden="true">
+              <img src="hero.jpg" alt="턴빔 레드 후미등 점등" />
+              <img src="arrows-both.jpg" alt="바닥에 투사된 좌우 화살표" />
+              <img src="remote-hand.jpg" alt="핸들바 무선 리모컨" />
+              <img src="rider-night.jpg" alt="야간 주행" />
             </div>
+            <div class="dots" id="galDots" role="tablist" aria-label="제품 사진"></div>
           </div>
 
           <div>
-            <p class="eyebrow">TURNBEAM™ — Turn Signal System</p>
+            <p class="eyebrow">TURNBEAM™ — 자전거 레이저 방향지시등</p>
             <h1 class="hero-h1">리모컨 한 번,<br />도로 위에 <em>화살표</em>.</h1>
             <p class="hero-sub">
-              자전거 레이저 방향지시등, 턴빔. 핸들에서 손을 떼지 않고 좌·우회전을 알리고,
-              신호가 없을 때는 <b>50루멘 레드 후미등</b>으로 계속 켜져 있습니다.
+              핸들에서 손을 떼지 않고 좌·우회전을 알리고, 평소엔 <b>50루멘 레드 후미등</b>으로 켜져 있습니다.
             </p>
             <div class="rating">
               <span class="stars" aria-label="5점 만점에 4.8점">★★★★★</span>
-              <span><b>4.8</b> / 5.0 · 구매 인증 후기 8건</span>
+              <span><b>4.8</b> / 5.0 · 구매 인증 후기 4건</span>
             </div>
 
             <div class="price">
@@ -1544,7 +1563,7 @@
             <div class="rev-score">4.8</div>
             <div class="rev-score-meta">
               <span class="stars" aria-hidden="true">★★★★★</span>
-              <span>포토후기 8건 · 구매 인증</span>
+              <span>포토후기 4건 · 구매 인증</span>
             </div>
           </div>
 
@@ -1558,27 +1577,11 @@
               </button>
               <div class="rev-body">
                 <div class="rev-photos">
-                  <img src="rev-buyer-01.jpg" alt="개봉 후 불 켜본 사진" />
-                  <img src="rev-buyer-02.jpg" alt="구성품 놓은 사진" />
+                  <img src="rev-clean-01.jpg" alt="개봉 후 불 켜본 사진" />
+                  <img src="rev-clean-02.jpg" alt="구성품 놓은 사진" />
                 </div>
                 <p>받자마자 거실 바닥에 비춰봤는데 화살표가 생각보다 크고 선명해요. 리모컨도 누르니까 바로 작동. 설명서가 한글이라 설치도 금방 했습니다.</p>
                 <div class="rev-meta">2026.11.28 · 기본 단품 1세트 · 구매 인증</div>
-              </div>
-            </article>
-
-            <article class="review">
-              <button type="button" class="rev-toggle" aria-expanded="false">
-                <span class="stars" aria-hidden="true">★★★★★</span>
-                <span class="rev-title">출퇴근길에 뒤차가 확실히 비켜줌</span>
-                <span class="rev-name">자전거밤길**</span>
-                <span class="rev-caret" aria-hidden="true">▾</span>
-              </button>
-              <div class="rev-body">
-                <div class="rev-photos one">
-                  <img src="rev-buyer-05.jpg" alt="야간 자전거 후미등 사진" />
-                </div>
-                <p>국도라 어두운데 이거 켜면 바닥에 화살표가 생겨서 뒤에서 오는 차가 미리 속도를 줄여요. 손 들고 신호할 때보다 훨씬 편함. 배터리는 사흘에 한 번 충전하는 정도입니다.</p>
-                <div class="rev-meta">2026.11.30 · 기본 단품 1세트 · 구매 인증</div>
               </div>
             </article>
 
@@ -1590,9 +1593,8 @@
                 <span class="rev-caret" aria-hidden="true">▾</span>
               </button>
               <div class="rev-body">
-                <div class="rev-photos">
-                  <img src="rev-buyer-07.jpg" alt="구성품 전체 사진" />
-                  <img src="rev-buyer-03.jpg" alt="박스 구성품 사진" />
+                <div class="rev-photos one">
+                  <img src="rev-clean-03.jpg" alt="박스 구성품 사진" />
                 </div>
                 <p>본체, 리모컨, 케이블, 설명서 다 들어 있어요. 리모컨은 충전식이 아니라 CR2032 건전지(포함)라 나중에 따로 사야 하는 게 좀 아쉽습니다. 설치는 브래킷 끼우고 스트랩 조이면 끝.</p>
                 <div class="rev-meta">2026.12.01 · 기본 단품 1세트 · 구매 인증</div>
@@ -1602,47 +1604,15 @@
             <article class="review">
               <button type="button" class="rev-toggle" aria-expanded="false">
                 <span class="stars" aria-hidden="true">★★★★★</span>
-                <span class="rev-title">MTB에 달았습니다</span>
-                <span class="rev-name">김*우</span>
-                <span class="rev-caret" aria-hidden="true">▾</span>
-              </button>
-              <div class="rev-body">
-                <div class="rev-photos one">
-                  <img src="rev-buyer-08.jpg" alt="MTB 장착 후 야간 사진" />
-                </div>
-                <p>시트포스트가 두꺼워서 브래킷 위치 잡는 데만 조금 걸렸고 나머지는 쉬웠어요. 밤에 집 앞에서 테스트해봤는데 화살표 잘 보입니다.</p>
-                <div class="rev-meta">2026.12.01 · 기본 단품 1세트 · 구매 인증</div>
-              </div>
-            </article>
-
-            <article class="review">
-              <button type="button" class="rev-toggle" aria-expanded="false">
-                <span class="stars" aria-hidden="true">★★★★★</span>
-                <span class="rev-title">화살표 밝기 실화임</span>
-                <span class="rev-name">최*영</span>
-                <span class="rev-caret" aria-hidden="true">▾</span>
-              </button>
-              <div class="rev-body">
-                <div class="rev-photos one">
-                  <img src="rev-buyer-06.jpg" alt="거실 바닥에 비춘 사진" />
-                </div>
-                <p>거실 타일에 비춰봤는데 이 정도. 어두운 데서 보면 더 선명해요. 대낮에는 잘 안 보이니까 밤에 쓰는 용도로 생각하시면 됩니다.</p>
-                <div class="rev-meta">2026.12.02 · 기본 단품 1세트 · 구매 인증</div>
-              </div>
-            </article>
-
-            <article class="review">
-              <button type="button" class="rev-toggle" aria-expanded="false">
-                <span class="stars" aria-hidden="true">★★★★☆</span>
-                <span class="rev-title">소리가 커서 놀랄 수 있음</span>
+                <span class="rev-title">핸들바에 딱 맞게 달았어요</span>
                 <span class="rev-name">정*아</span>
                 <span class="rev-caret" aria-hidden="true">▾</span>
               </button>
               <div class="rev-body">
                 <div class="rev-photos one">
-                  <img src="rev-buyer-09.jpg" alt="핸들바 장착 사진" />
+                  <img src="rev-clean-04.jpg" alt="핸들바 리모컨 장착 사진" />
                 </div>
-                <p>핸들바에 폰 거치대랑 같이 달았는데 자리 잘 잡혔어요. 다만 깜빡이 켤 때 삐- 소리가 꽤 커서 밤에 조용한 길에서는 좀 놀랍니다. 뒤에 오는 자전거가 알아채긴 확실해요.</p>
+                <p>핸들바에 폰 거치대랑 같이 달았는데 자리 잘 잡혔어요. 깜빡이 켤 때 삐- 소리가 나서 뒤에 오는 사람도 알아채기 쉽습니다.</p>
                 <div class="rev-meta">2026.12.03 · 기본 단품 1세트 · 구매 인증</div>
               </div>
             </article>
@@ -1655,28 +1625,11 @@
                 <span class="rev-caret" aria-hidden="true">▾</span>
               </button>
               <div class="rev-body">
-                <div class="rev-photos">
-                  <img src="rev-buyer-10.jpg" alt="듀오 구성품 사진" />
-                  <img src="rev-buyer-11.jpg" alt="제품 박스 사진" />
+                <div class="rev-photos one">
+                  <img src="rev-clean-05.jpg" alt="포장을 열어 본 사진" />
                 </div>
                 <p>듀오로 사서 제 자전거랑 동생 자전거에 하나씩 달았어요. 포장 꼼꼼하고 구성품도 빠짐없이 왔습니다. 이 가격이면 만족.</p>
                 <div class="rev-meta">2026.12.04 · 1+1 듀오 세트 · 구매 인증</div>
-              </div>
-            </article>
-
-            <article class="review">
-              <button type="button" class="rev-toggle" aria-expanded="false">
-                <span class="stars" aria-hidden="true">★★★★★</span>
-                <span class="rev-title">박스가 살짝 눌려 왔는데 제품은 이상 없음</span>
-                <span class="rev-name">김*진</span>
-                <span class="rev-caret" aria-hidden="true">▾</span>
-              </button>
-              <div class="rev-body">
-                <div class="rev-photos one">
-                  <img src="rev-buyer-04.jpg" alt="제품 박스 사진" />
-                </div>
-                <p>택배 받을 때 박스 모서리가 좀 찌그러져 있었는데 안에 완충재가 있어서 제품은 멀쩡했어요. 비 오는 날 잠깐 맞았는데 아직 잘 켜집니다.</p>
-                <div class="rev-meta">2026.12.04 · 기본 단품 1세트 · 구매 인증</div>
               </div>
             </article>
           </div>
@@ -2413,22 +2366,51 @@
       syncFloatingBar();
     }
 
-    // ── 갤러리 썸네일
-    const stageIdx = document.getElementById('stageIdx');
-    const galCap = document.getElementById('galCap');
-    document.querySelectorAll('.thumb').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const all = document.querySelectorAll('.thumb');
-        all.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const thumbImg = btn.querySelector('img');
-        const stage = document.getElementById('mainImg');
-        if (stage && thumbImg) stage.src = thumbImg.getAttribute('src');
-        const i = Array.prototype.indexOf.call(all, btn) + 1;
-        if (stageIdx) stageIdx.textContent = `${pad2(i)} / ${pad2(all.length)}`;
-        if (galCap) galCap.textContent = btn.getAttribute('data-cap') || '';
-      });
+    // ── 갤러리: 좌우 버튼 + 점 도트 + 스와이프
+    const mainImg = document.getElementById('mainImg');
+    const galDots = document.getElementById('galDots');
+    const GALLERY = [{ src: mainImg.getAttribute('src'), alt: mainImg.alt }].concat(
+      Array.prototype.map.call(document.querySelectorAll('.gal-src img'), (img) => ({ src: img.getAttribute('src'), alt: img.alt }))
+    );
+    let galI = 0;
+    const galDotsEls = GALLERY.map((item, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', `${i + 1} / ${GALLERY.length}`);
+      b.addEventListener('click', () => showSlide(i));
+      galDots.appendChild(b);
+      if (i > 0) { const pre = new Image(); pre.src = item.src; }
+      return b;
     });
+    function showSlide(i) {
+      galI = (i + GALLERY.length) % GALLERY.length;
+      mainImg.src = GALLERY[galI].src;
+      mainImg.alt = GALLERY[galI].alt;
+      galDotsEls.forEach((b, k) => {
+        b.classList.toggle('active', k === galI);
+        b.setAttribute('aria-selected', k === galI ? 'true' : 'false');
+      });
+    }
+    showSlide(0);
+    document.getElementById('galPrev').addEventListener('click', () => showSlide(galI - 1));
+    document.getElementById('galNext').addEventListener('click', () => showSlide(galI + 1));
+    (function swipe() {
+      const el = document.getElementById('stage');
+      let sx = 0, sy = 0, on = false;
+      el.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY; on = true;
+      }, { passive: true });
+      el.addEventListener('touchend', (e) => {
+        if (!on) return;
+        on = false;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) showSlide(galI + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    })();
 
     // ── 세트 구성 선택
     document.querySelectorAll('.opt').forEach((btn) => {
