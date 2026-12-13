@@ -3,1812 +3,1444 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>🚴 TurnBeam 턴빔 — 레이저 방향지시등 · 휠 네온 라이트</title>
+  <title>TurnBeam 턴빔 — 자전거 레이저 방향지시등</title>
+  <meta name="description" content="리모컨 한 번이면 내 뒤 도로에 화살표가 그려집니다. 50루멘 레드 후미등 겸 자전거 레이저 방향지시등 턴빔." />
   <style>
     :root {
-      --amber: #ffb01f;
-      --amber-2: #ff8a00;
-      --red: #ff4038;
-      --amber-soft: rgba(255, 176, 31, 0.12);
-      --amber-line: rgba(255, 176, 31, 0.38);
-      --ink: #f4f6fb;
-      --ink-2: #c8cfdb;
-      --muted: #8d97a8;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-2: rgba(255, 255, 255, 0.16);
-      --bg: #06070a;
-      --bg-2: #0a0c11;
-      --card: #101319;
-      --card-2: #151922;
-      --black: #040507;
-      --white: #ffffff;
+      --bg: #ffffff;
+      --soft: #f7f7f8;
+      --soft-2: #f3f4f6;
+      --line: #e5e7eb;
+      --line-2: #d1d5db;
+      --ink: #111827;
+      --ink-2: #374151;
+      --sub: #6b7280;
+      --muted: #9ca3af;
+      --black: #111111;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --ok: #15803d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(900px 500px at 80% -80px, rgba(255, 138, 0, 0.14), transparent 65%),
-        radial-gradient(700px 420px at 0% 300px, rgba(255, 64, 56, 0.08), transparent 70%),
-        var(--bg);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
+      letter-spacing: -0.01em;
       padding-bottom: env(safe-area-inset-bottom);
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    ::selection { background: var(--amber); color: #120a00; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font-family: inherit; }
+    ::selection { background: #111827; color: #fff; }
 
-    /* ── 상단 혜택 배너 ── */
-    .top-bar {
-      background: linear-gradient(90deg, #1a1206, #221609 45%, #1a1206);
-      border-bottom: 1px solid rgba(255, 176, 31, 0.22);
-      color: #f7e7c6;
-      font-size: 12px;
-      padding: 9px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      text-align: center;
-      line-height: 1.45;
-    }
-    .top-pill {
-      background: rgba(255, 176, 31, 0.16);
-      border: 1px solid rgba(255, 176, 31, 0.45);
-      color: #ffc766;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .coupon-tag {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffd692;
-      border: 1px dashed rgba(255, 203, 112, 0.6);
-      border-radius: 6px;
-      padding: 1px 7px;
-      font-weight: 800;
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    @media (max-width: 480px) { .wrap { padding: 0 16px; } }
+
+    /* ── 상단 공지 바 ── */
+    .notice {
+      background: var(--soft-2);
+      color: var(--ink-2);
       font-size: 11.5px;
-      cursor: pointer;
-      font-family: inherit;
+      letter-spacing: 0.01em;
+      text-align: center;
+      padding: 9px 16px;
+      line-height: 1.4;
     }
-    .top-bar strong { color: #fff; }
+    .notice span { color: var(--muted); padding: 0 6px; }
 
     /* ── 헤더 ── */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(6, 7, 10, 0.88);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
-    .nav-wrap {
-      max-width: 1140px;
+    .nav {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 0 20px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); min-width: 0; }
+    .brand img { width: 30px; height: 30px; border-radius: 50%; flex: none; }
+    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: 0.06em; }
+    .brand-sub { font-size: 10.5px; font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin-left: 2px; }
+    .nav-links { display: none; gap: 26px; }
+    .nav-links a { font-size: 13px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      display: none;
+      background: var(--black);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+    }
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+      .nav-cta { display: inline-block; }
+    }
+    @media (max-width: 859px) {
+      .nav-cta { display: inline-block; padding: 8px 13px; font-size: 12px; border-radius: 7px; }
+    }
+    @media (max-width: 480px) { .brand-sub { display: none; } }
+
+    /* ── 버튼 ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .btn-black { background: var(--black); color: #fff; }
+    .btn-black:hover { background: #000; }
+    .btn-black:active { opacity: 0.88; }
+    .btn-line { background: #fff; color: var(--ink); border: 1px solid var(--line-2); }
+    .btn-line:hover { border-color: var(--ink); }
+
+    main section[id], .hero { scroll-margin-top: 72px; }
+
+    /* ── 히어로 ── */
+    .hero { padding: 32px 0 44px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    @media (min-width: 880px) {
+      .hero { padding: 48px 0 64px; }
+      .hero-grid { grid-template-columns: 1.02fr 1fr; gap: 56px; }
+      .gallery-col { position: sticky; top: 78px; }
+    }
+
+    /* 갤러리 */
+    .stage {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--soft-2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .stage img { width: 100%; height: 100%; object-fit: cover; }
+    .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+    .thumb {
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--soft-2);
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb:hover { opacity: 0.85; }
+    .thumb.active { opacity: 1; border-color: var(--ink); }
+
+    /* 상품 정보 */
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .p-name {
+      font-size: 27px;
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin-top: 10px;
+    }
+    @media (min-width: 880px) { .p-name { font-size: 36px; } }
+    .rating { display: flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 12px; color: var(--sub); }
+    .stars { color: var(--accent); letter-spacing: 1px; font-size: 12px; }
+    .rating b { color: var(--ink); font-weight: 700; }
+
+    .p-desc {
+      margin-top: 16px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--sub);
+    }
+    .p-desc strong { color: var(--ink-2); font-weight: 600; }
+
+    .price {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .price-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .off { font-size: 15px; font-weight: 800; color: var(--accent); }
+    .price-main { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; }
+    .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .price-note { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+
+    .opt-head {
+      margin: 26px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .opt-head em { font-style: normal; font-weight: 500; font-size: 11.5px; color: var(--sub); }
+    .opt-head .sel { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 13px 14px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt:hover { border-color: var(--line-2); }
+    .opt.active { border-color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+    .opt .radio {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--line-2);
+      flex: none;
+      position: relative;
+    }
+    .opt.active .radio { border-color: var(--ink); border-width: 5px; }
+    .opt-main { flex: 1; min-width: 0; }
+    .opt-name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+    .opt-tag { font-size: 9.5px; font-weight: 700; color: #fff; background: var(--ink); border-radius: 3px; padding: 1px 5px; letter-spacing: 0; }
+    .opt-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .opt-price { text-align: right; flex: none; }
+    .opt-price strong { display: block; font-size: 13.5px; font-weight: 800; }
+    .opt-price small { display: block; font-size: 11px; color: var(--muted); text-decoration: line-through; margin-top: 1px; }
+
+    .qty-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-    .brand-box { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
-    .brand-logo-wrap {
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1px solid rgba(255, 176, 31, 0.35);
-      box-shadow: 0 0 18px rgba(255, 138, 0, 0.25);
-      flex: none;
-      background: #000;
-    }
-    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-size: 15px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.15; display: block; }
-    .brand-title span { color: var(--amber); }
-    .brand-sub { font-size: 10.5px; color: var(--muted); display: block; letter-spacing: 0.04em; }
-    .nav-links { display: none; gap: 22px; align-items: center; }
-    .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 13px; font-weight: 600; }
-    .nav-links a:hover { color: var(--amber); }
-    .nav-cta {
-      background: linear-gradient(135deg, var(--amber), var(--amber-2));
-      color: #1a0f00;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 12.5px;
-      font-weight: 900;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    @media (min-width: 900px) { .nav-links { display: flex; } }
-
-    /* ── 공통 ── */
-    .container { max-width: 1100px; margin: 0 auto; padding: 34px 16px; }
-    .product-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: start; }
-    @media (min-width: 880px) { .product-grid { grid-template-columns: 1.02fr 1fr; gap: 40px; } }
-
-    /* ── 갤러리 ── */
-    .visual-card {
-      background: linear-gradient(180deg, #10131a, #0b0d12);
+      margin-top: 8px;
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 10px;
+      padding: 11px 14px;
     }
-    .visual-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .badge-neon {
-      background: rgba(255, 176, 31, 0.12);
-      color: #ffc85e;
-      border: 1px solid var(--amber-line);
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
+    .qty-row span { font-size: 12.5px; font-weight: 600; }
+    .qty { display: flex; align-items: center; gap: 2px; }
+    .qty button {
+      width: 30px; height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
     }
-    .badge-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--ink-2);
-      border: 1px solid var(--line-2);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .img-stage {
-      position: relative;
-      background: #05060a;
-      border-radius: 16px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
+    .qty button:active { background: var(--soft-2); }
+    .qty strong { min-width: 32px; text-align: center; font-size: 13px; font-weight: 700; }
+
+    .total-line {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 20px 0 10px;
+      font-size: 12.5px;
+      color: var(--sub);
     }
-    .img-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .img-stage::after {
+    .total-line strong { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+
+    .p-notes {
+      list-style: none;
+      margin-top: 14px;
+      display: grid;
+      gap: 5px;
+    }
+    .p-notes li { font-size: 11.5px; color: var(--sub); padding-left: 12px; position: relative; }
+    .p-notes li::before {
       content: "";
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.45));
-      pointer-events: none;
-    }
-    .thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 10px; }
-    #wheelThumbs { grid-template-columns: repeat(4, 1fr); }
-    .thumb {
-      border: 1px solid var(--line);
-      background: #07080c;
-      border-radius: 10px;
-      padding: 0;
-      overflow: hidden;
-      cursor: pointer;
-      aspect-ratio: 1 / 1;
-      opacity: 0.62;
-      transition: opacity 0.15s, border-color 0.15s;
-    }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb.active { opacity: 1; border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
-    .spec-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .spec-box {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 8px;
-      text-align: center;
-    }
-    .spec-box small { display: block; font-size: 9.5px; color: var(--muted); letter-spacing: 0.02em; }
-    .spec-box strong { display: block; font-size: 12px; font-weight: 800; margin-top: 3px; color: var(--ink); }
-    .spec-box.hl { border-color: var(--amber-line); background: var(--amber-soft); }
-    .spec-box.hl strong { color: #ffc85e; }
-    .trust-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
-    .trust-chip {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
-      color: var(--ink-2);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
+      left: 0; top: 8px;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--line-2);
     }
 
-    /* ── 상품 정보 ── */
-    .eyebrow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
-    .tag-amber {
-      background: var(--amber-soft);
-      color: #ffc85e;
-      border: 1px solid var(--amber-line);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-    .stars { color: var(--amber); letter-spacing: 1px; font-size: 12px; }
-    .prod-h1 {
-      font-size: 31px;
-      line-height: 1.16;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-top: 12px;
-    }
-    .prod-h1 em { font-style: normal; color: var(--amber); }
-    .prod-sub { font-size: 13.5px; color: var(--ink-2); margin-top: 10px; }
-    .price-banner {
+    details.spec {
       margin-top: 18px;
-      background: linear-gradient(135deg, rgba(255, 176, 31, 0.1), rgba(255, 64, 56, 0.06));
-      border: 1px solid var(--amber-line);
-      border-radius: 16px;
-      padding: 15px 16px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
-    .price-banner-top { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
-    .off-badge {
-      background: var(--red);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 900;
-      padding: 3px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.02em;
-    }
-    .price-main { font-size: 27px; font-weight: 900; color: #fff; letter-spacing: -0.02em; display: inline-block; }
-    .price-old { font-size: 13.5px; color: var(--muted); text-decoration: line-through; }
-    .price-banner-sub { font-size: 12px; color: #f0d9af; margin-top: 7px; }
-    .price-banner-sub strong { color: #ffd88c; }
-    .price-banner-sub b { color: #fff; font-size: 13.5px; }
-
-    .step-head {
+    details.spec summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 2px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin: 22px 0 10px;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12.5px;
+      font-weight: 600;
     }
-    .step-sel { font-size: 11.5px; font-weight: 700; color: var(--amber); }
+    details.spec summary::-webkit-details-marker { display: none; }
+    details.spec summary .pm { color: var(--muted); font-size: 15px; font-weight: 400; }
+    details.spec[open] summary .pm { transform: rotate(45deg); }
+    details.spec summary .pm { transition: transform 0.15s; display: inline-block; }
+    .spec-body { padding: 0 2px 16px; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .spec-table th, .spec-table td { text-align: left; padding: 7px 0; border-top: 1px solid var(--soft-2); vertical-align: top; }
+    .spec-table th { color: var(--muted); font-weight: 500; width: 34%; }
+    .spec-table td { color: var(--ink-2); font-weight: 600; }
+    .incl { margin-top: 12px; padding: 12px 14px; background: var(--soft); border-radius: 8px; }
+    .incl p { font-size: 11.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+    .incl ul { list-style: none; display: grid; gap: 3px; }
+    .incl li { font-size: 11.5px; color: var(--sub); }
 
-    .bundle-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
-    @media (min-width: 520px) { .bundle-grid { grid-template-columns: repeat(3, 1fr); } }
-    .bundle-card {
-      position: relative;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line-2);
-      border-radius: 14px;
-      padding: 12px 12px 13px;
-      color: var(--ink);
-      font-family: inherit;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    /* ── 신뢰 스트립 ── */
+    .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    .bundle-card:hover { border-color: rgba(255, 176, 31, 0.45); }
-    .bundle-card.active {
-      border-color: var(--amber);
-      background: linear-gradient(160deg, rgba(255, 176, 31, 0.14), rgba(255, 138, 0, 0.04));
-      box-shadow: 0 0 0 1px var(--amber), 0 10px 26px rgba(255, 138, 0, 0.14);
-      transform: translateY(-1px);
-    }
-    .bundle-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
-    .bundle-tag {
-      font-size: 10px;
-      font-weight: 800;
-      color: #ffc85e;
-      background: rgba(255, 176, 31, 0.13);
-      border: 1px solid var(--amber-line);
-      border-radius: 999px;
-      padding: 2px 7px;
-      white-space: nowrap;
-    }
-    .bundle-card.duo .bundle-tag { color: #ffb4a8; background: rgba(255, 64, 56, 0.12); border-color: rgba(255, 100, 90, 0.4); }
-    .bundle-card.club .bundle-tag { color: #ffe58f; background: rgba(255, 214, 102, 0.12); border-color: rgba(255, 214, 102, 0.4); }
-    .bundle-price { font-size: 13px; font-weight: 900; color: #fff; }
-    .bundle-card strong { font-size: 13px; display: block; font-weight: 800; }
-    .bundle-card small { font-size: 11px; color: var(--muted); display: block; margin-top: 3px; line-height: 1.4; }
-
-    .qty-bar {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 12px;
-    }
-    .qty-ctrl { display: flex; align-items: center; gap: 4px; }
-    .qty-ctrl button {
-      width: 30px; height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--line-2);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--ink);
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      line-height: 1;
-    }
-    .qty-ctrl button:active { background: rgba(255, 176, 31, 0.25); }
-    .qty-ctrl strong { min-width: 26px; text-align: center; font-size: 14px; }
-
-    .included-box {
-      margin-top: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed var(--line-2);
-      border-radius: 14px;
-      padding: 13px 14px;
-    }
-    .included-box p { font-size: 12px; font-weight: 800; color: var(--ink-2); margin-bottom: 7px; }
-    .included-box ul { list-style: none; display: grid; gap: 5px; }
-    .included-box li { font-size: 12px; color: var(--ink-2); display: flex; gap: 7px; }
-    .included-box li span { color: var(--amber); font-weight: 900; }
-
-    .cta-big {
-      display: block;
-      width: 100%;
+    @media (min-width: 720px) { .trust-grid { grid-template-columns: repeat(4, 1fr); } }
+    .trust-grid div {
+      padding: 18px 6px;
       text-align: center;
-      margin-top: 16px;
-      background: linear-gradient(135deg, #ffc247, var(--amber-2));
-      color: #1a0f00;
-      border: none;
-      border-radius: 14px;
-      padding: 15px 18px;
-      font-size: 15.5px;
-      font-weight: 900;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(255, 138, 0, 0.28);
-      font-family: inherit;
-      letter-spacing: -0.01em;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
     }
-    .cta-big:active { transform: translateY(1px); }
+    .trust-grid div + div { border-left: 1px solid var(--line); }
+    .trust-grid small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    @media (max-width: 719px) {
+      .trust-grid div:nth-child(3), .trust-grid div:nth-child(4) { border-top: 1px solid var(--line); }
+      .trust-grid div:nth-child(3) { border-left: none; }
+    }
 
     /* ── 섹션 공통 ── */
-    .sec-head { text-align: center; margin-bottom: 24px; }
-    .sec-eyebrow {
-      font-size: 10.5px;
+    section.block { padding: 64px 0; }
+    @media (min-width: 880px) { section.block { padding: 88px 0; } }
+    .tint { background: var(--soft); }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 {
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 0.18em;
-      color: var(--amber);
-      margin-bottom: 8px;
+      letter-spacing: -0.03em;
+      line-height: 1.35;
+      margin-top: 8px;
     }
-    .sec-head h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
-    .sec-head p { font-size: 13px; color: var(--muted); margin-top: 7px; }
+    @media (min-width: 880px) { .sec-head h2 { font-size: 28px; } }
+    .sec-head p { font-size: 13px; color: var(--sub); margin-top: 8px; max-width: 620px; }
+    .sec-head.center { text-align: center; }
+    .sec-head.center p { margin-left: auto; margin-right: auto; }
 
-    /* ── 특장점 ── */
-    .feature-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 700px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 980px) { .feature-grid { grid-template-columns: repeat(3, 1fr); } }
-    .feature-card {
-      background: linear-gradient(170deg, #12151c, #0b0d12);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-    }
-    .feature-card .f-ico {
-      width: 34px; height: 34px;
-      border-radius: 10px;
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-line);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-    .feature-card h3 { font-size: 14.5px; font-weight: 800; }
-    .feature-card p { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
-    .feature-card img { width: 100%; border-radius: 12px; margin-bottom: 12px; display: block; border: 1px solid var(--line); }
+    /* ── 핵심 포인트 ── */
+    .feat-grid { display: grid; grid-template-columns: 1fr; gap: 28px 24px; }
+    @media (min-width: 720px) { .feat-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 28px; } }
+    .feat img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--soft-2); }
+    .feat h3 { font-size: 15.5px; font-weight: 700; margin-top: 14px; letter-spacing: -0.02em; }
+    .feat p { font-size: 13px; color: var(--sub); margin-top: 5px; line-height: 1.7; }
 
-    /* ── 비교표 ── */
-    .compare-card {
-      background: linear-gradient(180deg, #10131a, #0a0c11);
+    .stat-row {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 4px;
       overflow: hidden;
     }
-    .c-row {
+    .stat-row div { padding: 18px 8px; text-align: center; }
+    .stat-row div + div { border-left: 1px solid var(--line); }
+    .stat-row strong { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .stat-row small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    /* ── 비교표 ── */
+    .table-box { background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .t-row {
       display: grid;
-      grid-template-columns: 1.5fr 0.75fr 0.75fr;
+      grid-template-columns: 1.7fr 0.8fr 0.8fr;
       align-items: center;
-      padding: 12px 14px;
-      gap: 6px;
+      gap: 4px;
+      padding: 13px 16px;
       font-size: 12.5px;
       border-top: 1px solid var(--line);
     }
-    .c-row > div:nth-child(2), .c-row > div:nth-child(3) { text-align: center; }
-    .c-row.head {
-      border-top: none;
-      background: rgba(255, 255, 255, 0.04);
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--muted);
+    .t-row:first-child { border-top: none; }
+    .t-row > div:nth-child(2), .t-row > div:nth-child(3) { text-align: center; }
+    .t-row.head { background: var(--soft-2); font-size: 11px; font-weight: 700; color: var(--sub); padding-top: 14px; padding-bottom: 14px; }
+    .t-row.head > div:nth-child(2) { color: var(--ink); font-size: 12px; }
+    .t-row strong { font-weight: 600; }
+    .t-row .y { color: var(--accent); font-weight: 800; }
+    .t-row .n { color: #d1d5db; }
+    @media (max-width: 480px) {
+      .t-row { padding: 12px 12px; font-size: 12px; grid-template-columns: 1.45fr 0.78fr 0.78fr; gap: 2px; }
+      .t-row.head { font-size: 10.5px; }
+      .t-row.head > div:nth-child(2) { font-size: 11.5px; }
     }
-    .c-row.head > div:nth-child(2) { color: var(--amber); font-size: 12.5px; }
-    .c-row .yes { color: #4ade80; font-weight: 900; font-size: 15px; }
-    .c-row .no { color: #566072; font-weight: 900; font-size: 15px; }
 
-    /* ── 장착 가이드 ── */
-    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 760px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
-    .step-card {
-      background: linear-gradient(170deg, #12151c, #0b0d12);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .step-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-    .step-card .step-body { padding: 13px 14px 15px; }
-    .step-num {
+    /* ── 장착 3단계 ── */
+    .steps { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+    .step img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--soft-2); }
+    .step .no {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 22px; height: 22px;
       border-radius: 50%;
-      background: var(--amber);
-      color: #1a0f00;
-      font-size: 12px;
-      font-weight: 900;
-      margin-right: 7px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 8px;
+      vertical-align: 1px;
     }
-    .step-card h3 { display: inline; font-size: 14px; font-weight: 800; }
-    .step-card p { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+    .step h3 { font-size: 14px; font-weight: 700; margin-top: 13px; display: flex; align-items: center; }
+    .step p { font-size: 12.5px; color: var(--sub); margin-top: 5px; line-height: 1.7; }
 
     /* ── 후기 ── */
-    .reviews-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
-    @media (min-width: 720px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
-    .rev-card {
-      align-self: start;
-      background: linear-gradient(170deg, #111419, #0a0c10);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 14px;
-      cursor: pointer;
+    .rev-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
     }
-    .rev-card.open { border-color: var(--amber-line); }
-    .rev-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .rev-summary-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
-    .rev-summary-left strong { font-size: 12.5px; font-weight: 800; }
-    .rev-toggle-hint { font-size: 11px; color: var(--muted); white-space: nowrap; font-weight: 700; }
-    .rev-body { display: none; margin-top: 11px; }
-    .rev-card.open .rev-body { display: block; }
-    .rev-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); gap: 8px; }
-    .rev-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 10px 0; }
-    .rev-photos img { width: 100%; height: 158px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); display: block; background: #14161c; }
+    .rev-score { display: flex; align-items: baseline; gap: 8px; }
+    .rev-score strong { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+    .rev-score span { font-size: 12px; color: var(--sub); }
+    .reviews { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 760px) { .reviews { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+    .review {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      align-self: start;
+    }
+    .review.open { border-color: var(--line-2); }
+    .rev-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: none;
+      border: none;
+      padding: 14px 15px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+    }
+    .rev-toggle .stars { font-size: 11px; letter-spacing: 0.5px; flex: none; }
+    .rev-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rev-name { flex: none; font-size: 11px; color: var(--muted); }
+    .rev-caret { flex: none; font-size: 11px; color: var(--muted); transition: transform 0.15s; }
+    .review.open .rev-caret { transform: rotate(180deg); }
+    .rev-body { display: none; padding: 0 15px 16px; }
+    .review.open .rev-body { display: block; }
+    .rev-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
     .rev-photos.one { grid-template-columns: 1fr; }
-    .rev-photos.one img { height: 236px; }
-    .rev-card h3 { font-size: 13.5px; font-weight: 800; line-height: 1.4; }
-    .rev-card p { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; }
+    .rev-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; background: var(--soft-2); }
+    .rev-photos.one img { aspect-ratio: 4 / 3; }
+    .rev-body p { font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
     .rev-meta { margin-top: 9px; font-size: 11px; color: var(--muted); }
-    .rev-meta strong { color: var(--ink-2); font-weight: 700; }
 
     /* ── 주문서 ── */
-    .checkout-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-    @media (min-width: 880px) { .checkout-grid { grid-template-columns: 1.1fr 0.9fr; } }
-    .panel {
-      background: linear-gradient(180deg, #10131a, #0b0d12);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+    .checkout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 880px) { .checkout { grid-template-columns: 1.15fr 0.85fr; gap: 24px; } }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
+    .card + .card { margin-top: 16px; }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
     }
-    .panel-title { font-size: 14px; font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-    .num-badge {
+    .step-no {
       width: 20px; height: 20px;
       border-radius: 50%;
-      background: var(--amber);
-      color: #1a0f00;
-      font-size: 11.5px;
-      font-weight: 900;
-      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--soft-2);
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
     }
-    .field { margin-bottom: 11px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; }
+    .field { margin-bottom: 13px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+    .field label .opt-mark { color: var(--muted); font-weight: 500; }
     .field input, .field select {
       width: 100%;
-      height: 42px;
-      background: #07080c;
-      border: 1px solid var(--line-2);
-      border-radius: 10px;
+      height: 44px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
       padding: 0 12px;
       color: var(--ink);
       font-size: 13px;
       font-family: inherit;
       outline: none;
+      appearance: none;
+      transition: border-color 0.15s;
     }
-    .field input::placeholder { color: #59616f; }
-    .field input:focus, .field select:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(255, 176, 31, 0.14); }
-    .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #8994a5 50%), linear-gradient(135deg, #8994a5 50%, transparent 50%); background-position: calc(100% - 17px) 18px, calc(100% - 12px) 18px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
-    .inline-btn {
+    .field input::placeholder { color: var(--muted); }
+    .field input:focus, .field select:focus { border-color: var(--ink); }
+    .field select {
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .field .hint { display: block; font-size: 11px; color: var(--sub); margin-top: 6px; line-height: 1.55; }
+    .field .link {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .field .err { display: none; font-size: 11.5px; color: #dc2626; margin-top: 5px; font-weight: 600; line-height: 1.5; }
+    .label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .text-btn {
       background: none;
       border: none;
-      color: var(--amber);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      text-decoration: underline;
       padding: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sub);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
     }
+    .pay-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--soft);
+      border-radius: 8px;
+      padding: 13px 14px;
+      margin-bottom: 15px;
+    }
+    .pay-box > div { min-width: 0; }
+    .pay-box strong { display: block; font-size: 13px; font-weight: 700; }
+    .pay-box small { display: block; font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+    .pay-box .fee { flex: none; white-space: nowrap; font-size: 10.5px; font-weight: 700; color: var(--sub); background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 3px 7px; }
 
-    .summary-card {
-      background: linear-gradient(180deg, #14171e, #0b0d12);
-      border: 1px solid var(--amber-line);
-      border-radius: 16px;
-      padding: 17px 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      position: sticky;
-      top: 66px;
+    .sum-card {
+      background: #fff;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 20px;
     }
-    .coupon-row { display: flex; gap: 7px; margin-top: 7px; }
+    @media (min-width: 880px) { .sum-card { position: sticky; top: 76px; } }
+    .sum-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+    .sum-prod { background: var(--soft); border-radius: 8px; padding: 14px; }
+    .sum-prod strong { display: block; font-size: 13px; font-weight: 700; }
+    .sum-prod .opt-text { font-size: 12px; color: var(--sub); margin-top: 3px; }
+    .sum-prod .unit { font-size: 15px; font-weight: 800; margin-top: 8px; }
+
+    .coupon-label { margin-top: 16px; font-size: 12px; font-weight: 600; }
+    .coupon-label span { color: var(--muted); font-weight: 400; }
+    .coupon-row { display: flex; gap: 6px; margin-top: 7px; }
     .coupon-row input {
       flex: 1;
-      height: 40px;
-      background: #07080c;
-      border: 1px solid var(--line-2);
-      border-radius: 10px;
-      padding: 0 11px;
-      color: var(--ink);
+      min-width: 0;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 12px;
       font-size: 12.5px;
       font-family: inherit;
       outline: none;
-      min-width: 0;
+      color: var(--ink);
     }
+    .coupon-row input::placeholder { color: var(--muted); }
+    .coupon-row input:focus { border-color: var(--ink); }
     .coupon-row button {
-      height: 40px;
-      padding: 0 15px;
-      border-radius: 10px;
-      border: 1px solid var(--amber-line);
-      background: rgba(255, 176, 31, 0.14);
-      color: #ffc85e;
+      flex: none;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
     }
+    .coupon-row button:active { background: var(--soft-2); }
+    #couponMsg { font-size: 11.5px; min-height: 17px; margin-top: 5px; line-height: 1.5; }
+
     .sum-lines { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
-    .sum-lines .row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-2); padding: 4px 0; gap: 10px; }
+    .sum-lines .row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--sub); padding: 4px 0; }
+    .sum-lines .row b { color: var(--ink-2); font-weight: 600; }
     .sum-lines .row.total {
-      margin-top: 8px;
+      margin-top: 10px;
       border-top: 1px solid var(--line);
-      padding-top: 11px;
-      font-size: 15px;
-      font-weight: 900;
-      color: #fff;
+      padding-top: 14px;
+      align-items: baseline;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
     }
-    .sum-lines .row.total span:last-child { color: var(--amber); font-size: 20px; letter-spacing: -0.02em; }
+    .sum-lines .row.total span:last-child { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .sum-note { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 10px; text-align: center; }
+    .sum-card .btn { margin-top: 14px; }
 
     /* ── FAQ ── */
-    .faq-list { display: grid; gap: 8px; }
-    .faq-item {
-      background: linear-gradient(180deg, #10131a, #0b0d12);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      overflow: hidden;
-    }
+    .faq { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
     .faq-q {
       width: 100%;
-      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       background: none;
       border: none;
-      color: var(--ink);
-      font-family: inherit;
+      padding: 17px 2px;
+      text-align: left;
       font-size: 13px;
-      font-weight: 700;
-      padding: 14px 15px;
+      font-weight: 600;
+      color: var(--ink);
       cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
     }
-    .faq-q .faq-plus { color: var(--amber); font-size: 17px; font-weight: 400; transition: transform 0.18s; }
-    .faq-item.open .faq-plus { transform: rotate(45deg); }
-    .faq-a { display: none; padding: 0 15px 15px; font-size: 12.5px; color: var(--muted); }
+    .faq-q .pm { flex: none; color: var(--muted); font-size: 16px; font-weight: 400; transition: transform 0.15s; }
+    .faq-item.open .faq-q .pm { transform: rotate(45deg); }
+    .faq-a { display: none; padding: 0 2px 18px; font-size: 12.5px; line-height: 1.8; color: var(--sub); }
     .faq-item.open .faq-a { display: block; }
 
     /* ── 푸터 ── */
-    footer {
-      border-top: 1px solid var(--line);
-      margin-top: 26px;
-      padding: 26px 16px calc(30px + env(safe-area-inset-bottom));
-      text-align: center;
-    }
-    .footer-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
-    .footer-links button {
+    footer { background: var(--soft); border-top: 1px solid var(--line); padding: 36px 0 calc(72px + env(safe-area-inset-bottom)); }
+    .foot-top { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 20px; }
+    .foot-top button {
       background: none;
       border: none;
-      color: var(--ink-2);
+      padding: 0;
       font-size: 12px;
-      font-family: inherit;
+      font-weight: 600;
+      color: var(--ink-2);
       cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
     }
-    footer p { font-size: 11px; color: var(--muted); line-height: 1.7; }
+    .foot-top button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    footer p { font-size: 11px; color: var(--muted); line-height: 1.8; }
 
     /* ── 모달 ── */
-    .modal-backdrop {
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(4px);
+      background: rgba(17, 24, 39, 0.5);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
       z-index: 90;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal.open { display: flex; }
     .modal-box {
-      background: linear-gradient(180deg, #141821, #0a0c11);
-      border: 1px solid var(--line-2);
-      border-radius: 18px;
-      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 22px;
       width: 100%;
       max-width: 420px;
       max-height: 88vh;
       overflow-y: auto;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 60px rgba(17, 24, 39, 0.22);
     }
+    .modal-box h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+    .modal-desc { font-size: 12.5px; color: var(--sub); margin-top: 5px; line-height: 1.6; }
     .bank-card {
-      background: #07080c;
-      border: 1px solid var(--amber-line);
-      border-radius: 14px;
-      padding: 15px;
+      margin-top: 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
       text-align: center;
-      margin-top: 12px;
     }
-    .bank-num { font-size: 19px; font-weight: 900; letter-spacing: 0.02em; margin: 6px 0 8px; color: #fff; }
-    .btn-copy-account {
-      background: rgba(255, 176, 31, 0.14);
-      border: 1px solid var(--amber-line);
-      color: #ffc85e;
-      border-radius: 9px;
-      padding: 7px 14px;
+    .bank-name { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .bank-num { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; margin: 6px 0 10px; }
+    .bank-card .small { font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+    .btn-copy {
+      background: #fff;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 16px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      font-family: inherit;
     }
-    .btn-kakaopay {
+    .btn-copy:active { background: var(--soft-2); }
+    .modal-pay { margin-top: 12px; font-size: 14px; font-weight: 800; }
+    .btn-kakao {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       width: 100%;
       margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #ffe14d, #ffd000);
-      color: #3c1e00;
+      padding: 13px 14px;
+      border-radius: 8px;
+      background: #fee500;
+      color: #191600;
       font-size: 13.5px;
-      font-weight: 900;
+      font-weight: 700;
       text-decoration: none;
-      font-family: inherit;
     }
-    .kakaopay-note {
-      margin-top: 7px;
-      font-size: 10.5px;
-      line-height: 1.55;
-      color: var(--muted);
+    .kakao-note { margin-top: 7px; font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+    .pccc-notice {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 13px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #9a3412;
     }
+    .pccc-notice strong { font-weight: 700; }
+    .pccc-notice .sub { font-size: 11px; color: #b45309; }
     .dm-box {
-      margin-top: 13px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px dashed var(--line-2);
-      border-radius: 12px;
-      padding: 12px;
+      margin-top: 15px;
+      background: var(--soft);
+      border-radius: 8px;
+      padding: 13px;
       font-size: 12px;
       color: var(--ink-2);
       text-align: center;
       line-height: 1.65;
     }
-    .policy-body { margin-top: 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
-    .policy-body h4 { font-size: 12.5px; font-weight: 800; color: var(--amber); margin: 13px 0 4px; }
+    .dm-box strong { font-weight: 700; }
+    .policy-body { margin-top: 14px; font-size: 12.5px; color: var(--ink-2); line-height: 1.8; }
+    .policy-body h4 { font-size: 12.5px; font-weight: 700; margin: 14px 0 4px; }
     .policy-body h4:first-child { margin-top: 0; }
 
     /* ── 영수증 ── */
     .receipt-card {
-      background: #f8fafc;
-      color: #0f172a;
-      border-radius: 12px;
-      padding: 15px;
-      margin-top: 14px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line-2);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 15px;
       font-size: 11.5px;
     }
-    .receipt-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 9px; margin-bottom: 10px; gap: 8px; }
-    .receipt-brand { font-size: 14px; font-weight: 900; line-height: 1.2; }
-    .receipt-brand small { display: block; font-size: 9.5px; font-weight: 600; color: #64748b; margin-top: 2px; }
-    .receipt-kind { text-align: right; font-size: 9px; color: #64748b; font-weight: 700; letter-spacing: 0.06em; }
-    .receipt-kind strong { display: block; font-size: 12px; color: #0f172a; letter-spacing: 0; }
+    .receipt-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--ink); padding-bottom: 9px; margin-bottom: 10px; gap: 8px; }
+    .receipt-brand { font-size: 14px; font-weight: 800; line-height: 1.2; letter-spacing: 0.02em; }
+    .receipt-brand small { display: block; font-size: 9.5px; font-weight: 500; color: var(--muted); margin-top: 3px; letter-spacing: 0; }
+    .receipt-kind { text-align: right; font-size: 9px; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; }
+    .receipt-kind strong { display: block; font-size: 12px; color: var(--ink); letter-spacing: 0; }
     .receipt-meta { display: flex; justify-content: space-between; font-size: 11px; padding: 3px 0; gap: 8px; }
-    .receipt-meta span { color: #64748b; }
-    .receipt-sec { margin-top: 9px; border-top: 1px dashed #cbd5e1; padding-top: 8px; }
-    .receipt-sec h5 { font-size: 9.5px; color: #059669; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .receipt-meta span { color: var(--muted); }
+    .receipt-sec { margin-top: 9px; border-top: 1px dashed var(--line-2); padding-top: 8px; }
+    .receipt-sec h5 { font-size: 9.5px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 4px; font-weight: 700; }
     .receipt-row { display: flex; justify-content: space-between; padding: 2.5px 0; gap: 10px; font-size: 11px; }
-    .receipt-row span:first-child { color: #64748b; flex: none; }
+    .receipt-row span:first-child { color: var(--muted); flex: none; }
     .receipt-row span:last-child { text-align: right; font-weight: 600; }
     .receipt-row.block { align-items: flex-start; }
-    .receipt-row.disc span:last-child { color: #059669; font-weight: 800; }
-    .receipt-total { display: flex; justify-content: space-between; border-top: 1.5px solid #0f172a; margin-top: 7px; padding-top: 7px; font-size: 12.5px; font-weight: 900; }
-    .receipt-status { background: #fff7ed; color: #b45309; border: 1px solid #fed7aa; border-radius: 5px; padding: 1px 6px; font-size: 9.5px; font-weight: 800; }
-    .receipt-foot { margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 8px; font-size: 10px; color: #475569; line-height: 1.6; }
-    .receipt-actions { margin-top: 11px; }
+    .receipt-row.disc span:last-child { color: var(--ok); font-weight: 700; }
+    .receipt-total { display: flex; justify-content: space-between; border-top: 1.5px solid var(--ink); margin-top: 7px; padding-top: 7px; font-size: 12.5px; font-weight: 800; }
+    .receipt-status { background: var(--accent-soft); color: #b45309; border: 1px solid #fed7aa; border-radius: 4px; padding: 1px 6px; font-size: 9.5px; font-weight: 700; }
+    .receipt-foot { margin-top: 10px; border-top: 1px dashed var(--line-2); padding-top: 8px; font-size: 10px; color: var(--sub); line-height: 1.6; }
+    .receipt-actions { margin-top: 11px; display: none; }
     .btn-receipt {
       width: 100%;
-      height: 42px;
-      border-radius: 11px;
-      border: 1px solid var(--amber-line);
-      background: rgba(255, 176, 31, 0.14);
-      color: #ffc85e;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      font-family: inherit;
     }
 
     /* ── 플로팅 구매 바 ── */
-    .floating-bar {
+    .float-bar {
       position: fixed;
       left: 0; right: 0;
       bottom: 0;
       z-index: 45;
-      background: rgba(9, 11, 16, 0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--line-2);
-      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
       transform: translateY(0);
-      transition: transform 0.25s ease;
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.22s ease;
     }
-    .floating-bar.hidden { transform: translateY(115%); }
-    .floating-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .floating-info { min-width: 0; display: flex; flex-direction: column; }
-    .floating-opt { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .floating-price { font-size: 16px; font-weight: 900; color: #fff; letter-spacing: -0.01em; }
-    .floating-price small { font-size: 10.5px; font-weight: 700; color: #ffc85e; margin-left: 4px; }
-    .floating-cta {
-      background: linear-gradient(135deg, #ffc247, var(--amber-2));
-      color: #1a0f00;
-      border-radius: 11px;
-      padding: 11px 17px;
+    .float-bar.hidden { transform: translateY(115%); }
+    .float-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .float-info { min-width: 0; display: flex; flex-direction: column; }
+    .float-opt { font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .float-price { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .float-price small { font-size: 10px; font-weight: 600; color: var(--accent); margin-left: 4px; }
+    .float-cta {
+      flex: none;
+      background: var(--black);
+      color: #fff;
+      border-radius: 8px;
+      padding: 12px 20px;
       font-size: 13px;
-      font-weight: 900;
+      font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
-      flex: none;
     }
-
-    /* ── 실시간 주문 알림 토스트 (플로팅 바 위, 겹치지 않음) ── */
-    .order-toast {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: 92px;
-      z-index: 55;
-      max-width: 380px;
-      margin: 0 auto;
-      background: rgba(16, 19, 26, 0.98);
-      border: 1px solid var(--amber-line);
-      border-radius: 13px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    .order-toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .order-toast-icon {
-      width: 28px; height: 28px;
-      border-radius: 50%;
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-line);
-      display: flex; align-items: center; justify-content: center;
-      flex: none;
-    }
-    .order-toast-text { font-size: 11.5px; color: var(--ink-2); line-height: 1.45; flex: 1; min-width: 0; }
-    .order-toast-text strong { color: #fff; font-weight: 800; }
-    .order-toast-text b { color: #ffc85e; font-weight: 800; }
-    .ot-time { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
-    .order-toast-close {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 2px 3px;
-      flex: none;
-      font-family: inherit;
-    }
-    @media (max-width: 480px) {
-      .top-bar { font-size: 10.5px; padding: 8px 10px; gap: 5px; }
-      .top-pill { display: none; }
-      .order-toast { bottom: 86px; }
-      .prod-h1 { font-size: 27px; }
-      .price-main { font-size: 24px; }
-      .sec-head h2 { font-size: 21px; }
-    }
-
-    /* ══ 2상품 전환 탭 ══ */
-    :root {
-      --neon: #38e8ff;
-      --neon-2: #b44dff;
-      --neon-soft: rgba(56, 232, 255, 0.12);
-      --neon-line: rgba(56, 232, 255, 0.42);
-    }
-    .prod-switch-wrap {
-      position: sticky;
-      top: 57px;
-      z-index: 39;
-      background: rgba(6, 7, 10, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .prod-switch {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 8px 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .prod-tab {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--line-2);
-      border-radius: 13px;
-      padding: 8px 10px;
-      color: var(--ink);
-      font-family: inherit;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
-    }
-    .prod-tab .pt-emoji { font-size: 17px; line-height: 1; flex: none; }
-    .prod-tab .pt-text { min-width: 0; display: block; }
-    .prod-tab .pt-name {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing: -0.01em;
-    }
-    .prod-tab .pt-price { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
-    .prod-tab[aria-selected="true"] {
-      border-color: var(--amber);
-      background: linear-gradient(160deg, rgba(255, 176, 31, 0.16), rgba(255, 138, 0, 0.05));
-      box-shadow: 0 0 0 1px var(--amber);
-    }
-    .prod-tab[aria-selected="true"] .pt-price { color: #ffd88c; }
-    .prod-tab.wheel[aria-selected="true"] {
-      border-color: var(--neon);
-      background: linear-gradient(160deg, rgba(56, 232, 255, 0.14), rgba(180, 77, 255, 0.07));
-      box-shadow: 0 0 0 1px var(--neon);
-    }
-    .prod-tab.wheel[aria-selected="true"] .pt-price { color: #9df1ff; }
-
-    /* 상품별 패널 전환 */
-    .pane { display: none; }
-    body[data-product="beam"] .p-beam { display: block; }
-    body[data-product="wheel"] .p-wheel { display: block; }
-    main section[id] { scroll-margin-top: 122px; }
-
-    /* 휠 네온 포인트 컬러 */
-    .wheel-badge { color: #9df1ff !important; border-color: var(--neon-line) !important; background: var(--neon-soft) !important; }
-    .spec-box.wheel-hl { border-color: var(--neon-line) !important; background: var(--neon-soft) !important; }
-    .spec-box.wheel-hl strong { color: #9df1ff !important; }
-    .tag-neon {
-      background: var(--neon-soft);
-      color: #9df1ff;
-      border: 1px solid var(--neon-line);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-    .prod-h1 em.neon-em { color: var(--neon); }
-    .cta-wheel {
-      background: linear-gradient(135deg, #5cecff, #3aa8ff) !important;
-      box-shadow: 0 10px 30px rgba(56, 200, 255, 0.26) !important;
-      color: #04141c !important;
-    }
-
-    /* 색상 선택 */
-    .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-    .color-card {
-      position: relative;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line-2);
-      border-radius: 12px;
-      padding: 10px 4px 8px;
-      text-align: center;
-      color: var(--ink);
-      font-family: inherit;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .color-card .dot {
-      display: block;
-      width: 24px; height: 24px;
-      margin: 0 auto 6px;
-      border-radius: 50%;
-      background: var(--dot);
-      box-shadow: 0 0 13px var(--dot-glow), inset 0 0 5px rgba(255, 255, 255, 0.6);
-    }
-    .color-card strong { display: block; font-size: 11.5px; font-weight: 800; }
-    .color-card small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
-    .color-card.active { border-color: var(--neon); background: rgba(56, 232, 255, 0.1); box-shadow: 0 0 0 1px var(--neon); }
-    .color-card.sold { opacity: 0.42; cursor: not-allowed; }
-    .color-card .sold-tag,
-    .bundle-card .sold-tag {
-      position: absolute;
-      top: -6px; right: -5px;
-      background: #6b1d1d;
-      color: #ffd9d9;
-      border: 1px solid #a33;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 1px 5px;
-      border-radius: 5px;
-      letter-spacing: 0.02em;
-    }
-    .bundle-card { position: relative; }
-    .bundle-card.sold { opacity: 0.45; cursor: not-allowed; border-style: dashed; }
-    .stock-note { font-size: 10.5px; color: #ffb4a8; font-weight: 700; }
-    .stock-note.ok { color: #7ee0a1; }
-
-    /* 휠 전용 배지 색 */
-    .bundle-card.wheel-p .bundle-tag { color: #9df1ff; background: rgba(56, 232, 255, 0.13); border-color: var(--neon-line); }
-    .bundle-card.wheel-p.duo .bundle-tag { color: #ffb4f0; background: rgba(180, 77, 255, 0.14); border-color: rgba(200, 120, 255, 0.45); }
-    .bundle-card.wheel-p.club .bundle-tag { color: #ffe58f; background: rgba(255, 214, 102, 0.12); border-color: rgba(255, 214, 102, 0.4); }
-
-    @media (max-width: 480px) {
-      .prod-tab { padding: 7px 8px; gap: 7px; }
-      .prod-tab .pt-name { font-size: 11px; }
-      .prod-tab .pt-price { font-size: 9.5px; }
-      .color-card { padding: 9px 2px 7px; }
-      .color-card strong { font-size: 10.5px; }
-    }
+    @media (max-width: 380px) { .float-cta { padding: 12px 14px; } }
   </style>
 </head>
-<body data-product="beam">
-  <div class="top-bar">
-    <span>🚚 전 상품 무료배송 · 주문 즉시 해외 직발송 (영업일 5~9일)</span>
+<body>
+  <div class="notice">
+    전 상품 무료배송 <span>|</span> 주문 즉시 해외 직발송 (영업일 5~9일)
   </div>
 
   <header>
-    <div class="nav-wrap">
-      <a href="#top" class="brand-box">
-        <span class="brand-logo-wrap"><img src="logo.png" alt="TurnBeam" /></span>
-        <span>
-          <span class="brand-title">TURN<span>BEAM</span>™</span>
-          <span class="brand-sub">턴빔 · 자전거 안전 라이트</span>
-        </span>
+    <div class="nav">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="TurnBeam 로고" />
+        <span class="brand-name">TURNBEAM</span>
+        <span class="brand-sub">턴빔 · 자전거 안전 라이트</span>
       </a>
       <nav class="nav-links">
-        <a href="#top">제품 소개</a>
-        <a href="#compare">왜 턴빔인가요?</a>
-        <a href="#install">장착 3단계</a>
-        <a href="#reviews">실제 후기</a>
+        <a href="#features">제품 특징</a>
+        <a href="#compare">비교</a>
+        <a href="#install">장착 방법</a>
+        <a href="#reviews">후기</a>
         <a href="#faq">FAQ</a>
       </nav>
+      <a href="#checkout-section" class="nav-cta">주문하기</a>
     </div>
   </header>
 
-  <div class="prod-switch-wrap">
-    <div class="prod-switch" role="tablist" aria-label="상품 선택">
-      <button type="button" class="prod-tab beam" role="tab" data-product="beam" aria-selected="true">
-        <span class="pt-emoji" aria-hidden="true">🚴</span>
-        <span class="pt-text">
-          <span class="pt-name">턴빔 레이저 후미등</span>
-          <span class="pt-price">39,900원</span>
-        </span>
-      </button>
-      <button type="button" class="prod-tab wheel" role="tab" data-product="wheel" aria-selected="false">
-        <span class="pt-emoji" aria-hidden="true">⭕</span>
-        <span class="pt-text">
-          <span class="pt-name">턴빔 휠 네온 라이트</span>
-          <span class="pt-price">14,900원~ · NEW</span>
-        </span>
-      </button>
-    </div>
-  </div>
-
   <main id="top">
-    <section class="container" id="product-top">
-      <div class="pane p-beam">
-      <div class="product-grid">
-        <!-- 좌측 갤러리 -->
-        <div>
-          <div class="visual-card">
-            <div class="visual-top">
-              <span class="badge-neon">● 턴빔 공식 스토어 · 해외 직발송</span>
-              <span class="badge-ghost" id="editionBadge">블랙 단일 색상</span>
-            </div>
-            <div class="img-stage">
-              <img id="mainImg" src="hero.jpg" alt="TurnBeam 턴빔 자전거 레이저 프로젝션 방향지시등" />
+    <!-- ── 히어로 ── -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="gallery-col">
+            <div class="stage">
+              <img id="mainImg" src="hero.jpg" alt="TurnBeam 턴빔 자전거 레이저 방향지시등" />
             </div>
             <div class="thumbs" id="thumbs">
               <button type="button" class="thumb active" data-img="hero.jpg" aria-label="제품 전체"><img src="hero.jpg" alt="제품 전체" /></button>
-              <button type="button" class="thumb" data-img="arrow-road.jpg" aria-label="바닥 화살표 투사"><img src="arrow-road.jpg" alt="바닥 화살표" /></button>
+              <button type="button" class="thumb" data-img="arrow-road.jpg" aria-label="바닥 화살표 투사"><img src="arrow-road.jpg" alt="바닥 화살표 투사" /></button>
               <button type="button" class="thumb" data-img="rider-night.jpg" aria-label="야간 주행"><img src="rider-night.jpg" alt="야간 주행" /></button>
-              <button type="button" class="thumb" data-img="remote-hand.jpg" aria-label="핸들바 리모컨"><img src="remote-hand.jpg" alt="리모컨" /></button>
-              <button type="button" class="thumb" data-img="mounted-day.jpg" aria-label="안장 장착"><img src="mounted-day.jpg" alt="장착" /></button>
+              <button type="button" class="thumb" data-img="remote-hand.jpg" aria-label="핸들바 리모컨"><img src="remote-hand.jpg" alt="핸들바 리모컨" /></button>
+              <button type="button" class="thumb" data-img="mounted-day.jpg" aria-label="안장 장착"><img src="mounted-day.jpg" alt="안장 장착" /></button>
               <button type="button" class="thumb" data-img="kit.jpg" aria-label="구성품"><img src="kit.jpg" alt="구성품" /></button>
             </div>
-            <div class="spec-row">
-              <div class="spec-box hl"><small>투사 방식</small><strong>레이저 화살표</strong></div>
-              <div class="spec-box"><small>배터리</small><strong>1200mAh</strong></div>
-              <div class="spec-box"><small>방수</small><strong>IPX5</strong></div>
-            </div>
-          </div>
-          <div class="trust-row">
-            <div class="trust-chip">🚚 전 상품 무료배송</div>
-            <div class="trust-chip">🔋 최대 16시간 사용</div>
-            <div class="trust-chip">🎮 무선 핸들바 리모컨</div>
-            <div class="trust-chip">📦 파손 시 100% 재발송</div>
-          </div>
-        </div>
-
-        <!-- 우측 상품/옵션 -->
-        <div>
-          <div class="eyebrow-row">
-            <span class="tag-amber">TURNBEAM (턴빔)</span>
-            <span class="stars">★★★★★</span>
-            <span>(4.8 / 584명 구매 인증)</span>
-          </div>
-          <h1 class="prod-h1">자전거 <em>레이저 프로젝션</em><br />방향지시등 턴빔™</h1>
-          <p class="prod-sub">
-            리모컨 버튼 한 번이면 내 뒤 도로에 <strong style="color:#ffd88c;">노란 화살표</strong>가 그려집니다.
-            손을 핸들에서 떼지 않고도 좌·우회전을 알리고, 신호가 없을 때는 50루멘 레드 후미등으로 계속 켜져 있습니다.
-          </p>
-
-          <div class="price-banner">
-            <div class="price-banner-top">
-              <span class="off-badge" id="offBadge">29% OFF</span>
-              <span class="price-main" id="priceMain">39,900원</span>
-              <span class="price-old" id="priceOld">55,900원</span>
-            </div>
-            <p class="price-banner-sub">● 전 상품 무료배송 · 주문 즉시 해외 직발송 (영업일 5~9일)</p>
-          </div>
-
-          <div class="step-head">
-            <span>세트 구성 선택 *</span>
-            <span class="step-sel" id="pkgSelLabel">선택됨: 기본 단품 1세트</span>
-          </div>
-          <div class="bundle-grid">
-            <button type="button" class="bundle-card active" data-prod="beam" data-id="b1" data-pkg="기본 단품 1세트" data-unit="39900" data-list="55900" data-off="29% OFF" data-per="개당 39,900원">
-              <div class="bundle-top"><span class="bundle-tag">29% OFF</span><span class="bundle-price">39,900원</span></div>
-              <strong>기본 단품 (1세트)</strong>
-              <small>1대 · 첫 장착 추천</small>
-            </button>
-            <button type="button" class="bundle-card duo" data-prod="beam" data-id="b2" data-pkg="1+1 듀오 세트 (2세트)" data-unit="69800" data-list="111800" data-off="38% OFF" data-per="개당 34,900원">
-              <div class="bundle-top"><span class="bundle-tag">가장 인기</span><span class="bundle-price">69,800원</span></div>
-              <strong>1+1 듀오 세트 (2세트)</strong>
-              <small>부부·친구·가족 자전거 2대</small>
-            </button>
-            <button type="button" class="bundle-card club" data-prod="beam" data-id="b3" data-pkg="동호회 3개 세트 (3세트)" data-unit="99000" data-list="167700" data-off="41% OFF" data-per="개당 33,000원">
-              <div class="bundle-top"><span class="bundle-tag">최대 할인</span><span class="bundle-price">99,000원</span></div>
-              <strong>동호회 3개 세트 (3세트)</strong>
-              <small>라이딩 크루·동호회 단체</small>
-            </button>
-          </div>
-
-          <div class="qty-bar">
-            <span style="font-size:12.5px; font-weight:700;">세트 수량 선택</span>
-            <div class="qty-ctrl">
-              <button type="button" id="qtyMinus" aria-label="수량 줄이기">-</button>
-              <strong id="qtyVal">1</strong>
-              <button type="button" id="qtyPlus" aria-label="수량 늘리기">+</button>
-            </div>
-          </div>
-
-          <div class="included-box">
-            <p>박스 기본 포함 구성품 (1세트 기준)</p>
-            <ul>
-              <li><span>✓</span> 턴빔 후미등 본체 1개 (레드 10 + 앰버 18 LED · 50루멘)</li>
-              <li><span>✓</span> 무선 핸들바 리모컨 1개 (워치 배터리 포함)</li>
-              <li><span>✓</span> 시트포스트 장착 브래킷 + 실리콘 스트랩</li>
-              <li><span>✓</span> USB-C 충전 케이블 1개</li>
-              <li><span>✓</span> 한글 사용 설명서 · 배터리 장착 안내</li>
-            </ul>
-          </div>
-
-          <a href="#checkout-section" class="cta-big">선택 옵션으로 주문서 작성하기</a>
-        </div>
-      </div>
-
-      </div><!-- /p-beam -->
-
-      <!-- ══════════ 휠 네온 라이트 ══════════ -->
-      <div class="pane p-wheel">
-        <div class="product-grid">
-          <div>
-            <div class="visual-card">
-              <div class="visual-top">
-                <span class="badge-neon wheel-badge">● 턴빔 공식 스토어 · 해외 직발송</span>
-                <span class="badge-ghost" id="wheelEditionBadge">4가지 색 · 진동 센서</span>
-              </div>
-              <div class="img-stage">
-                <img id="wheelMainImg" src="wheel-hero.jpg" alt="턴빔 휠 네온 라이트 야간 주행" />
-              </div>
-              <div class="thumbs" id="wheelThumbs">
-                <button type="button" class="thumb active" data-img="wheel-hero.jpg" aria-label="야간 그린 네온 주행"><img src="wheel-hero.jpg" alt="야간 그린 네온 주행" /></button>
-                <button type="button" class="thumb" data-img="wheel-ring.jpg" aria-label="블루 네온 링"><img src="wheel-ring.jpg" alt="블루 네온 링" /></button>
-                <button type="button" class="thumb" data-img="wheel-colors.jpg" aria-label="4가지 색상"><img src="wheel-colors.jpg" alt="컬러 라인업" /></button>
-                <button type="button" class="thumb" data-img="wheel-tire.jpg" aria-label="밸브 장착 모습"><img src="wheel-tire.jpg" alt="밸브 장착" /></button>
-              </div>
-              <div class="spec-row">
-                <div class="spec-box wheel-hl"><small>점등 방식</small><strong>진동 센서</strong></div>
-                <div class="spec-box"><small>장착</small><strong>10초 · 공구 X</strong></div>
-                <div class="spec-box"><small>배터리</small><strong>LR41 × 3</strong></div>
-              </div>
-            </div>
-            <div class="trust-row">
-              <div class="trust-chip">🚚 전 상품 무료배송</div>
-              <div class="trust-chip">💧 생활방수</div>
-              <div class="trust-chip">🌈 4가지 색상</div>
-              <div class="trust-chip">📦 파손 시 100% 재발송</div>
-            </div>
           </div>
 
           <div>
-            <div class="eyebrow-row">
-              <span class="tag-neon">TURNBEAM (턴빔)</span>
-              <span class="stars">★★★★★</span>
-              <span>(4.5 / 413개 구매 후기)</span>
+            <p class="eyebrow">TurnBeam™ 공식 스토어</p>
+            <h1 class="p-name">자전거 레이저<br />방향지시등, 턴빔</h1>
+            <div class="rating">
+              <span class="stars" aria-label="5점 만점에 4.8점">★★★★★</span>
+              <span><b>4.8</b> / 5.0 · 구매 인증 후기</span>
             </div>
-            <h1 class="prod-h1">달릴 때만 빛나는<br /><em class="neon-em">휠 네온</em> 밸브 라이트</h1>
-            <p class="prod-sub">
-              밸브 캡만 돌려 끼우면 끝. 달리기 시작하면 바퀴가 <strong style="color:#9df1ff;">네온 링</strong>으로 빛나고, 멈추면 스스로 꺼집니다.
-              옆에서 오는 차는 헤드라이트도, 반사판도 못 보지만 돌아가는 내 바퀴는 봅니다.
+
+            <div class="price">
+              <div class="price-top">
+                <span class="off" id="offBadge">29% OFF</span>
+                <span class="price-main" id="priceMain">39,900원</span>
+                <span class="price-old" id="priceOld">55,900원</span>
+              </div>
+              <p class="price-note">전 상품 무료배송 · 주문 즉시 해외 직발송 (영업일 5~9일)</p>
+            </div>
+
+            <p class="p-desc">
+              리모컨 버튼 한 번이면 내 뒤 도로에 <strong>노란 화살표</strong>가 그려집니다.
+              손을 핸들에서 떼지 않고 좌·우회전을 알리고, 신호가 없을 때는 50루멘 레드 후미등으로 계속 켜져 있습니다.
             </p>
 
-            <div class="price-banner">
-              <div class="price-banner-top">
-                <span class="off-badge" id="wheelOffBadge">25% OFF</span>
-                <span class="price-main" id="wheelPriceMain">14,900원</span>
-                <span class="price-old" id="wheelPriceOld">19,900원</span>
-              </div>
-              <p class="price-banner-sub">● 전 상품 무료배송 · 주문 즉시 해외 직발송 (영업일 5~9일)</p>
+            <div class="opt-head">
+              <span>세트 구성</span>
+              <span class="sel" id="pkgSelLabel">기본 단품 1세트</span>
             </div>
-
-            <div class="step-head">
-              <span>색상 선택 *</span>
-              <span class="step-sel" id="colorSelLabel">선택됨: 블루</span>
-            </div>
-            <div class="color-grid" id="colorGrid">
-              <button type="button" class="color-card active" data-color="블루" style="--dot:#2f6bff; --dot-glow:rgba(47,107,255,.6);">
-                <span class="dot" aria-hidden="true"></span><strong>블루</strong><small data-stock>재고 확인</small>
+            <div class="opts" role="radiogroup" aria-label="세트 구성 선택">
+              <button type="button" class="opt active" role="radio" aria-checked="true" data-id="b1" data-pkg="기본 단품 1세트" data-unit="39900" data-list="55900" data-off="29% OFF">
+                <span class="radio" aria-hidden="true"></span>
+                <span class="opt-main">
+                  <span class="opt-name">기본 단품 · 1세트</span>
+                  <span class="opt-sub">1대 · 첫 장착 추천</span>
+                </span>
+                <span class="opt-price"><strong>39,900원</strong><small>55,900원</small></span>
               </button>
-              <button type="button" class="color-card" data-color="레드" style="--dot:#ff3a4e; --dot-glow:rgba(255,58,78,.6);">
-                <span class="dot" aria-hidden="true"></span><strong>레드</strong><small data-stock>재고 확인</small>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-id="b2" data-pkg="1+1 듀오 세트 (2세트)" data-unit="69800" data-list="111800" data-off="38% OFF">
+                <span class="radio" aria-hidden="true"></span>
+                <span class="opt-main">
+                  <span class="opt-name">1+1 듀오 · 2세트 <span class="opt-tag">인기</span></span>
+                  <span class="opt-sub">부부·친구·가족 자전거 2대</span>
+                </span>
+                <span class="opt-price"><strong>69,800원</strong><small>111,800원</small></span>
               </button>
-              <button type="button" class="color-card" data-color="그린" style="--dot:#37f08a; --dot-glow:rgba(55,240,138,.6);">
-                <span class="dot" aria-hidden="true"></span><strong>그린</strong><small data-stock>재고 확인</small>
-              </button>
-              <button type="button" class="color-card" data-color="옐로우" style="--dot:#ffd23a; --dot-glow:rgba(255,210,58,.6);">
-                <span class="dot" aria-hidden="true"></span><strong>옐로우</strong><small data-stock>재고 확인</small>
-              </button>
-            </div>
-
-            <div class="step-head">
-              <span>세트 구성 선택 *</span>
-              <span class="step-sel" id="wheelPkgSelLabel">선택됨: 2개 1세트 (한 바퀴)</span>
-            </div>
-            <div class="bundle-grid">
-              <button type="button" class="bundle-card wheel-p active" data-prod="wheel" data-id="p2" data-pkg="2개 1세트 (한 바퀴)" data-unit="14900" data-list="19900" data-off="25% OFF" data-per="개당 7,450원">
-                <div class="bundle-top"><span class="bundle-tag">가볍게 시작</span><span class="bundle-price">14,900원</span></div>
-                <strong>2개 1세트 (한 바퀴)</strong>
-                <small>바퀴 한 쪽에 2개</small>
-              </button>
-              <button type="button" class="bundle-card wheel-p duo" data-prod="wheel" data-id="p4" data-pkg="4개 세트 (앞뒤 2바퀴 + 여분)" data-unit="27900" data-list="34900" data-off="20% OFF" data-per="개당 6,975원">
-                <div class="bundle-top"><span class="bundle-tag">가장 인기</span><span class="bundle-price">27,900원</span></div>
-                <strong>4개 세트 (앞뒤 + 여분)</strong>
-                <small>앞·뒤 바퀴에 4개</small>
-              </button>
-              <button type="button" class="bundle-card wheel-p club" data-prod="wheel" data-id="p8" data-pkg="8개 가족 세트 (4+4)" data-unit="44900" data-list="59900" data-off="25% OFF" data-per="개당 5,613원">
-                <div class="bundle-top"><span class="bundle-tag">최대 할인</span><span class="bundle-price">44,900원</span></div>
-                <strong>8개 가족 세트 (4+4)</strong>
-                <small>가족·친구 자전거까지</small>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-id="b3" data-pkg="동호회 3개 세트 (3세트)" data-unit="99000" data-list="167700" data-off="41% OFF">
+                <span class="radio" aria-hidden="true"></span>
+                <span class="opt-main">
+                  <span class="opt-name">동호회 3개 · 3세트</span>
+                  <span class="opt-sub">라이딩 크루·동호회 단체</span>
+                </span>
+                <span class="opt-price"><strong>99,000원</strong><small>167,700원</small></span>
               </button>
             </div>
 
-            <div class="qty-bar">
-              <span style="font-size:12.5px; font-weight:700;">세트 수량 <span class="stock-note" id="wheelStockNote"></span></span>
-              <div class="qty-ctrl">
-                <button type="button" id="wheelQtyMinus" aria-label="수량 줄이기">-</button>
-                <strong id="wheelQtyVal">1</strong>
-                <button type="button" id="wheelQtyPlus" aria-label="수량 늘리기">+</button>
+            <div class="qty-row">
+              <span>수량</span>
+              <div class="qty">
+                <button type="button" id="qtyMinus" aria-label="수량 줄이기">−</button>
+                <strong id="qtyVal">1</strong>
+                <button type="button" id="qtyPlus" aria-label="수량 늘리기">+</button>
               </div>
             </div>
 
-            <div class="included-box">
-              <p>박스 기본 포함 구성 (2개 1세트 기준)</p>
-              <ul>
-                <li><span>✓</span> 네온 밸브 라이트 <b id="wheelIncludedColor">블루</b> 2개 (6cm × 1cm · 개당 9g)</li>
-                <li><span>✓</span> LR41 버튼 배터리 6개 (제품 1개당 3개, 이미 장착)</li>
-                <li><span>✓</span> 절연 필름 (빼면 바로 작동)</li>
-                <li><span>✓</span> 미국식·영국식 밸브 호환 (프랑스식은 어댑터 필요)</li>
-                <li><span>✓</span> 한글 사용 안내 카드</li>
-              </ul>
+            <div class="total-line">
+              <span>총 상품금액</span>
+              <strong id="heroTotal">39,900원</strong>
             </div>
 
-            <a href="#checkout-section" class="cta-big cta-wheel">선택 옵션으로 주문서 작성하기</a>
+            <a href="#checkout-section" class="btn btn-black">바로 주문하기</a>
+
+            <ul class="p-notes">
+              <li>무료배송 · 주문 즉시 해외 직발송 (영업일 5~9일)</li>
+              <li>파손·초기 불량 시 100% 재발송</li>
+              <li>입금 확인 후 해외 발주 · 입금 전 전액 취소 가능</li>
+            </ul>
+
+            <details class="spec">
+              <summary>구성품 · 스펙 보기 <span class="pm" aria-hidden="true">+</span></summary>
+              <div class="spec-body">
+                <table class="spec-table">
+                  <tr><th>투사 방식</th><td>레이저 화살표 (좌·우)</td></tr>
+                  <tr><th>라이트</th><td>레드 LED 10구 + 앰버 LED 18구 · 최대 50루멘</td></tr>
+                  <tr><th>모드</th><td>좌·우 방향지시, 비상등, 상시 점등 등 6가지</td></tr>
+                  <tr><th>배터리</th><td>1200mAh · USB-C 충전 · 최대 16시간</td></tr>
+                  <tr><th>방수</th><td>IPX5 생활방수</td></tr>
+                  <tr><th>재질 / 장착</th><td>ABS + 실리콘 하우징 · 22~32mm 시트포스트</td></tr>
+                </table>
+                <div class="incl">
+                  <p>박스 기본 포함 구성품 (1세트)</p>
+                  <ul>
+                    <li>· 턴빔 후미등 본체 1개 (레드 10 + 앰버 18 LED)</li>
+                    <li>· 무선 핸들바 리모컨 1개 (워치 배터리 포함)</li>
+                    <li>· 시트포스트 장착 브래킷 + 실리콘 스트랩</li>
+                    <li>· USB-C 충전 케이블 · 한글 사용 설명서</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
-      </div><!-- /p-wheel -->
+      </div>
     </section>
 
-    <!-- 특장점 -->
-    <section class="container" id="features">
-      <div class="pane p-beam">
-      <div class="sec-head">
-        <div class="sec-eyebrow">WHY TURNBEAM</div>
-        <h2>밤길에서 "저 사람 어디로 가지?"<br />이제 화살표로 대답합니다</h2>
-        <p>손짓 신호는 어둠에 묻히고, 운전자는 늦게 알아챕니다. 턴빔은 내 뒤 도로 위에 방향을 직접 그립니다.</p>
+    <div class="trust">
+      <div class="trust-grid">
+        <div>전 상품 무료배송<small>추가 배송비 없음</small></div>
+        <div>최대 16시간 사용<small>1200mAh · USB-C</small></div>
+        <div>무선 리모컨<small>핸들바에서 바로</small></div>
+        <div>파손 시 100% 재발송<small>수령 후 7일 이내</small></div>
       </div>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <img src="arrow-road.jpg" alt="바닥에 투사된 화살표" />
-          <h3>바닥에 그려지는 화살표</h3>
-          <p>리모컨을 누르면 뒷바퀴 옆 도로에 선명한 앰버 화살표가 투사됩니다. 뒤따르는 차가 최소 2m 뒤에서도 방향을 읽을 수 있습니다.</p>
-        </div>
-        <div class="feature-card">
-          <img src="remote-hand.jpg" alt="핸들바 무선 리모컨" />
-          <h3>손은 핸들 위에 그대로</h3>
-          <p>무선 리모컨을 핸들바 엄지 아래에 장착. 왼쪽·오른쪽 버튼만 누르면 되고, 프레임을 따라가는 선은 없습니다. 페어링은 자동.</p>
-        </div>
-        <div class="feature-card">
-          <img src="rear-red.jpg" alt="레드 후미등" />
-          <h3>신호가 없을 때도 후미등</h3>
-          <p>레드 LED 10구 + 앰버 LED 18구, 최대 50루멘. 좌·우 방향지시, 비상등, 상시 점등까지 6가지 모드로 사용합니다.</p>
-        </div>
-        <div class="feature-card">
-          <img src="mounted-day.jpg" alt="시트포스트 장착" />
-          <h3>공구 없이 3분 장착</h3>
-          <p>안장 아래 시트포스트에 브래킷을 걸고 실리콘 스트랩으로 조이면 끝. 22~32mm 시트포스트에 대부분 맞습니다.</p>
-        </div>
-        <div class="feature-card">
-          <div class="f-ico">🔋</div>
-          <h3>C타입 1200mAh · 최대 16시간</h3>
-          <p>한 번 충전으로 최대 16시간. 스마트폰 충전기와 같은 USB-C 케이블을 씁니다. 리모컨은 워치 배터리(CR2032·포함)로 1년 이상.</p>
-        </div>
-        <div class="feature-card">
-          <div class="f-ico">💧</div>
-          <h3>IPX5 생활방수</h3>
-          <p>비 오는 출근길, 젖은 노면의 물튀김 정도는 문제없습니다. ABS + 실리콘 하우징으로 충격에도 강합니다.</p>
-        </div>
-      </div>
-      </div><!-- /p-beam features -->
+    </div>
 
-      <div class="pane p-wheel">
+    <!-- ── 핵심 포인트 ── -->
+    <section class="block" id="features">
+      <div class="wrap">
         <div class="sec-head">
-          <div class="sec-eyebrow">WHY WHEEL NEON</div>
-          <h2>밤길에서 옆에서 오는 차가<br />내 바퀴를 먼저 봅니다</h2>
-          <p>헤드라이트는 앞만 비추고, 반사판은 빛이 닿아야 보입니다. 돌아가는 바퀴는 옆에서도 보입니다.</p>
+          <p class="eyebrow">Why TurnBeam</p>
+          <h2>밤길에서 “어디로 가는지”가<br />화살표로 보입니다</h2>
+          <p>손짓은 어둠에 묻히고, 운전자는 늦게 알아챕니다. 턴빔은 내 뒤 도로 위에 방향을 직접 그립니다.</p>
         </div>
-        <div class="feature-grid">
-          <div class="feature-card">
-            <img src="wheel-ring.jpg" alt="휠 네온 링 야간" />
-            <h3>달리면 켜지고, 멈추면 꺼집니다</h3>
-            <p>진동 센서가 바퀴의 움직임을 감지합니다. 스위치를 누를 일이 없고, 서 있을 때는 스스로 꺼져 배터리를 아낍니다.</p>
+
+        <div class="feat-grid">
+          <div class="feat">
+            <img src="arrow-road.jpg" alt="바닥에 투사된 화살표" />
+            <h3>바닥에 그려지는 화살표</h3>
+            <p>리모컨을 누르면 뒷바퀴 옆 도로에 앰버 화살표가 투사됩니다. 뒤따르는 차가 멀리서도 방향을 읽습니다.</p>
           </div>
-          <div class="feature-card">
-            <img src="wheel-rain.jpg" alt="비 오는 밤 주행" />
-            <h3>비 오는 밤에도 그대로</h3>
-            <p>생활방수라 빗방울과 물튀김 정도는 문제없습니다. 다만 물에 담그거나 고압 세척기를 직접 대지는 마세요.</p>
+          <div class="feat">
+            <img src="remote-hand.jpg" alt="핸들바 무선 리모컨" />
+            <h3>손은 핸들 위에 그대로</h3>
+            <p>무선 리모컨을 엄지 아래에 장착합니다. 좌·우 버튼만 누르면 되고, 프레임을 따라가는 선은 없습니다.</p>
           </div>
-          <div class="feature-card">
-            <img src="wheel-colors.jpg" alt="네온 밸브 라이트 컬러 라인업" />
-            <h3>블루 · 레드 · 그린 · 옐로우</h3>
-            <p>자전거 색에 맞춰 고르거나, 앞뒤를 다른 색으로 섞어도 됩니다. 같은 색 4개를 한 바퀴에 몰아도 예쁩니다.</p>
+          <div class="feat">
+            <img src="rear-red.jpg" alt="레드 후미등" />
+            <h3>신호가 없을 때도 후미등</h3>
+            <p>레드 10구 + 앰버 18구, 최대 50루멘. 좌·우 방향지시, 비상등, 상시 점등까지 6가지 모드입니다.</p>
           </div>
-          <div class="feature-card">
-            <img src="wheel-tire.jpg" alt="밸브에 장착한 모습" />
-            <h3>공구 없이 10초</h3>
-            <p>기존 밸브 캡을 돌려 빼고, 라이트를 손으로 돌려 끼우면 끝입니다. 자전거를 바꿔도 그대로 옮겨 쓸 수 있습니다.</p>
-          </div>
-          <div class="feature-card">
-            <img src="wheel-adapter.jpg" alt="밸브 어댑터" />
-            <h3>미국식·영국식 밸브에 그대로</h3>
-            <p>슈레이더(미국식)와 던롭(영국식) 밸브에 바로 맞습니다. 프레스타(프랑스식)는 얇아서 어댑터를 따로 끼워야 합니다.</p>
-          </div>
-          <div class="feature-card">
-            <div class="f-ico">🔋</div>
-            <h3>LR41 배터리 3개, 교체형</h3>
-            <p>제품 하나에 버튼 배터리 3개가 들어 있고, 다 닳으면 직접 갈아 끼우면 됩니다. 켜지지 않으면 절연 필름부터 확인하세요.</p>
+          <div class="feat">
+            <img src="mounted-day.jpg" alt="시트포스트 장착" />
+            <h3>공구 없이 3분 장착</h3>
+            <p>안장 아래 시트포스트에 브래킷을 걸고 실리콘 스트랩으로 조이면 끝. 22~32mm에 대부분 맞습니다.</p>
           </div>
         </div>
-      </div><!-- /p-wheel features -->
+
+        <div class="stat-row">
+          <div><strong>50루멘</strong><small>레드 후미등 최대 밝기</small></div>
+          <div><strong>16시간</strong><small>한 번 충전 최대 사용</small></div>
+          <div><strong>IPX5</strong><small>생활방수</small></div>
+        </div>
+      </div>
     </section>
 
-    <!-- 비교표 -->
-    <section class="container" id="compare">
-      <div class="pane p-beam">
-      <div class="sec-head">
-        <div class="sec-eyebrow">TURNBEAM VS. 일반 후미등</div>
-        <h2>왜 턴빔인가요?</h2>
-        <p>일반 후미등은 "내가 여기 있다"까지만 알려 줍니다. 턴빔은 "어디로 간다"까지 알려 줍니다.</p>
-      </div>
-      <div class="compare-card">
-        <div class="c-row head"><div>비교 항목</div><div>TurnBeam™</div><div>일반 후미등</div></div>
-        <div class="c-row"><div><strong>바닥 화살표 투사</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-        <div class="c-row"><div><strong>앰버 좌·우 방향지시</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-        <div class="c-row"><div><strong>무선 핸들바 리모컨</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-        <div class="c-row"><div><strong>두 손으로 핸들 잡고 신호</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-        <div class="c-row"><div><strong>레드 후미등 상시 점등</strong></div><div class="yes">✓</div><div class="yes">✓</div></div>
-        <div class="c-row"><div><strong>USB-C 충전 · 1200mAh</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-        <div class="c-row"><div><strong>IPX5 생활방수</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-        <div class="c-row"><div><strong>6가지 라이트 모드</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-      </div>
-      </div><!-- /p-beam compare -->
-
-      <div class="pane p-wheel">
+    <!-- ── 비교 ── -->
+    <section class="block tint" id="compare">
+      <div class="wrap">
         <div class="sec-head">
-          <div class="sec-eyebrow">WHEEL NEON VS. 반사판·일반 밸브캡</div>
-          <h2>왜 휠 네온인가요?</h2>
-          <p>반사판은 빛이 정면으로 닿아야 보입니다. 휠 네온은 내가 직접 빛을 냅니다.</p>
+          <p class="eyebrow">Compare</p>
+          <h2>일반 후미등과 비교</h2>
+          <p>일반 후미등은 “내가 여기 있다”까지만 알려 줍니다. 턴빔은 “어디로 간다”까지 알려 줍니다.</p>
         </div>
-        <div class="compare-card">
-          <div class="c-row head"><div>비교 항목</div><div>Wheel Neon</div><div>반사판·일반 캡</div></div>
-          <div class="c-row"><div><strong>옆에서도 보임</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-          <div class="c-row"><div><strong>달리면 자동 점등</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-          <div class="c-row"><div><strong>공구 없이 장착</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-          <div class="c-row"><div><strong>색상 선택 (4색)</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-          <div class="c-row"><div><strong>배터리 교체 가능</strong></div><div class="yes">✓</div><div class="no">✕</div></div>
-          <div class="c-row"><div><strong>생활방수</strong></div><div class="yes">✓</div><div class="yes">✓</div></div>
+        <div class="table-box">
+          <div class="t-row head"><div>비교 항목</div><div>TurnBeam™</div><div>일반 후미등</div></div>
+          <div class="t-row"><div><strong>바닥 화살표 투사</strong></div><div class="y">✓</div><div class="n">✕</div></div>
+          <div class="t-row"><div><strong>앰버 좌·우 방향지시</strong></div><div class="y">✓</div><div class="n">✕</div></div>
+          <div class="t-row"><div><strong>무선 핸들바 리모컨</strong></div><div class="y">✓</div><div class="n">✕</div></div>
+          <div class="t-row"><div><strong>두 손으로 핸들 잡고 신호</strong></div><div class="y">✓</div><div class="n">✕</div></div>
+          <div class="t-row"><div><strong>레드 후미등 상시 점등</strong></div><div class="y">✓</div><div>✓</div></div>
+          <div class="t-row"><div><strong>USB-C 충전 · 1200mAh</strong></div><div class="y">✓</div><div class="n">✕</div></div>
+          <div class="t-row"><div><strong>IPX5 생활방수</strong></div><div class="y">✓</div><div class="n">✕</div></div>
+          <div class="t-row"><div><strong>6가지 라이트 모드</strong></div><div class="y">✓</div><div class="n">✕</div></div>
         </div>
-      </div><!-- /p-wheel compare -->
+      </div>
     </section>
 
-    <!-- 장착 가이드 -->
-    <section class="container" id="install">
-      <div class="pane p-beam">
-      <div class="sec-head">
-        <div class="sec-eyebrow">SETUP IN 3 MINUTES</div>
-        <h2>장착 3단계</h2>
-        <p>공구도, 배선도 필요 없습니다. 받자마자 3분이면 끝.</p>
-      </div>
-      <div class="steps-grid">
-        <div class="step-card">
-          <img src="mounted-day.jpg" alt="시트포스트에 장착" />
-          <div class="step-body">
-            <h3><span class="step-num">1</span>안장 아래에 걸기</h3>
-            <p>시트포스트 브래킷을 안장 바로 아래에 대고 실리콘 스트랩으로 단단히 조입니다. 렌치 없이 손으로 조이는 방식.</p>
-          </div>
+    <!-- ── 장착 ── -->
+    <section class="block" id="install">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Setup</p>
+          <h2>장착은 3분</h2>
+          <p>공구도, 배선도 필요 없습니다. 받자마자 3분이면 끝.</p>
         </div>
-        <div class="step-card">
-          <img src="remote-hand.jpg" alt="핸들바에 리모컨 장착" />
-          <div class="step-body">
-            <h3><span class="step-num">2</span>리모컨은 엄지 아래로</h3>
+        <div class="steps">
+          <div class="step">
+            <img src="mounted-day.jpg" alt="시트포스트에 장착" />
+            <h3><span class="no">1</span>안장 아래에 걸기</h3>
+            <p>시트포스트 브래킷을 안장 바로 아래에 대고 실리콘 스트랩으로 조입니다. 렌치 없이 손으로 조이는 방식.</p>
+          </div>
+          <div class="step">
+            <img src="remote-hand.jpg" alt="핸들바에 리모컨 장착" />
+            <h3><span class="no">2</span>리모컨은 엄지 아래로</h3>
             <p>무선 리모컨을 핸들바 왼쪽, 엄지가 닿는 자리에 스트랩으로 고정합니다. 워치 배터리는 이미 들어 있습니다.</p>
           </div>
-        </div>
-        <div class="step-card">
-          <img src="arrow-road.jpg" alt="화살표 투사 확인" />
-          <div class="step-body">
-            <h3><span class="step-num">3</span>버튼을 눌러 확인</h3>
+          <div class="step">
+            <img src="arrow-road.jpg" alt="화살표 투사 확인" />
+            <h3><span class="no">3</span>버튼을 눌러 확인</h3>
             <p>전원을 켜고 좌·우 버튼을 눌러 바닥 화살표를 확인하세요. 처음 사용 전에는 USB-C로 완충해 주세요.</p>
           </div>
         </div>
       </div>
-      </div><!-- /p-beam install -->
-
-      <div class="pane p-wheel">
-        <div class="sec-head">
-          <div class="sec-eyebrow">SET UP IN 10 SECONDS</div>
-          <h2>장착 10초</h2>
-          <p>공구도, 설명서 읽을 일도 없습니다. 받자마자 바로 끼우세요.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <img src="wheel-install.jpg" alt="밸브 캡 풀기" />
-            <div class="step-body">
-              <h3><span class="step-num">1</span>기존 밸브 캡 빼기</h3>
-              <p>바퀴 공기 넣는 밸브에 끼워져 있는 캡을 손으로 돌려 빼둡니다. 버리지 말고 챙겨 두세요.</p>
-            </div>
-          </div>
-          <div class="step-card">
-            <img src="wheel-tire.jpg" alt="밸브에 라이트 장착" />
-            <div class="step-body">
-              <h3><span class="step-num">2</span>라이트 돌려 끼우기</h3>
-              <p>네온 라이트를 밸브에 손으로 돌려 끼웁니다. 렌치가 필요 없고, 너무 세게 조이지 않아도 됩니다.</p>
-            </div>
-          </div>
-          <div class="step-card">
-            <img src="wheel-ring.jpg" alt="네온 링 점등 확인" />
-            <div class="step-body">
-              <h3><span class="step-num">3</span>절연 필름 빼고 달리기</h3>
-              <p>처음엔 켜지지 않는 게 정상입니다. 몸체 안 절연 필름을 빼고 바퀴를 돌리면 바로 불이 들어옵니다.</p>
-            </div>
-          </div>
-        </div>
-      </div><!-- /p-wheel install -->
     </section>
 
-    <!-- 후기 -->
-    <section class="container" id="reviews">
-      <div class="pane p-beam">
-      <div class="sec-head">
-        <div class="sec-eyebrow">VERIFIED REVIEWS · 4.8 / 5.0</div>
-        <h2>실제 구매자 후기</h2>
-        <p>실제로 구매하신 분들이 올려 주신 사진 후기입니다. 카드를 누르면 사진과 전체 내용이 펼쳐집니다.</p>
-      </div>
-      <div class="reviews-grid">
-        <div class="rev-card">
-          <div class="rev-top"><span class="stars">★★★★★</span><span>1세트 · 포토후기</span></div>
-          <div class="rev-photos"><img src="rev-buyer-01.jpg" alt="개봉 후 불 켜본 사진" /><img src="rev-buyer-02.jpg" alt="구성품 놓은 사진" /></div>
-          <h3>불 켜보고 놀랐음</h3>
-          <p>받자마자 거실 바닥에 비춰봤는데 화살표가 생각보다 크고 선명해요. 리모컨도 누르니까 바로 작동. 설명서가 한글이라 설치도 금방 했습니다.</p>
-          <div class="rev-meta"><strong>박*진</strong> · 2026.11.28 · 구매 인증</div>
+    <!-- ── 후기 ── -->
+    <section class="block tint" id="reviews">
+      <div class="wrap">
+        <div class="rev-head">
+          <div>
+            <p class="eyebrow">Real Reviews</p>
+            <h2 style="font-size:22px; font-weight:800; letter-spacing:-0.03em; margin-top:8px;">구매자 포토후기</h2>
+            <p style="font-size:13px; color:var(--sub); margin-top:6px;">실제로 구매하신 분들이 올려 주신 사진 후기입니다.</p>
+          </div>
+          <div class="rev-score">
+            <strong>4.8</strong>
+            <span>★★★★★ · 포토후기 8건</span>
+          </div>
         </div>
-        <div class="rev-card">
-          <div class="rev-top"><span class="stars">★★★★★</span><span>1세트 · 포토후기</span></div>
-          <div class="rev-photos one"><img src="rev-buyer-05.jpg" alt="야간 자전거 후미등 사진" /></div>
-          <h3>출퇴근길에 뒤차가 확실히 비켜줌</h3>
-          <p>국도라 어두운데 이거 켜면 바닥에 화살표가 생겨서 뒤에서 오는 차가 미리 속도를 줄여요. 손 들고 신호할 때보다 훨씬 편함. 배터리는 사흘에 한 번 충전하는 정도입니다.</p>
-          <div class="rev-meta"><strong>자전거밤길**</strong> · 2026.11.30 · 구매 인증</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-top"><span class="stars">★★★★☆</span><span>1세트 · 포토후기</span></div>
-          <div class="rev-photos"><img src="rev-buyer-07.jpg" alt="구성품 전체 사진" /><img src="rev-buyer-03.jpg" alt="박스 구성품 사진" /></div>
-          <h3>리모컨이 건전지식인 건 아쉬움</h3>
-          <p>본체, 리모컨, 케이블, 설명서 다 들어 있어요. 리모컨은 충전식이 아니라 CR2032 건전지(포함)라 나중에 따로 사야 하는 게 좀 아쉽습니다. 설치는 브래킷 끼우고 스트랩 조이면 끝.</p>
-          <div class="rev-meta"><strong>이*훈</strong> · 2026.12.01 · 구매 인증</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-top"><span class="stars">★★★★★</span><span>1세트 · 포토후기</span></div>
-          <div class="rev-photos one"><img src="rev-buyer-08.jpg" alt="MTB 장착 후 야간 사진" /></div>
-          <h3>MTB에 달았습니다</h3>
-          <p>시트포스트가 두꺼워서 브래킷 위치 잡는 데만 조금 걸렸고 나머지는 쉬웠어요. 밤에 집 앞에서 테스트해봤는데 화살표 잘 보입니다.</p>
-          <div class="rev-meta"><strong>김*우</strong> · 2026.12.01 · 구매 인증</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-top"><span class="stars">★★★★★</span><span>1세트 · 포토후기</span></div>
-          <div class="rev-photos one"><img src="rev-buyer-06.jpg" alt="거실 바닥에 비춘 사진" /></div>
-          <h3>화살표 밝기 실화임</h3>
-          <p>거실 타일에 비춰봤는데 이 정도. 어두운 데서 보면 더 선명해요. 대낮에는 잘 안 보이니까 밤에 쓰는 용도로 생각하시면 됩니다.</p>
-          <div class="rev-meta"><strong>최*영</strong> · 2026.12.02 · 구매 인증</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-top"><span class="stars">★★★★☆</span><span>1세트 · 포토후기</span></div>
-          <div class="rev-photos one"><img src="rev-buyer-09.jpg" alt="핸들바 장착 사진" /></div>
-          <h3>소리가 커서 놀랄 수 있음</h3>
-          <p>핸들바에 폰 거치대랑 같이 달았는데 자리 잘 잡혔어요. 다만 깜빡이 켤 때 삐- 소리가 꽤 커서 밤에 조용한 길에서는 좀 놀랍니다. 뒤에 오는 자전거가 알아채긴 확실해요.</p>
-          <div class="rev-meta"><strong>정*아</strong> · 2026.12.03 · 구매 인증</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-top"><span class="stars">★★★★★</span><span>1+1 듀오 · 포토후기</span></div>
-          <div class="rev-photos"><img src="rev-buyer-10.jpg" alt="듀오 구성품 사진" /><img src="rev-buyer-11.jpg" alt="제품 박스 사진" /></div>
-          <h3>두 대 사서 하나는 동생 자전거에</h3>
-          <p>듀오로 사서 제 자전거랑 동생 자전거에 하나씩 달았어요. 포장 꼼꼼하고 구성품도 빠짐없이 왔습니다. 이 가격이면 만족.</p>
-          <div class="rev-meta"><strong>한*석</strong> · 2026.12.04 · 구매 인증</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-top"><span class="stars">★★★★★</span><span>1세트 · 포토후기</span></div>
-          <div class="rev-photos one"><img src="rev-buyer-04.jpg" alt="제품 박스 사진" /></div>
-          <h3>박스가 살짝 눌려 왔는데 제품은 이상 없음</h3>
-          <p>택배 받을 때 박스 모서리가 좀 찌그러져 있었는데 안에 완충재가 있어서 제품은 멀쩡했어요. 비 오는 날 잠깐 맞았는데 아직 잘 켜집니다.</p>
-          <div class="rev-meta"><strong>김*진</strong> · 2026.12.04 · 구매 인증</div>
-        </div>
-      </div>
-      </div><!-- /p-beam reviews -->
 
-      <div class="pane p-wheel">
-        <div class="sec-head">
-          <div class="sec-eyebrow">VERIFIED REVIEWS · 평균 4.5 / 5.0</div>
-          <h2>실제 구매자 후기</h2>
-          <p>알리익스프레스 판매 페이지에 구매자가 직접 올린 사진 후기입니다. 카드를 누르면 사진과 전체 내용이 펼쳐집니다.</p>
-        </div>
-        <div class="reviews-grid">
-          <div class="rev-card">
-            <div class="rev-top"><span class="stars">★★★★★</span><span>2개 · 포토후기</span></div>
-            <div class="rev-photos one"><img src="wheel-rev-01.jpg" alt="밤에 바퀴를 돌려본 사진" /></div>
-            <h3>밤에 진짜 바퀴가 파래져요</h3>
-            <p>처음엔 장난감인가 했는데, 밤에 끌고 나가서 한 바퀴 돌려보니 바퀴가 통째로 파랗게 휘어 보입니다. 멈추면 알아서 꺼지니까 배터리도 덜 먹을 것 같아요.</p>
-            <div class="rev-meta"><strong>김*현</strong> · 2026.11.29 · 구매 인증</div>
-          </div>
-          <div class="rev-card">
-            <div class="rev-top"><span class="stars">★★★★★</span><span>4개 · 포토후기</span></div>
-            <div class="rev-photos one"><img src="wheel-rev-02.jpg" alt="네온 링이 그려진 바퀴" /></div>
-            <h3>골목에서 나오는 차가 서행해요</h3>
-            <p>골목에서 차가 나올 때마다 아슬아슬했는데 이거 달고 나서는 확실히 속도를 줄이더라고요. 장착은 캡 빼고 돌려 끼우면 끝, 30초도 안 걸렸습니다.</p>
-            <div class="rev-meta"><strong>이*석</strong> · 2026.12.01 · 구매 인증</div>
-          </div>
-          <div class="rev-card">
-            <div class="rev-top"><span class="stars">★★★★☆</span><span>2개 · 포토후기</span></div>
-            <div class="rev-photos one"><img src="wheel-rev-03.jpg" alt="낮에 장착한 모습" /></div>
-            <h3>낮에는 잘 안 보이는 게 맞아요</h3>
-            <p>낮에 찍으면 이 정도예요. 원래 밤에 보라고 만든 물건이라 그렇고, 캡 자체에 색이 있어서 자전거 꾸미는 맛은 있습니다. 밤에는 확실히 밝고요.</p>
-            <div class="rev-meta"><strong>박*지</strong> · 2026.11.27 · 구매 인증</div>
-          </div>
-          <div class="rev-card">
-            <div class="rev-top"><span class="stars">★★★★★</span><span>4개 · 포토후기</span></div>
-            <div class="rev-photos one"><img src="wheel-rev-04.jpg" alt="어두운 곳에서 켜본 사진" /></div>
-            <h3>손에 들고 찍어봤습니다</h3>
-            <p>불 끄고 찍은 사진인데 실제로도 이 정도 나와요. 보정한 것도 아니고 그냥 이 색 그대로입니다. 형광 초록이라 밤에 눈에 확 들어옵니다.</p>
-            <div class="rev-meta"><strong>정*우</strong> · 2026.12.02 · 구매 인증</div>
-          </div>
-          <div class="rev-card">
-            <div class="rev-top"><span class="stars">★★★★★</span><span>2개 · 포토후기</span></div>
-            <div class="rev-photos one"><img src="wheel-rev-05.jpg" alt="포장을 열어본 사진" /></div>
-            <h3>포장은 소박한데 구성은 다 있어요</h3>
-            <p>비닐 파우치에 2개 들어 있고 배터리도 이미 끼워져 와요. 처음에 안 켜져서 불량인 줄 알았는데 절연 필름이 안 빠져 있었더라고요. 그거 빼니까 바로 들어옵니다.</p>
-            <div class="rev-meta"><strong>최*나</strong> · 2026.11.30 · 구매 인증</div>
-          </div>
-          <div class="rev-card">
-            <div class="rev-top"><span class="stars">★★★★☆</span><span>2개 · 포토후기</span></div>
-            <div class="rev-photos one"><img src="wheel-rev-06.jpg" alt="밸브에 장착한 모습" /></div>
-            <h3>프레스타 밸브엔 안 맞아요</h3>
-            <p>제 로드바이크는 프레스타라서 그냥은 안 들어가고 어댑터를 따로 사야 했습니다. MTB랑 생활자전거는 바로 맞아요. 프레스타 쓰시는 분은 미리 확인하세요.</p>
-            <div class="rev-meta"><strong>한*수</strong> · 2026.12.03 · 구매 인증</div>
-          </div>
-        </div>
-      </div><!-- /p-wheel reviews -->
-    </section>
-
-    <!-- 주문서 -->
-    <section class="container" id="checkout-section">
-      <div class="sec-head">
-        <div class="sec-eyebrow">DIRECT BANK TRANSFER</div>
-        <h2>배송지 입력 및 계좌이체 주문</h2>
-        <p>배송 정보를 입력하고 결제하기를 누르면 <strong style="color:#ffd88c;">국민은행 입금 계좌</strong>와 <strong style="color:#ffd88c;">주문확인서</strong>가 바로 표시됩니다.</p>
-      </div>
-
-      <form id="orderForm" class="checkout-grid">
-        <div>
-          <div class="panel">
-            <div class="panel-title"><span class="num-badge">1</span> 배송지 정보</div>
-            <div class="field"><label>수령인 이름 *</label><input type="text" id="oName" placeholder="홍길동" required /></div>
-            <div class="field"><label>연락처 *</label><input type="tel" id="oPhone" placeholder="010-0000-0000" required /></div>
-            <div class="field"><label>우편번호 *</label><input type="text" id="oZip" placeholder="우편번호 (예: 06236)" required /></div>
-            <div class="field"><label>기본 주소 *</label><input type="text" id="oAddr1" placeholder="기본 주소 (도로명 또는 지번 주소)" required /></div>
-            <div class="field"><label>상세 주소 *</label><input type="text" id="oAddr2" placeholder="상세 주소 (동, 호수 등)" required /></div>
-            <div class="field">
-              <label>개인통관고유부호 (선택)</label>
-              <input type="text" id="oPccc" placeholder="예: P123456789012 (모르시면 비워 두세요)" maxlength="13" inputmode="text" autocomplete="off" spellcheck="false" />
-              <small style="display:block; font-size:11px; color:var(--muted); margin-top:4px; line-height:1.5;">모르시면 비워 두셔도 됩니다 · 출고 전 연락드려요 · 해외 직구 통관에 쓰이는 번호입니다</small>
-              <a href="https://unipass.customs.go.kr/csp/persIndex.do" target="_blank" rel="noopener" style="display:inline-block; margin-top:6px; font-size:11.5px; font-weight:800; color:#ffc247; text-decoration:underline; text-underline-offset:2px;">🔎 관세청 유니패스에서 10초 만에 조회 →</a>
-              <div id="pcccMsg" style="display:none; font-size:11.5px; color:#ffb4a8; margin-top:5px; font-weight:700; line-height:1.5;"></div>
-            </div>
-            <div class="field">
-              <label>배송 메모 (선택)</label>
-              <select id="oMemoSelect">
-                <option value="">배송 요청사항을 선택해주세요</option>
-                <option value="문 앞에 놓아주세요.">문 앞에 놓아주세요.</option>
-                <option value="부재 시 경비실에 맡겨주세요.">부재 시 경비실에 맡겨주세요.</option>
-                <option value="배송 전 미리 연락 부탁드립니다.">배송 전 미리 연락 부탁드립니다.</option>
-                <option value="파손 주의 상품이니 안전하게 배송해주세요.">파손 주의 상품이니 안전하게 배송해주세요.</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-title"><span class="num-badge">2</span> 결제 방식 및 입금자 확인</div>
-            <div style="background:rgba(255,176,31,0.08); border:1px solid var(--amber-line); border-radius:12px; padding:12px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
-              <div>
-                <strong style="font-size:13.5px; display:block;">무통장입금 (계좌이체)</strong>
-                <small style="font-size:11.5px; color:var(--muted);">주문 완료 즉시 국민은행 계좌번호가 안내됩니다.</small>
+        <div class="reviews">
+          <article class="review open">
+            <button type="button" class="rev-toggle" aria-expanded="true">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rev-title">불 켜보고 놀랐음</span>
+              <span class="rev-name">박*진</span>
+              <span class="rev-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="rev-body">
+              <div class="rev-photos">
+                <img src="rev-buyer-01.jpg" alt="개봉 후 불 켜본 사진" />
+                <img src="rev-buyer-02.jpg" alt="구성품 놓은 사진" />
               </div>
-              <span class="tag-amber" style="font-size:10.5px; white-space:nowrap;">수수료 0원</span>
+              <p>받자마자 거실 바닥에 비춰봤는데 화살표가 생각보다 크고 선명해요. 리모컨도 누르니까 바로 작동. 설명서가 한글이라 설치도 금방 했습니다.</p>
+              <div class="rev-meta">2026.11.28 · 기본 단품 1세트 · 구매 인증</div>
             </div>
-            <div class="field">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                <label style="margin:0;">실제 입금자명 *</label>
-                <button type="button" class="inline-btn" id="sameNameBtn">수령인 이름과 동일하게 입력</button>
+          </article>
+
+          <article class="review">
+            <button type="button" class="rev-toggle" aria-expanded="false">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rev-title">출퇴근길에 뒤차가 확실히 비켜줌</span>
+              <span class="rev-name">자전거밤길**</span>
+              <span class="rev-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="rev-body">
+              <div class="rev-photos one">
+                <img src="rev-buyer-05.jpg" alt="야간 자전거 후미등 사진" />
               </div>
-              <input type="text" id="oDepositor" placeholder="실제 입금하실 분 성함" required />
+              <p>국도라 어두운데 이거 켜면 바닥에 화살표가 생겨서 뒤에서 오는 차가 미리 속도를 줄여요. 손 들고 신호할 때보다 훨씬 편함. 배터리는 사흘에 한 번 충전하는 정도입니다.</p>
+              <div class="rev-meta">2026.11.30 · 기본 단품 1세트 · 구매 인증</div>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <div class="summary-card">
-          <h3 style="font-size:16px; font-weight:900; margin-bottom:12px;">최종 주문 내역</h3>
-          <div style="background:#07080c; border:1px solid var(--line-2); border-radius:12px; padding:12px;">
-            <strong id="sumProdName" style="font-size:13.5px; display:block;">TurnBeam™ 자전거 레이저 방향지시등</strong>
-            <div id="sumOptionText" style="font-size:12px; color:var(--muted); margin-top:3px;">기본 단품 1세트 × 1</div>
-            <div id="sumColorRow" style="display:none; font-size:12px; color:var(--muted); margin-top:2px;">색상: <b id="sumColorText" style="color:var(--ink-2);">블루</b></div>
-            <div id="sumUnitText" style="font-size:15px; font-weight:900; margin-top:6px; color:var(--amber);">39,900원</div>
-          </div>
-
-          <div style="margin-top:14px; font-size:12px; font-weight:800;">할인 쿠폰 코드 <span style="color:var(--muted); font-weight:600;">· 지정 코드 전용</span></div>
-          <div class="coupon-row">
-            <input type="text" id="couponInput" placeholder="비밀 할인 쿠폰 코드를 입력하세요" />
-            <button type="button" id="applyCouponBtn">적용</button>
-          </div>
-          <div id="couponMsg" style="font-size:11.5px; min-height:18px; margin-top:4px;"></div>
-
-          <div class="sum-lines">
-            <div class="row"><span>상품 금액</span><span id="subTotalText">39,900원</span></div>
-            <div class="row"><span>정가 대비 절약</span><span id="saveText" style="color:#4ade80;">16,000원</span></div>
-            <div class="row" id="discountRow" style="display:none; color:#ffc85e; font-weight:800;">
-              <span id="discountLabel">쿠폰 할인</span><span id="discountAmount">-0원</span>
+          <article class="review">
+            <button type="button" class="rev-toggle" aria-expanded="false">
+              <span class="stars" aria-hidden="true">★★★★☆</span>
+              <span class="rev-title">리모컨이 건전지식인 건 아쉬움</span>
+              <span class="rev-name">이*훈</span>
+              <span class="rev-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="rev-body">
+              <div class="rev-photos">
+                <img src="rev-buyer-07.jpg" alt="구성품 전체 사진" />
+                <img src="rev-buyer-03.jpg" alt="박스 구성품 사진" />
+              </div>
+              <p>본체, 리모컨, 케이블, 설명서 다 들어 있어요. 리모컨은 충전식이 아니라 CR2032 건전지(포함)라 나중에 따로 사야 하는 게 좀 아쉽습니다. 설치는 브래킷 끼우고 스트랩 조이면 끝.</p>
+              <div class="rev-meta">2026.12.01 · 기본 단품 1세트 · 구매 인증</div>
             </div>
-            <div class="row"><span>배송비</span><span>0원 (전 상품 무료배송)</span></div>
-            <div class="row total"><span>최종 입금금액</span><span id="finalTotalText">39,900원</span></div>
-          </div>
+          </article>
 
-          <button type="submit" class="cta-big" style="margin-top:14px;">결제하기 (주문 완료)</button>
-          <p style="font-size:11px; color:var(--muted); margin-top:10px; text-align:center; line-height:1.6;">
-            주문 완료 시 국민은행 입금 계좌와 주문확인서가 표시됩니다. 입금 후 <strong style="color:var(--ink-2);">인스타그램 @turnbeamkr</strong> DM 주시면 배송 상황을 바로 안내해 드립니다.
-          </p>
+          <article class="review">
+            <button type="button" class="rev-toggle" aria-expanded="false">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rev-title">MTB에 달았습니다</span>
+              <span class="rev-name">김*우</span>
+              <span class="rev-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="rev-body">
+              <div class="rev-photos one">
+                <img src="rev-buyer-08.jpg" alt="MTB 장착 후 야간 사진" />
+              </div>
+              <p>시트포스트가 두꺼워서 브래킷 위치 잡는 데만 조금 걸렸고 나머지는 쉬웠어요. 밤에 집 앞에서 테스트해봤는데 화살표 잘 보입니다.</p>
+              <div class="rev-meta">2026.12.01 · 기본 단품 1세트 · 구매 인증</div>
+            </div>
+          </article>
+
+          <article class="review">
+            <button type="button" class="rev-toggle" aria-expanded="false">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rev-title">화살표 밝기 실화임</span>
+              <span class="rev-name">최*영</span>
+              <span class="rev-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="rev-body">
+              <div class="rev-photos one">
+                <img src="rev-buyer-06.jpg" alt="거실 바닥에 비춘 사진" />
+              </div>
+              <p>거실 타일에 비춰봤는데 이 정도. 어두운 데서 보면 더 선명해요. 대낮에는 잘 안 보이니까 밤에 쓰는 용도로 생각하시면 됩니다.</p>
+              <div class="rev-meta">2026.12.02 · 기본 단품 1세트 · 구매 인증</div>
+            </div>
+          </article>
+
+          <article class="review">
+            <button type="button" class="rev-toggle" aria-expanded="false">
+              <span class="stars" aria-hidden="true">★★★★☆</span>
+              <span class="rev-title">소리가 커서 놀랄 수 있음</span>
+              <span class="rev-name">정*아</span>
+              <span class="rev-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="rev-body">
+              <div class="rev-photos one">
+                <img src="rev-buyer-09.jpg" alt="핸들바 장착 사진" />
+              </div>
+              <p>핸들바에 폰 거치대랑 같이 달았는데 자리 잘 잡혔어요. 다만 깜빡이 켤 때 삐- 소리가 꽤 커서 밤에 조용한 길에서는 좀 놀랍니다. 뒤에 오는 자전거가 알아채긴 확실해요.</p>
+              <div class="rev-meta">2026.12.03 · 기본 단품 1세트 · 구매 인증</div>
+            </div>
+          </article>
+
+          <article class="review">
+            <button type="button" class="rev-toggle" aria-expanded="false">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rev-title">두 대 사서 하나는 동생 자전거에</span>
+              <span class="rev-name">한*석</span>
+              <span class="rev-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="rev-body">
+              <div class="rev-photos">
+                <img src="rev-buyer-10.jpg" alt="듀오 구성품 사진" />
+                <img src="rev-buyer-11.jpg" alt="제품 박스 사진" />
+              </div>
+              <p>듀오로 사서 제 자전거랑 동생 자전거에 하나씩 달았어요. 포장 꼼꼼하고 구성품도 빠짐없이 왔습니다. 이 가격이면 만족.</p>
+              <div class="rev-meta">2026.12.04 · 1+1 듀오 세트 · 구매 인증</div>
+            </div>
+          </article>
+
+          <article class="review">
+            <button type="button" class="rev-toggle" aria-expanded="false">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="rev-title">박스가 살짝 눌려 왔는데 제품은 이상 없음</span>
+              <span class="rev-name">김*진</span>
+              <span class="rev-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="rev-body">
+              <div class="rev-photos one">
+                <img src="rev-buyer-04.jpg" alt="제품 박스 사진" />
+              </div>
+              <p>택배 받을 때 박스 모서리가 좀 찌그러져 있었는데 안에 완충재가 있어서 제품은 멀쩡했어요. 비 오는 날 잠깐 맞았는데 아직 잘 켜집니다.</p>
+              <div class="rev-meta">2026.12.04 · 기본 단품 1세트 · 구매 인증</div>
+            </div>
+          </article>
         </div>
-      </form>
+      </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="container" id="faq">
-      <div class="pane p-beam">
-      <div class="sec-head">
-        <div class="sec-eyebrow">FAQ</div>
-        <h2>자주 묻는 질문</h2>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button type="button" class="faq-q">낮에도 화살표가 보이나요? <span class="faq-plus">+</span></button>
-          <div class="faq-a">화살표 투사는 해 질 무렵·밤·터널·어두운 새벽에 가장 선명합니다. 대낮 정면 햇빛 아래에서는 옅어지지만, 앰버 방향지시등과 레드 후미등은 계속 깜빡여 신호 기능은 그대로 유지됩니다.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q">충전은 얼마나 자주 해야 하나요? <span class="faq-plus">+</span></button>
-          <div class="faq-a">1200mAh 배터리로 최대 16시간 사용할 수 있습니다. 매일 1시간씩 쓴다면 일주일 이상 충전 없이 사용 가능하며, USB-C 케이블로 스마트폰 충전기에서 충전합니다. 리모컨은 워치 배터리(CR2032)로 동작하며 교체형입니다.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q">비 오는 날에도 써도 되나요? <span class="faq-plus">+</span></button>
-          <div class="faq-a">IPX5 생활방수 등급으로 가벼운 비와 물튀김은 문제없습니다. 다만 물에 담그거나 고압 세척기를 직접 대는 것은 피해 주세요.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q">제 자전거에 장착할 수 있나요? <span class="faq-plus">+</span></button>
-          <div class="faq-a">안장 아래 시트포스트에 장착하는 방식으로, 일반적인 22~32mm 시트포스트에 맞습니다. 실리콘 스트랩으로 조이기 때문에 공구가 필요 없고, 탈부착도 간단해 자전거를 바꿔도 그대로 옮겨 쓸 수 있습니다.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q">배송은 얼마나 걸리나요? <span class="faq-plus">+</span></button>
-          <div class="faq-a">해외 직구 상품이라 입금 확인 즉시 해외로 직발송되며, 영업일 기준 평균 5~9일 정도 걸립니다. 통관·현지 택배 사정에 따라 1~3일 더 걸릴 수 있습니다. 개인통관고유부호를 모르시면 비워 두셔도 되고, 출고 전에 연락드려 확인해 드립니다.</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q">파손되거나 안 될 때는요? <span class="faq-plus">+</span></button>
-          <div class="faq-a">수령 후 7일 이내에 제품 사진을 @turnbeamkr DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다. 해외 발주 전에는 전액 취소도 가능합니다.</div>
-        </div>
-      </div><!-- /faq-list -->
-      </div><!-- /p-beam faq -->
-
-      <div class="pane p-wheel">
+    <!-- ── 주문서 ── -->
+    <section class="block" id="checkout-section">
+      <div class="wrap">
         <div class="sec-head">
-          <div class="sec-eyebrow">FAQ</div>
+          <p class="eyebrow">Order</p>
+          <h2>주문서 작성</h2>
+          <p>배송 정보를 입력하고 결제하기를 누르면 입금 계좌와 주문확인서가 바로 표시됩니다.</p>
+        </div>
+
+        <form id="orderForm" class="checkout">
+          <div>
+            <div class="card">
+              <div class="card-title"><span class="step-no">1</span>배송지 정보</div>
+              <div class="field">
+                <label for="oName">수령인 이름 *</label>
+                <input type="text" id="oName" placeholder="홍길동" required />
+              </div>
+              <div class="field">
+                <label for="oPhone">연락처 *</label>
+                <input type="tel" id="oPhone" placeholder="010-0000-0000" required />
+              </div>
+              <div class="field">
+                <label for="oZip">우편번호 *</label>
+                <input type="text" id="oZip" placeholder="우편번호 (예: 06236)" required />
+              </div>
+              <div class="field">
+                <label for="oAddr1">기본 주소 *</label>
+                <input type="text" id="oAddr1" placeholder="도로명 또는 지번 주소" required />
+              </div>
+              <div class="field">
+                <label for="oAddr2">상세 주소 *</label>
+                <input type="text" id="oAddr2" placeholder="동, 호수 등" required />
+              </div>
+              <div class="field">
+                <label for="oPccc">개인통관고유부호 <span class="opt-mark">(선택)</span></label>
+                <input type="text" id="oPccc" placeholder="예: P123456789012" maxlength="13" inputmode="text" autocomplete="off" spellcheck="false" />
+                <span class="hint">모르시면 비워 두셔도 됩니다 · 출고 전 연락드려요 · 해외 직구 통관에 쓰이는 번호입니다</span>
+                <a class="link" href="https://unipass.customs.go.kr/csp/persIndex.do" target="_blank" rel="noopener">관세청 유니패스에서 10초 만에 조회 →</a>
+                <div class="err" id="pcccMsg"></div>
+              </div>
+              <div class="field">
+                <label for="oMemoSelect">배송 메모 <span class="opt-mark">(선택)</span></label>
+                <select id="oMemoSelect">
+                  <option value="">배송 요청사항을 선택해주세요</option>
+                  <option value="문 앞에 놓아주세요.">문 앞에 놓아주세요.</option>
+                  <option value="부재 시 경비실에 맡겨주세요.">부재 시 경비실에 맡겨주세요.</option>
+                  <option value="배송 전 미리 연락 부탁드립니다.">배송 전 미리 연락 부탁드립니다.</option>
+                  <option value="파손 주의 상품이니 안전하게 배송해주세요.">파손 주의 상품이니 안전하게 배송해주세요.</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title"><span class="step-no">2</span>결제 방식</div>
+              <div class="pay-box">
+                <div>
+                  <strong>무통장입금 (계좌이체)</strong>
+                  <small>주문 완료 즉시 국민은행 계좌번호가 안내됩니다.</small>
+                </div>
+                <span class="fee">수수료 0원</span>
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="oDepositor">실제 입금자명 *</label>
+                  <button type="button" class="text-btn" id="sameNameBtn">수령인과 동일</button>
+                </div>
+                <input type="text" id="oDepositor" placeholder="실제 입금하실 분 성함" required />
+              </div>
+            </div>
+          </div>
+
+          <aside class="sum-card">
+            <h3>주문 내역</h3>
+            <div class="sum-prod">
+              <strong id="sumProdName">TurnBeam™ 자전거 레이저 방향지시등</strong>
+              <div class="opt-text" id="sumOptionText">기본 단품 1세트 × 1</div>
+              <div class="unit" id="sumUnitText">39,900원</div>
+            </div>
+
+            <div class="coupon-label">할인 쿠폰 <span>· 지정 코드 전용</span></div>
+            <div class="coupon-row">
+              <input type="text" id="couponInput" placeholder="쿠폰 코드 입력" />
+              <button type="button" id="applyCouponBtn">적용</button>
+            </div>
+            <div id="couponMsg"></div>
+
+            <div class="sum-lines">
+              <div class="row"><span>상품 금액</span><b id="subTotalText">39,900원</b></div>
+              <div class="row"><span>정가 대비 절약</span><b id="saveText">16,000원</b></div>
+              <div class="row" id="discountRow" style="display:none; color:var(--accent);">
+                <span id="discountLabel">쿠폰 할인</span><b id="discountAmount" style="color:var(--accent);">-0원</b>
+              </div>
+              <div class="row"><span>배송비</span><b>0원 (무료배송)</b></div>
+              <div class="row total"><span>최종 입금금액</span><span id="finalTotalText">39,900원</span></div>
+            </div>
+
+            <button type="submit" class="btn btn-black">결제하기 (주문 완료)</button>
+            <p class="sum-note">주문 완료 시 국민은행 입금 계좌와 주문확인서가 표시됩니다.<br />입금 후 <strong>@turnbeamkr</strong> DM 주시면 배송 상황을 안내해 드립니다.</p>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="block tint" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">FAQ</p>
           <h2>자주 묻는 질문</h2>
         </div>
-        <div class="faq-list">
+        <div class="faq">
           <div class="faq-item">
-            <button type="button" class="faq-q">프레스타(프랑스식) 밸브에도 맞나요? <span class="faq-plus">+</span></button>
-            <div class="faq-a">미국식(슈레이더)과 영국식(던롭) 밸브에는 그대로 맞습니다. 프레스타(프랑스식)는 밸브가 얇아서 그대로는 끼워지지 않고, 프레스타→슈레이더 어댑터를 끼운 뒤 장착해야 합니다. 로드바이크를 쓰신다면 어댑터를 함께 준비해 주세요.</div>
+            <button type="button" class="faq-q">낮에도 화살표가 보이나요? <span class="pm" aria-hidden="true">+</span></button>
+            <div class="faq-a">화살표 투사는 해 질 무렵·밤·터널·어두운 새벽에 가장 선명합니다. 대낮 정면 햇빛 아래에서는 옅어지지만, 앰버 방향지시등과 레드 후미등은 계속 깜빡여 신호 기능은 그대로 유지됩니다.</div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">배터리는 얼마나 가나요? <span class="faq-plus">+</span></button>
-            <div class="faq-a">제품 하나에 LR41 버튼 배터리 3개가 들어 있습니다. 한 번에 오래 켜 두기보다 달릴 때만 켜지는 방식이라, 매일 30분~1시간 정도 탄다면 몇 달은 쓰는 정도입니다. 다 닳으면 동네 문구점이나 다이소에서 LR41을 구해 직접 갈아 끼울 수 있습니다.</div>
+            <button type="button" class="faq-q">충전은 얼마나 자주 해야 하나요? <span class="pm" aria-hidden="true">+</span></button>
+            <div class="faq-a">1200mAh 배터리로 최대 16시간 사용할 수 있습니다. 매일 1시간씩 쓴다면 일주일 이상 충전 없이 사용 가능하며, USB-C 케이블로 스마트폰 충전기에서 충전합니다. 리모컨은 워치 배터리(CR2032)로 동작하며 교체형입니다.</div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">처음 받았는데 불이 안 들어와요. <span class="faq-plus">+</span></button>
-            <div class="faq-a">정상입니다. 배터리가 닳지 않도록 몸체 안에 절연 필름이 끼워져 있습니다. 몸체를 열어 필름을 빼고 다시 닫은 뒤 바퀴를 돌려 보세요. 그래도 안 들어오면 @turnbeamkr DM으로 연락 주시면 교환해 드립니다.</div>
+            <button type="button" class="faq-q">비 오는 날에도 써도 되나요? <span class="pm" aria-hidden="true">+</span></button>
+            <div class="faq-a">IPX5 생활방수 등급으로 가벼운 비와 물튀김은 문제없습니다. 다만 물에 담그거나 고압 세척기를 직접 대는 것은 피해 주세요.</div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">멈춰 있을 때는 꺼지나요? <span class="faq-plus">+</span></button>
-            <div class="faq-a">네. 진동 센서 방식이라 바퀴가 돌 때만 점등되고, 멈추면 잠시 뒤 꺼집니다. 자전거를 세워 두고 잊어도 배터리가 계속 나가지 않습니다.</div>
+            <button type="button" class="faq-q">제 자전거에 장착할 수 있나요? <span class="pm" aria-hidden="true">+</span></button>
+            <div class="faq-a">안장 아래 시트포스트에 장착하는 방식으로, 일반적인 22~32mm 시트포스트에 맞습니다. 실리콘 스트랩으로 조이기 때문에 공구가 필요 없고, 탈부착도 간단해 자전거를 바꿔도 그대로 옮겨 쓸 수 있습니다.</div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-q">자동차나 오토바이에도 쓸 수 있나요? <span class="faq-plus">+</span></button>
-            <div class="faq-a">됩니다. 슈레이더 밸브를 쓰는 자동차·오토바이·전동킥보드에도 장착할 수 있습니다. 다만 고속으로 달리면 링이 흐리게 보이니, 자전거처럼 천천히 달리는 쪽에서 가장 예쁘게 보입니다.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">비 오는 날에도 써도 되나요? <span class="faq-plus">+</span></button>
-            <div class="faq-a">생활방수라 빗방울과 노면의 물튀김 정도는 괜찮습니다. 다만 물에 담그거나 고압 세척기를 직접 대는 것은 피해 주세요. 장기간 보관하실 때는 밸브에서 빼 두시는 편이 좋습니다.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">배송은 얼마나 걸리나요? <span class="faq-plus">+</span></button>
+            <button type="button" class="faq-q">배송은 얼마나 걸리나요? <span class="pm" aria-hidden="true">+</span></button>
             <div class="faq-a">해외 직구 상품이라 입금 확인 즉시 해외로 직발송되며, 영업일 기준 평균 5~9일 정도 걸립니다. 통관·현지 택배 사정에 따라 1~3일 더 걸릴 수 있습니다. 개인통관고유부호를 모르시면 비워 두셔도 되고, 출고 전에 연락드려 확인해 드립니다.</div>
           </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">파손되거나 안 될 때는요? <span class="pm" aria-hidden="true">+</span></button>
+            <div class="faq-a">수령 후 7일 이내에 제품 사진을 @turnbeamkr DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다. 해외 발주 전에는 전액 취소도 가능합니다.</div>
+          </div>
         </div>
-      </div><!-- /p-wheel faq -->
+      </div>
     </section>
   </main>
 
   <footer>
-    <div class="footer-links">
-      <button type="button" data-policy="terms">이용약관</button>
-      <button type="button" data-policy="privacy">개인정보처리방침</button>
-      <button type="button" data-policy="refund">교환 · 환불 안내</button>
+    <div class="wrap">
+      <div class="foot-top">
+        <button type="button" data-policy="terms">이용약관</button>
+        <button type="button" data-policy="privacy">개인정보처리방침</button>
+        <button type="button" data-policy="refund">교환 · 환불 안내</button>
+      </div>
+      <p>© 2026 TurnBeam™ (턴빔) 공식 한국 스토어 · 운영: TurnBeam 고객센터 (@turnbeamkr)</p>
+      <p>본 사이트는 턴빔의 공식 판매 페이지입니다. 상품 사진은 실제 제품과 다를 수 있습니다.</p>
     </div>
-    <p>© 2026 TurnBeam™ (턴빔) 공식 한국 스토어 · 운영: TurnBeam 고객센터 (@turnbeamkr)</p>
-    <p>본 사이트는 턴빔의 공식 판매 페이지입니다. 상품 사진은 실제 제품과 다를 수 있습니다.</p>
   </footer>
 
   <!-- 약관 모달 -->
-  <div class="modal-backdrop" id="policyModal">
+  <div class="modal" id="policyModal">
     <div class="modal-box" style="max-width:460px;">
-      <h3 id="policyTitle" style="font-size:17px; font-weight:900;">이용약관</h3>
+      <h3 id="policyTitle">이용약관</h3>
       <div class="policy-body" id="policyBody"></div>
-      <button type="button" id="closePolicyBtn" style="margin-top:16px; width:100%; height:44px; border:none; border-radius:12px; background:linear-gradient(135deg,#ffc247,#ff8a00); color:#1a0f00; font-weight:900; cursor:pointer; font-family:inherit;">확인</button>
+      <button type="button" id="closePolicyBtn" class="btn btn-black" style="margin-top:18px;">확인</button>
     </div>
   </div>
 
-  <!-- 하단 플로팅 구매 바 -->
-  <div class="floating-bar" id="floatingBar">
-    <div class="floating-inner">
-      <div class="floating-info">
-        <span class="floating-opt" id="floatingOptText">기본 단품 1세트 × 1</span>
-        <span class="floating-price" id="floatingPriceText">39,900원</span>
+  <!-- 플로팅 구매 바 -->
+  <div class="float-bar" id="floatingBar">
+    <div class="float-inner">
+      <div class="float-info">
+        <span class="float-opt" id="floatingOptText">기본 단품 1세트 × 1</span>
+        <span class="float-price" id="floatingPriceText">39,900원</span>
       </div>
-      <a href="#checkout-section" class="floating-cta">바로 주문하기</a>
+      <a href="#checkout-section" class="float-cta">바로 주문하기</a>
     </div>
-  </div>
-
-  <!-- 실시간 주문 알림 토스트 -->
-  <div class="order-toast" id="orderToast" role="status" aria-live="polite" aria-hidden="true">
-    <span class="order-toast-icon" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M3 17h3l2-6h8l2 6h3" stroke="#ffc85e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="7" cy="18.5" r="1.6" stroke="#ffc85e" stroke-width="1.5" />
-        <circle cx="17" cy="18.5" r="1.6" stroke="#ffc85e" stroke-width="1.5" />
-      </svg>
-    </span>
-    <div class="order-toast-text" id="orderToastText"></div>
-    <button type="button" class="order-toast-close" id="orderToastClose" aria-label="주문 알림 닫기">×</button>
   </div>
 
   <!-- 입금계좌 & 주문완료 모달 -->
-  <div class="modal-backdrop" id="bankModal">
+  <div class="modal" id="bankModal">
     <div class="modal-box">
-      <h3 id="modalTitle" style="font-size:18px; font-weight:900;">🏦 국민은행 계좌이체 안내</h3>
-      <p id="modalDesc" style="font-size:12.5px; color:var(--muted); margin-top:4px;">아래 계좌로 입금해 주시면 확인 후 해외로 직발송됩니다 (영업일 기준 5~9일).</p>
+      <h3 id="modalTitle">입금 계좌 안내</h3>
+      <p class="modal-desc" id="modalDesc">아래 계좌로 입금해 주시면 확인 후 해외로 직발송됩니다 (영업일 기준 5~9일).</p>
       <div class="bank-card">
-        <div style="font-size:12.5px; font-weight:800; color:#ffc85e;">국민은행</div>
+        <div class="bank-name">국민은행</div>
         <div class="bank-num">6349-9074-5044-13</div>
-        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
-          <button type="button" class="btn-copy-account" id="copyAccountBtn">계좌번호 복사</button>
-          <span style="font-size:10.5px; color:var(--muted);">계좌번호를 길게 누르면 복사할 수 있습니다</span>
-        </div>
-        <div id="modalPayRow" style="margin-top:10px; font-size:15px; font-weight:900; color:#fff;"></div>
-        <a class="btn-kakaopay" id="kakaoPayBtn" href="https://qr.kakaopay.com/FJaEd4cxx" target="_blank" rel="noopener">💛 카카오페이로 바로 송금하기</a>
-        <div class="kakaopay-note">모바일에서 누르면 카카오페이 송금 화면으로 바로 연결됩니다 (입금자명과 동일하게 보내주세요)</div>
+        <button type="button" class="btn-copy" id="copyAccountBtn">계좌번호 복사</button>
+        <div class="small">계좌번호를 길게 눌러도 복사할 수 있습니다</div>
+        <div class="modal-pay" id="modalPayRow"></div>
+        <a class="btn-kakao" id="kakaoPayBtn" href="https://qr.kakaopay.com/FJaEd4cxx" target="_blank" rel="noopener">💛 카카오페이로 바로 송금하기</a>
+        <div class="kakao-note">모바일에서 누르면 카카오페이 송금 화면으로 바로 연결됩니다 (입금자명과 동일하게 보내주세요)</div>
       </div>
       <div id="receiptSlot" style="display:none;"></div>
-      <div id="pcccNotice" style="display:none; margin-top:12px; padding:11px 12px; border-radius:12px; background:rgba(255,176,31,0.10); border:1px solid var(--amber-line); font-size:12.5px; line-height:1.65; color:#ffe6bd;">
-        📮 개인통관고유부호가 비어 있습니다.<br /><strong style="color:#ffd88c;">출고 전 통관고유부호 확인을 위해 연락드립니다.</strong><br />
-        <span style="font-size:11.5px; color:var(--muted);">통관이 늦어지지 않도록 출고 전에 꼭 확인해 주세요. (관세청 유니패스에서 조회하실 수 있습니다)</span>
+      <div class="pccc-notice" id="pcccNotice">
+        📮 개인통관고유부호가 비어 있습니다.<br />
+        <strong>출고 전 통관고유부호 확인을 위해 연락드립니다.</strong><br />
+        <span class="sub">통관이 늦어지지 않도록 출고 전에 꼭 확인해 주세요. (관세청 유니패스에서 조회하실 수 있습니다)</span>
       </div>
-      <div class="receipt-actions" id="receiptActions" style="display:none;">
+      <div class="receipt-actions" id="receiptActions">
         <button type="button" class="btn-receipt" id="saveReceiptBtn">🧾 영수증 이미지 저장</button>
       </div>
       <div class="dm-box">
-        💬 주문이 완료되었습니다!<br />
-        배송 상황은 <strong style="color:#ffd88c;">인스타그램 @turnbeamkr DM</strong>으로 안내해 드립니다.
+        주문이 완료되었습니다!<br />
+        배송 상황은 <strong>인스타그램 @turnbeamkr DM</strong>으로 안내해 드립니다.
       </div>
-      <button type="button" class="cta-big" id="closeModalBtn" style="margin-top:13px;">확인</button>
+      <button type="button" class="btn btn-black" id="closeModalBtn" style="margin-top:14px;">확인</button>
     </div>
   </div>
 
   <script>
     // ══════════════════════════════════════════════════════════
-    //  상품 정의 · 재고 · 상태
-    //  · 아래 WHEEL_STOCK 값만 바꾸면 화면의 '매진' 표시가 따라 바뀝니다.
+    //  상품 정의 · 쿠폰 · 상태
     // ══════════════════════════════════════════════════════════
     const COUPON_MIN = 25000;
     // ── 시크릿 쿠폰 테이블 ───────────────────────────────
     // GIFT4U(10,000원 할인)는 사이트 화면 어디에도 표시하지 않고 이 객체 안에서만 처리합니다.
-    // 쿠폰 입력창은 1개뿐이므로 한 번에 1개만 적용되고, 다른 코드를 넣으면 교체됩니다.
     const COUPONS = {
       'GIFT4U': { code: 'GIFT4U', amount: 10000 }
     };
@@ -1822,65 +1454,27 @@
       return Math.max(0, Math.min(state.coupon.amount, sub));
     }
 
-    // 휠 네온 라이트 옵션별 재고 — 알리익스프레스 소싱 링크 A 실시간 확인값 (2026-12-05 22:44 KST)
-    // inStock:false → 그 색상·세트 버튼이 자동으로 '매진'으로 바뀌고 주문이 막힙니다.
-    // stock = 지금 주문 가능한 세트 수 (링크 B에서 품절인 옵션은 아래 주석 참고)
-    const WHEEL_STOCK = {
-      '블루':   { p2: { inStock: true, stock: 10 },   p4: { inStock: true, stock: 17 }, p8: { inStock: true, stock: 8 } },
-      '레드':   { p2: { inStock: true, stock: 10 },   p4: { inStock: true, stock: 15 }, p8: { inStock: true, stock: 7 } },
-      '그린':   { p2: { inStock: true, stock: 2 },    p4: { inStock: true, stock: 12 }, p8: { inStock: true, stock: 6 } },
-      '옐로우': { p2: { inStock: true, stock: 6012 }, p4: { inStock: true, stock: 5826 }, p8: { inStock: true, stock: 2913 } }
-    };
-    // 링크 B(3256805786864484)는 2개 옐로우 · 4개 옐로우 · 2개 그린이 품절 → 주문은 링크 A에서 넣습니다.
-
-    const PRODUCTS = {
-      beam: {
-        key: 'beam', prefix: 'TB', hasColor: false,
-        name: 'TurnBeam™ 자전거 레이저 방향지시등',
-        orderName: 'TurnBeam 레이저 방향지시등',
-        packs: [
-          { id: 'b1', label: '기본 단품 1세트', price: 39900, list: 55900, off: '29% OFF', per: '개당 39,900원' },
-          { id: 'b2', label: '1+1 듀오 세트 (2세트)', price: 69800, list: 111800, off: '38% OFF', per: '개당 34,900원' },
-          { id: 'b3', label: '동호회 3개 세트 (3세트)', price: 99000, list: 167700, off: '41% OFF', per: '개당 33,000원' }
-        ]
-      },
-      wheel: {
-        key: 'wheel', prefix: 'TW', hasColor: true,
-        name: 'TurnBeam™ 휠 네온 밸브 라이트',
-        orderName: 'TurnBeam 휠 네온 라이트',
-        colors: ['블루', '레드', '그린', '옐로우'],
-        packs: [
-          { id: 'p2', label: '2개 1세트 (한 바퀴)', price: 14900, list: 19900, off: '25% OFF', per: '개당 7,450원' },
-          { id: 'p4', label: '4개 세트 (앞뒤 2바퀴 + 여분)', price: 27900, list: 34900, off: '20% OFF', per: '개당 6,975원' },
-          { id: 'p8', label: '8개 가족 세트 (4+4)', price: 44900, list: 59900, off: '25% OFF', per: '개당 5,613원' }
-        ]
-      }
+    const PRODUCT = {
+      prefix: 'TB',
+      name: 'TurnBeam™ 자전거 레이저 방향지시등',
+      orderName: 'TurnBeam 레이저 방향지시등',
+      packs: [
+        { id: 'b1', label: '기본 단품 1세트', price: 39900, list: 55900, off: '29% OFF' },
+        { id: 'b2', label: '1+1 듀오 세트 (2세트)', price: 69800, list: 111800, off: '38% OFF' },
+        { id: 'b3', label: '동호회 3개 세트 (3세트)', price: 99000, list: 167700, off: '41% OFF' }
+      ]
     };
 
-    let state = { product: 'beam', packId: 'b1', color: null, qty: 1, coupon: null };
+    const state = { packId: 'b1', qty: 1, coupon: null };
 
-    function cur() { return PRODUCTS[state.product]; }
-    function curPack() { const p = cur(); return p.packs.find((x) => x.id === state.packId) || p.packs[0]; }
-    function stockOf(color, packId) {
-      const row = WHEEL_STOCK[color];
-      return (row && row[packId]) ? row[packId] : { inStock: true, stock: 0 };
-    }
-    function maxQty() {
-      if (!cur().hasColor) return 99;
-      const s = stockOf(state.color, state.packId);
-      return Math.max(1, Math.min(99, s.stock || 1));
-    }
-    function isSoldOut() {
-      return cur().hasColor && !stockOf(state.color, state.packId).inStock;
-    }
+    function curPack() { return PRODUCT.packs.find((x) => x.id === state.packId) || PRODUCT.packs[0]; }
 
     // ── 주문 영수증(주문확인서) ────────────────────────
     const TB_STORE = {
       name: 'TurnBeam (턴빔)',
       handle: '@turnbeamkr',
       bank: '국민은행',
-      account: '6349-9074-5044-13',
-      product: 'TurnBeam™ 자전거 방향지시등'
+      account: '6349-9074-5044-13'
     };
     let lastOrder = null;
 
@@ -1911,7 +1505,7 @@
       const d = date || new Date();
       const stamp = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
       const rand = String(Math.floor(Math.random() * 9000) + 1000);
-      return `${cur().prefix}-${stamp}-${rand}`;
+      return `${PRODUCT.prefix}-${stamp}-${rand}`;
     }
     function formatDateTime(d) {
       return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
@@ -1946,7 +1540,6 @@
             <div class="receipt-sec">
               <h5>주문 상품</h5>
               <div class="receipt-row"><span>상품</span><span>${escapeHtml(o.product)}</span></div>
-              ${o.color ? `<div class="receipt-row"><span>색상</span><span>${escapeHtml(o.color)}</span></div>` : ''}
               <div class="receipt-row"><span>옵션</span><span>${escapeHtml(o.pkg)}</span></div>
               <div class="receipt-row"><span>수량</span><span>${o.qty}세트</span></div>
             </div>
@@ -1961,7 +1554,7 @@
               <h5>입금 안내</h5>
               <div class="receipt-row"><span>입금 계좌</span><span>${TB_STORE.bank} ${TB_STORE.account}</span></div>
               <div class="receipt-row"><span>입금자명</span><span>${escapeHtml(o.depositor)}</span></div>
-              <div class="receipt-row"><span>카카오페이 송금</span><span><a href="${escapeHtml(kakaoPayLink(o.total))}" target="_blank" rel="noopener" style="color:#ffc247; font-weight:800; text-decoration:underline;">💛 바로 송금하기</a></span></div>
+              <div class="receipt-row"><span>카카오페이 송금</span><span><a href="${escapeHtml(kakaoPayLink(o.total))}" target="_blank" rel="noopener" style="color:#b45309; font-weight:700; text-decoration:underline;">바로 송금하기</a></span></div>
               <div class="receipt-row"><span>입금 상태</span><span><span class="receipt-status">입금 대기 · 확인 후 해외 직발송</span></span></div>
             </div>
           </div>
@@ -1979,7 +1572,7 @@
       const S = 2;
       const W = 760;
       const PAD = 46;
-      const INK = '#0f172a', INK2 = '#334155', MUTED = '#64748b', AMBER = '#b45309', LINE = '#cfd8e3';
+      const INK = '#111827', INK2 = '#374151', MUTED = '#9ca3af', ACCENT = '#b45309', LINE = '#e5e7eb';
       const FONT = '"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
       const tmp = document.createElement('canvas');
       tmp.width = W * S;
@@ -2018,22 +1611,22 @@
 
       // 헤더 밴드
       const BAND = 104;
-      ctx.fillStyle = '#0a0a0c';
+      ctx.fillStyle = '#111111';
       ctx.fillRect(0, 0, W, BAND);
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = '#ffffff';
-      setFont(900, 27);
+      setFont(800, 27);
       ctx.fillText('TURNBEAM™', PAD, 52);
-      ctx.fillStyle = '#ffc247';
-      setFont(600, 14);
+      ctx.fillStyle = '#d1d5db';
+      setFont(500, 13);
       ctx.fillText('@turnbeamkr · 공식 한국 스토어', PAD, 77);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#ffffff';
-      setFont(800, 16);
+      setFont(700, 16);
       ctx.fillText('주문확인서', W - PAD, 48);
-      ctx.fillStyle = '#94a3b8';
-      setFont(600, 10.5);
+      ctx.fillStyle = '#9ca3af';
+      setFont(500, 10.5);
       ctx.fillText('ORDER RECEIPT', W - PAD, 68);
 
       let yy = BAND + 38;
@@ -2044,7 +1637,7 @@
         ctx.fillStyle = opt.labelColor || MUTED;
         ctx.textAlign = 'left';
         ctx.fillText(label, PAD, yy);
-        setFont(700, size);
+        setFont(600, size);
         ctx.fillStyle = opt.color || INK;
         ctx.textAlign = 'right';
         ctx.fillText(value, W - PAD, yy);
@@ -2068,15 +1661,15 @@
         yy += 14;
         dashes(yy - 7);
         yy += 16;
-        setFont(900, 11);
-        ctx.fillStyle = AMBER;
+        setFont(700, 11);
+        ctx.fillStyle = MUTED;
         ctx.textAlign = 'left';
         ctx.fillText(title, PAD, yy);
         yy += 21;
       };
 
       // 주문번호/일시
-      setFont(750, 20);
+      setFont(700, 20);
       ctx.fillStyle = INK;
       ctx.textAlign = 'left';
       ctx.fillText(o.orderNo, PAD, yy);
@@ -2094,7 +1687,7 @@
 
       section('주문 상품');
       kv('상품', o.product);
-      blockRow('옵션', `${o.color ? o.color + ' · ' : ''}${o.pkg} × ${o.qty}세트`);
+      blockRow('옵션', `${o.pkg} × ${o.qty}`);
 
       section('결제 금액');
       kv('상품 금액', won(o.subTotal));
@@ -2103,7 +1696,7 @@
       } else {
         kv('쿠폰 할인', '적용 없음');
       }
-      kv('배송비', '0원 (전 상품 무료배송)');
+      kv('배송비', '0원 (무료배송)');
 
       // 최종 금액
       yy += 6;
@@ -2116,11 +1709,11 @@
       ctx.stroke();
       ctx.restore();
       yy += 30;
-      setFont(800, 14);
+      setFont(700, 14);
       ctx.fillStyle = INK;
       ctx.textAlign = 'left';
       ctx.fillText('최종 입금 금액', PAD, yy);
-      setFont(900, 25);
+      setFont(800, 25);
       ctx.textAlign = 'right';
       ctx.fillText(won(o.total), W - PAD, yy);
       yy += 8;
@@ -2135,7 +1728,7 @@
       ctx.fillStyle = MUTED;
       ctx.textAlign = 'left';
       ctx.fillText('입금 상태', PAD, yy);
-      setFont(800, 11.5);
+      setFont(700, 11.5);
       const tw = ctx.measureText(label).width;
       ctx.textAlign = 'right';
       const bx = W - PAD - tw - 20;
@@ -2148,7 +1741,7 @@
         ctx.lineWidth = 1;
         ctx.stroke();
       }
-      ctx.fillStyle = '#b45309';
+      ctx.fillStyle = ACCENT;
       ctx.fillText(label, W - PAD - 10, yy);
       yy += 16;
 
@@ -2158,8 +1751,8 @@
       ctx.fillStyle = MUTED;
       ctx.textAlign = 'left';
       ctx.fillText('카카오페이 송금', PAD, yy);
-      setFont(700, 11.5);
-      ctx.fillStyle = '#b45309';
+      setFont(600, 11.5);
+      ctx.fillStyle = ACCENT;
       ctx.textAlign = 'right';
       ctx.fillText(kakaoPayLabel(o.total), W - PAD, yy);
       yy += 16;
@@ -2168,7 +1761,7 @@
       yy += 20;
       dashes(yy);
       yy += 24;
-      setFont(700, 11.5);
+      setFont(600, 11.5);
       ctx.fillStyle = INK2;
       ctx.textAlign = 'left';
       ctx.fillText('※ 입금자명 확인 후 해외 발주가 진행됩니다 (영업일 5~9일). 문의 시 주문번호를 알려 주세요.', PAD, yy);
@@ -2254,201 +1847,70 @@
     document.getElementById('saveReceiptBtn').addEventListener('click', saveReceiptImage);
 
     function updateSummary() {
-      const p = cur();
       const pack = curPack();
       const sub = pack.price * state.qty;
       const disc = couponDiscount(sub);
       const total = Math.max(0, sub - disc);
       const saved = pack.list * state.qty - total;
 
-      document.getElementById('sumProdName').textContent = p.name;
+      document.getElementById('sumProdName').textContent = PRODUCT.name;
       document.getElementById('sumOptionText').textContent = `${pack.label} × ${state.qty}`;
-      const colorRow = document.getElementById('sumColorRow');
-      if (state.color) {
-        colorRow.style.display = 'flex';
-        document.getElementById('sumColorText').textContent = state.color;
-      } else {
-        colorRow.style.display = 'none';
-      }
-      document.getElementById('sumUnitText').textContent = `${sub.toLocaleString()}원`;
-      document.getElementById('subTotalText').textContent = `${sub.toLocaleString()}원`;
-      document.getElementById('saveText').textContent = `${Math.max(0, saved).toLocaleString()}원`;
+      document.getElementById('sumUnitText').textContent = won(sub);
+      document.getElementById('subTotalText').textContent = won(sub);
+      document.getElementById('saveText').textContent = won(Math.max(0, saved));
       document.getElementById('discountRow').style.display = disc ? 'flex' : 'none';
       if (disc) {
         document.getElementById('discountLabel').textContent = `쿠폰 할인 (${state.coupon.code})`;
-        document.getElementById('discountAmount').textContent = `-${disc.toLocaleString('ko-KR')}원`;
+        document.getElementById('discountAmount').textContent = `-${won(disc)}`;
       }
-      document.getElementById('finalTotalText').textContent = `${total.toLocaleString()}원`;
+      document.getElementById('finalTotalText').textContent = won(total);
       return total;
     }
 
-    // 색상별 재고 표시 · 매진 처리
-    function updateWheelStockUI() {
-      if (!cur().hasColor) return;
-      document.querySelectorAll('#colorGrid .color-card').forEach((card) => {
-        const s = stockOf(card.dataset.color, state.packId);
-        const small = card.querySelector('[data-stock]');
-        const sold = !s.inStock;
-        card.classList.toggle('sold', sold);
-        card.setAttribute('aria-disabled', sold ? 'true' : 'false');
-        if (sold) {
-          small.textContent = '매진';
-          small.style.color = '#ff9b9b';
-        } else if (s.stock <= 20) {
-          small.textContent = `잔여 ${s.stock}세트`;
-          small.style.color = '#ffb4a8';
-        } else {
-          small.textContent = '재고 충분';
-          small.style.color = '';
-        }
-        let tag = card.querySelector('.sold-tag');
-        if (sold && !tag) {
-          tag = document.createElement('span');
-          tag.className = 'sold-tag';
-          tag.textContent = '매진';
-          card.appendChild(tag);
-        } else if (!sold && tag) {
-          tag.remove();
-        }
-      });
-      document.querySelectorAll('.bundle-card[data-prod="wheel"]').forEach((card) => {
-        const s = stockOf(state.color, card.dataset.id);
-        const sold = !s.inStock;
-        card.classList.toggle('sold', sold);
-        card.setAttribute('aria-disabled', sold ? 'true' : 'false');
-        let tag = card.querySelector('.sold-tag');
-        if (sold && !tag) {
-          tag = document.createElement('span');
-          tag.className = 'sold-tag';
-          tag.textContent = '매진';
-          card.appendChild(tag);
-        } else if (!sold && tag) {
-          tag.remove();
-        }
-      });
-      const s = stockOf(state.color, state.packId);
-      const note = document.getElementById('wheelStockNote');
-      note.className = 'stock-note' + (s.stock > 20 ? ' ok' : '');
-      note.textContent = s.inStock
-        ? (s.stock <= 20 ? `· ${state.color} 잔여 ${s.stock}세트` : `· ${state.color} 재고 충분`)
-        : `· ${state.color} 매진`;
-    }
-
     function renderAll() {
-      const p = cur();
       const pack = curPack();
       // 금액이 최소 구매 조건 아래로 내려가면 쿠폰 자동 해제
       if (state.coupon && pack.price * state.qty < COUPON_MIN) {
         state.coupon = null;
         const msgEl = document.getElementById('couponMsg');
         if (msgEl) {
-          msgEl.style.color = '#ffb4a8';
+          msgEl.style.color = '#dc2626';
           msgEl.textContent = '주문 금액이 25,000원 미만이라 쿠폰이 해제되었습니다.';
         }
       }
-      if (state.product === 'beam') {
-        document.getElementById('pkgSelLabel').textContent = `선택됨: ${pack.label}`;
-        document.getElementById('offBadge').textContent = pack.off;
-        document.getElementById('priceMain').textContent = won(pack.price);
-        document.getElementById('priceOld').textContent = won(pack.list);
-        document.getElementById('qtyVal').textContent = state.qty;
-      } else {
-        document.getElementById('wheelPkgSelLabel').textContent = `선택됨: ${pack.label}`;
-        document.getElementById('wheelOffBadge').textContent = pack.off;
-        document.getElementById('wheelPriceMain').textContent = won(pack.price);
-        document.getElementById('wheelPriceOld').textContent = won(pack.list);
-        document.getElementById('colorSelLabel').textContent = `선택됨: ${state.color}`;
-        document.getElementById('wheelQtyVal').textContent = state.qty;
-        document.getElementById('wheelIncludedColor').textContent = state.color;
-        updateWheelStockUI();
-      }
-      const sold = isSoldOut();
-      const submitBtn = document.querySelector('#orderForm button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = !!sold;
-        submitBtn.style.opacity = sold ? '0.45' : '';
-        submitBtn.textContent = sold ? '선택한 옵션이 매진되었습니다' : '결제하기 (주문 완료)';
-      }
+      document.getElementById('pkgSelLabel').textContent = pack.label;
+      document.getElementById('offBadge').textContent = pack.off;
+      document.getElementById('priceMain').textContent = won(pack.price);
+      document.getElementById('priceOld').textContent = won(pack.list);
+      document.getElementById('qtyVal').textContent = state.qty;
+      const sub = pack.price * state.qty;
+      document.getElementById('heroTotal').textContent = won(sub);
       updateSummary();
       syncFloatingBar();
     }
 
-    function selectProduct(key) {
-      const p = PRODUCTS[key];
-      if (!p) return;
-      state.product = key;
-      state.packId = p.packs[0].id;
-      state.color = p.hasColor ? p.colors[0] : null;
-      state.qty = 1;
-      document.body.dataset.product = key;
-      document.querySelectorAll('.prod-tab').forEach((b) => {
-        b.setAttribute('aria-selected', String(b.dataset.product === key));
-      });
-      const pane = document.querySelector('.pane.p-' + key);
-      if (pane) {
-        pane.querySelectorAll('.bundle-card').forEach((c) => c.classList.toggle('active', c.dataset.id === state.packId));
-        pane.querySelectorAll('#colorGrid .color-card').forEach((c) => c.classList.toggle('active', c.dataset.color === state.color));
-        const mainImg = pane.querySelector('.img-stage img');
-        const firstThumb = pane.querySelector('.thumb');
-        if (mainImg && firstThumb) {
-          const firstImg = firstThumb.querySelector('img');
-          if (firstImg) mainImg.src = firstImg.src;
-          pane.querySelectorAll('.thumb').forEach((b) => b.classList.toggle('active', b === firstThumb));
-        }
-      }
-      renderAll();
-    }
-
-    // ── 상품 탭 전환
-    document.querySelectorAll('.prod-tab').forEach((tab) => {
-      tab.addEventListener('click', () => selectProduct(tab.dataset.product));
-    });
-
-    // ── 갤러리 썸네일 (상품별)
+    // ── 갤러리 썸네일
     document.querySelectorAll('.thumb').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const pane = btn.closest('.pane');
-        if (!pane) return;
-        pane.querySelectorAll('.thumb').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.thumb').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        const stage = pane.querySelector('.img-stage img');
         const thumbImg = btn.querySelector('img');
-        if (stage && thumbImg) stage.src = thumbImg.src;
+        const stage = document.getElementById('mainImg');
+        if (stage && thumbImg) stage.src = thumbImg.dataset ? thumbImg.getAttribute('src') : thumbImg.src;
       });
     });
 
     // ── 세트 구성 선택
-    document.querySelectorAll('.bundle-card').forEach((btn) => {
+    document.querySelectorAll('.opt').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (btn.dataset.prod !== state.product) return;
-        const p = cur();
-        const pack = p.packs.find((x) => x.id === btn.dataset.id);
+        const pack = PRODUCT.packs.find((x) => x.id === btn.dataset.id);
         if (!pack) return;
-        if (p.hasColor && !stockOf(state.color, pack.id).inStock) return;
         state.packId = pack.id;
-        state.qty = Math.min(state.qty, maxQty());
-        const pane = btn.closest('.pane');
-        if (pane) pane.querySelectorAll('.bundle-card').forEach((b) => b.classList.toggle('active', b === btn));
-        renderAll();
-      });
-    });
-
-    // ── 색상 선택
-    document.querySelectorAll('#colorGrid .color-card').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const color = btn.dataset.color;
-        const s = stockOf(color, state.packId);
-        if (!s.inStock) {
-          // 이 세트에서는 품절 → 같은 색의 다른 세트로 자동 전환
-          const alt = cur().packs.find((pk) => stockOf(color, pk.id).inStock);
-          if (!alt) return;
-          state.packId = alt.id;
-        }
-        state.color = color;
-        state.qty = Math.min(state.qty, maxQty());
-        document.querySelectorAll('#colorGrid .color-card').forEach((b) => b.classList.toggle('active', b.dataset.color === color));
-        const pane = btn.closest('.pane');
-        if (pane) pane.querySelectorAll('.bundle-card').forEach((b) => b.classList.toggle('active', b.dataset.id === state.packId));
+        document.querySelectorAll('.opt').forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
         renderAll();
       });
     });
@@ -2456,22 +1918,14 @@
     // ── 수량
     function setQty(delta) {
       const next = state.qty + delta;
-      if (next < 1) return;
-      if (next > maxQty()) return;
+      if (next < 1 || next > 99) return;
       state.qty = next;
-      if (state.product !== 'beam' && state.coupon && curPack().price * state.qty < COUPON_MIN) {
-        state.coupon = null;
-        const msg = document.getElementById('couponMsg');
-        msg.style.color = '#ffb4a8';
-        msg.textContent = '쿠폰은 25,000원 이상 구매 시 사용할 수 있어요.';
-      }
       renderAll();
     }
     document.getElementById('qtyMinus').addEventListener('click', () => setQty(-1));
     document.getElementById('qtyPlus').addEventListener('click', () => setQty(1));
-    document.getElementById('wheelQtyMinus').addEventListener('click', () => setQty(-1));
-    document.getElementById('wheelQtyPlus').addEventListener('click', () => setQty(1));
 
+    // ── 쿠폰
     document.getElementById('applyCouponBtn').addEventListener('click', () => {
       const raw = document.getElementById('couponInput').value;
       const msg = document.getElementById('couponMsg');
@@ -2480,17 +1934,16 @@
       if (coupon) {
         if (sub < COUPON_MIN) {
           state.coupon = null;
-          msg.style.color = '#ffb4a8';
+          msg.style.color = '#dc2626';
           msg.textContent = `쿠폰은 25,000원 이상 구매 시 사용할 수 있어요. (지금 주문 금액 ${won(sub)})`;
         } else {
-          // 한 번에 쿠폰 1개만 — 이전 할인은 해제되고 새 코드로 교체됩니다.
           state.coupon = coupon;
-          msg.style.color = '#4ade80';
-          msg.textContent = `쿠폰이 적용되었습니다! (-${won(coupon.amount)} 할인)`;
+          msg.style.color = '#15803d';
+          msg.textContent = `쿠폰이 적용되었습니다. (-${won(coupon.amount)} 할인)`;
         }
       } else {
         state.coupon = null;
-        msg.style.color = '#ff6b60';
+        msg.style.color = '#dc2626';
         msg.textContent = '유효한 쿠폰 코드가 아닙니다. (지정 코드 전용)';
       }
       renderAll();
@@ -2507,11 +1960,11 @@
     });
 
     function openBankModal(isOrderDone, totalAmount) {
-      document.getElementById('modalTitle').textContent = isOrderDone ? '✅ 주문이 완료되었습니다!' : '🏦 입금 계좌 안내';
+      document.getElementById('modalTitle').textContent = isOrderDone ? '주문이 완료되었습니다' : '입금 계좌 안내';
       document.getElementById('modalDesc').textContent = isOrderDone
         ? '아래 국민은행 계좌로 입금해 주시면 확인 후 해외로 직발송됩니다 (영업일 기준 5~9일). 주문확인서는 이미지로 저장해 두실 수 있어요.'
         : '결제 시 아래 국민은행 계좌로 입금하실 수 있습니다.';
-      document.getElementById('modalPayRow').textContent = totalAmount ? `입금 금액: ${totalAmount.toLocaleString()}원` : '';
+      document.getElementById('modalPayRow').textContent = totalAmount ? `입금 금액 ${won(totalAmount)}` : '';
       syncKakaoPay(totalAmount);
       const showReceipt = Boolean(isOrderDone && lastOrder);
       const pcccNotice = document.getElementById('pcccNotice');
@@ -2552,12 +2005,6 @@
 
     document.getElementById('orderForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (isSoldOut()) {
-        const msg = document.getElementById('couponMsg');
-        msg.style.color = '#ffb4a8';
-        msg.textContent = '선택한 색상·세트가 매진되었습니다. 다른 옵션을 골라 주세요.';
-        return;
-      }
       const pack = curPack();
       const total = updateSummary();
       const subTotal = pack.price * state.qty;
@@ -2589,8 +2036,7 @@
         address: `${addr1} ${addr2}`.trim(),
         memo: document.getElementById('oMemoSelect').value,
         depositor: document.getElementById('oDepositor').value.trim(),
-        product: cur().orderName,
-        color: state.color,
+        product: PRODUCT.orderName,
         pkg: pack.label,
         qty: state.qty,
         unitPrice: pack.price,
@@ -2617,30 +2063,31 @@
       const subTotal = pack.price * state.qty;
       const applied = couponDiscount(subTotal);
       const total = Math.max(0, subTotal - applied);
-      floatingOptText.textContent = (state.color ? `${state.color} · ` : '') + `${pack.label} × ${state.qty}`;
+      floatingOptText.textContent = `${pack.label} × ${state.qty}`;
       if (applied > 0) {
-        floatingPriceText.innerHTML = `${total.toLocaleString()}원 <small>쿠폰 적용됨</small>`;
+        floatingPriceText.innerHTML = `${won(total)} <small>쿠폰 적용됨</small>`;
       } else {
-        floatingPriceText.innerHTML = `${total.toLocaleString()}원`;
+        floatingPriceText.textContent = won(total);
       }
     }
     syncFloatingBar();
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('.bundle-card, #qtyMinus, #qtyPlus, #wheelQtyMinus, #wheelQtyPlus, #applyCouponBtn, .color-card, .prod-tab')) {
-        setTimeout(syncFloatingBar, 0);
-      }
-    });
-    const checkoutEl = document.getElementById('checkout-section');
-    if (checkoutEl && 'IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
-        floatingBar.classList.toggle('hidden', entries[0].isIntersecting);
-      }, { threshold: 0.15 }).observe(checkoutEl);
+    // 주문서와 푸터가 보이면 플로팅 바를 내려 내용을 가리지 않게 합니다.
+    const floatHideTargets = [document.getElementById('checkout-section'), document.querySelector('footer')].filter(Boolean);
+    if (floatHideTargets.length && 'IntersectionObserver' in window) {
+      const seen = new Map();
+      const floatIO = new IntersectionObserver((entries) => {
+        entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+        let hide = false;
+        seen.forEach((v) => { if (v) hide = true; });
+        floatingBar.classList.toggle('hidden', hide);
+      }, { threshold: 0.08 });
+      floatHideTargets.forEach((el) => floatIO.observe(el));
     }
 
     // 푸터 약관 모달
     const POLICIES = {
       terms: {
-        title: '📜 이용약관',
+        title: '이용약관',
         html: `
           <h4>1. 운영 주체</h4>
           <p>TurnBeam™ (턴빔) 공식 한국 스토어 (문의: 인스타그램 @turnbeamkr DM)</p>
@@ -2651,7 +2098,7 @@
         `
       },
       privacy: {
-        title: '🔒 개인정보처리방침',
+        title: '개인정보처리방침',
         html: `
           <h4>1. 수집 항목</h4>
           <p>수령인 성함, 연락처, 배송지 주소, 개인통관고유부호, 입금자명</p>
@@ -2662,7 +2109,7 @@
         `
       },
       refund: {
-        title: '📦 교환 · 환불 안내',
+        title: '교환 · 환불 안내',
         html: `
           <h4>1. 파손 및 오배송</h4>
           <p>배송 중 파손 또는 초기 불량·오배송 시 수령 후 7일 이내에 제품 사진을 @turnbeamkr DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다.</p>
@@ -2676,7 +2123,7 @@
     const policyModal = document.getElementById('policyModal');
     const policyTitle = document.getElementById('policyTitle');
     const policyBody = document.getElementById('policyBody');
-    document.querySelectorAll('.footer-links button[data-policy]').forEach((btn) => {
+    document.querySelectorAll('.foot-top button[data-policy]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const p = POLICIES[btn.dataset.policy];
         if (!p) return;
@@ -2699,126 +2146,17 @@
       });
     });
 
-    // 후기 카드: 기본은 별점 + 작성자 + 옵션만 보이고 클릭 시 본문·사진 펼침
-    document.querySelectorAll('.rev-card').forEach((card) => {
-      const top = card.querySelector('.rev-top');
-      const meta = card.querySelector('.rev-meta');
-      if (!top || !meta) return;
-      const stars = top.querySelector('.stars')?.textContent || '★★★★★';
-      const rightLabel = top.children[1]?.textContent || '';
-      const nameText = meta.textContent.replace('· 구매 인증', '').trim();
-      const bodyNodes = Array.from(card.children).filter(el => el !== top && el !== meta);
-
-      const summary = document.createElement('div');
-      summary.className = 'rev-summary';
-      summary.innerHTML = `<div class="rev-summary-left"><span class="stars">${stars}</span><strong>${nameText}</strong><span style="color:var(--muted); font-size:11.5px;">${rightLabel}</span></div><span class="rev-toggle-hint">자세히 ▾</span>`;
-
-      const body = document.createElement('div');
-      body.className = 'rev-body';
-      bodyNodes.forEach(n => body.appendChild(n));
-
-      card.innerHTML = '';
-      card.appendChild(summary);
-      card.appendChild(body);
-      card.addEventListener('click', () => {
-        const isOpen = card.classList.toggle('open');
-        summary.querySelector('.rev-toggle-hint').textContent = isOpen ? '접기 ▴' : '자세히 ▾';
+    // 후기 카드 접기/펼치기
+    document.querySelectorAll('.review').forEach((card) => {
+      const btn = card.querySelector('.rev-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const open = card.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     });
 
-    // ── 실시간 주문 알림 토스트 ─────────────────────────
-    // 하단 플로팅 구매 바(z-index 45) 위(z-index 55)에 떠서 겹치지 않습니다.
-    (function initOrderToast() {
-      const toast = document.getElementById('orderToast');
-      const textEl = document.getElementById('orderToastText');
-      const closeBtn = document.getElementById('orderToastClose');
-      if (!toast || !textEl || !closeBtn) return;
-
-      const CLOSED_KEY = 'tbOrderToastClosed';
-      let closed = false;
-      try { closed = sessionStorage.getItem(CLOSED_KEY) === '1'; } catch (e) { closed = false; }
-      if (closed) return;
-
-      const ORDERS = [
-        { region: '서울', name: '김**', item: '기본 단품', particle: '을', time: '방금 전' },
-        { region: '경기', name: '이**', item: '1+1 듀오 세트', particle: '를', time: '2분 전' },
-        { region: '부산', name: '박**', item: '기본 단품', particle: '을', time: '5분 전' },
-        { region: '인천', name: '최**', item: '동호회 3개 세트', particle: '를', time: '8분 전' },
-        { region: '대구', name: '정**', item: '1+1 듀오 세트', particle: '를', time: '12분 전' },
-        { region: '광주', name: '한**', item: '기본 단품', particle: '을', time: '16분 전' },
-        { region: '대전', name: '윤**', item: '1+1 듀오 세트', particle: '를', time: '21분 전' },
-        { region: '수원', name: '강**', item: '기본 단품', particle: '을', time: '26분 전' },
-        { region: '청주', name: '조**', item: '동호회 3개 세트', particle: '를', time: '31분 전' },
-        { region: '제주', name: '오**', item: '기본 단품', particle: '을', time: '38분 전' },
-        { region: '서울', name: '임**', item: '휠 네온 블루 4개 세트', particle: '를', time: '3분 전' },
-        { region: '경기', name: '신**', item: '휠 네온 그린 2개 세트', particle: '를', time: '7분 전' },
-        { region: '부산', name: '배**', item: '휠 네온 레드 8개 세트', particle: '를', time: '11분 전' },
-        { region: '대전', name: '문**', item: '휠 네온 옐로우 4개 세트', particle: '를', time: '19분 전' }
-      ];
-
-      const rand = (min, max) => min + Math.random() * (max - min);
-      let queue = [];
-      function nextOrder() {
-        if (!queue.length) {
-          queue = ORDERS.slice();
-          for (let i = queue.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [queue[i], queue[j]] = [queue[j], queue[i]];
-          }
-        }
-        return queue.pop();
-      }
-
-      let cycleTimer = null;
-      let hideTimer = null;
-
-      function isModalOpen() {
-        return !!document.querySelector('.modal-backdrop.open');
-      }
-
-      function hideToast() {
-        toast.classList.remove('show');
-        toast.setAttribute('aria-hidden', 'true');
-      }
-
-      function showToast() {
-        if (closed) return;
-        if (isModalOpen()) {
-          cycleTimer = setTimeout(showToast, 4000);
-          return;
-        }
-        const o = nextOrder();
-        textEl.innerHTML = `<strong>${o.region} ${o.name}님</strong>이 <b>${o.item}</b>${o.particle} 주문했습니다<span class="ot-time">${o.time}</span>`;
-        toast.setAttribute('aria-hidden', 'false');
-        toast.classList.add('show');
-
-        const visible = rand(4200, 5000);
-        hideTimer = setTimeout(() => {
-          hideToast();
-          schedule(rand(12000, 18000) - visible);
-        }, visible);
-      }
-
-      function schedule(delay) {
-        clearTimeout(cycleTimer);
-        cycleTimer = setTimeout(showToast, Math.max(1200, delay));
-      }
-
-      closeBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        closed = true;
-        try { sessionStorage.setItem(CLOSED_KEY, '1'); } catch (err) {}
-        clearTimeout(cycleTimer);
-        clearTimeout(hideTimer);
-        hideToast();
-      });
-
-      // 페이지 진입 3~4초 뒤 첫 알림
-      schedule(rand(3200, 4000));
-    })();
-
-    // 최초 화면 그리기 (모든 const 초기화가 끝난 뒤)
+    // 최초 화면 그리기
     renderAll();
 
     // 영수증 미리보기(검수용): 주소 끝에 ?preview=receipt 를 붙이면 샘플 주문으로 주문확인서만 그립니다.
@@ -2827,7 +2165,6 @@
       let want = '';
       try { want = new URLSearchParams(location.search).get('preview') || ''; } catch (e) { want = ''; }
       if (want !== 'receipt') return;
-      selectProduct('wheel');
       const pack = curPack();
       const sample = {
         store: 'turnbeam',
@@ -2841,8 +2178,7 @@
         address: '경상남도 하동군 옥종면 예시로 1',
         memo: '문 앞에 놓아주세요.',
         depositor: '홍길동',
-        product: cur().orderName,
-        color: state.color,
+        product: PRODUCT.orderName,
         pkg: pack.label,
         qty: 1,
         unitPrice: pack.price,
