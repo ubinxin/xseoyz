@@ -1288,6 +1288,39 @@
       .float-cta { border-radius: 400px; padding: 11px 20px; }
     }
 
+    /* ── 실시간 주문 현황 토스트 (상단 네비 바로 아래 · 플로팅 바/히어로 CTA 비가림) ── */
+    .live-toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      z-index: 39;
+      width: min(352px, calc(100% - 24px));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 2px 8px 13px;
+      background: rgba(10, 10, 15, 0.95);
+      backdrop-filter: blur(14px) saturate(1.4);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4);
+      border: 1px solid var(--line-2);
+      border-radius: 2px;
+      box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, -8px);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s;
+    }
+    .live-toast.show { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+    .lt-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); animation: ltPulse 1.9s ease-out infinite; }
+    @keyframes ltPulse { 0% { box-shadow: 0 0 0 0 rgba(200, 255, 26, 0.55); } 70%, 100% { box-shadow: 0 0 0 7px rgba(200, 255, 26, 0); } }
+    .lt-body { flex: 1; min-width: 0; }
+    .lt-line { font-size: 11.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+    .lt-meta { display: block; margin-top: 2px; font-family: var(--f-mono); font-size: 9px; font-weight: 500; letter-spacing: 0.1em; color: var(--sub); }
+    .lt-close { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--muted); font-size: 16px; line-height: 1; cursor: pointer; border-radius: 2px; }
+    .lt-close:hover { color: var(--ink); }
+    @media (prefers-reduced-motion: reduce) { .live-toast { transition: none; } .lt-dot { animation: none; } }
+
     /* ── 등장 애니메이션 ── */
     .reveal {
       opacity: 0;
@@ -2052,6 +2085,16 @@
       <div class="policy-body" id="policyBody"></div>
       <button type="button" id="closePolicyBtn" class="btn btn-lime" style="margin-top:20px;">확인</button>
     </div>
+  </div>
+
+  <!-- 실시간 주문 현황 토스트 -->
+  <div class="live-toast" id="liveToast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="lt-dot" aria-hidden="true"></span>
+    <div class="lt-body">
+      <p class="lt-line" id="liveToastText">방금 서울 마포구 김**님 · 에어팟 프로 2세대 (핑크) 주문 완료</p>
+      <span class="lt-meta">LIVE ORDER · 방금 전</span>
+    </div>
+    <button type="button" class="lt-close" id="liveToastClose" aria-label="실시간 주문 알림 닫기">✕</button>
   </div>
 
   <!-- 플로팅 구매 바 -->
@@ -2884,6 +2927,59 @@
       }, { threshold: 0.08 });
       floatHideTargets.forEach((el) => floatIO.observe(el));
     }
+
+    // 실시간 주문 현황 토스트: 접속 몇 초 뒤부터 지역·기종·컬러를 바꿔 가며 잠깐씩 표시
+    (function liveOrderToast() {
+      const toast = document.getElementById('liveToast');
+      const textEl = document.getElementById('liveToastText');
+      const closeBtn = document.getElementById('liveToastClose');
+      const headerEl = document.querySelector('header');
+      const topbarEl = document.querySelector('.topbar');
+      if (!toast || !textEl || !closeBtn) return;
+      const REGIONS = ['서울 마포구', '경기 성남시', '부산 해운대구', '인천 연수구', '대구 수성구', '대전 유성구', '광주 서구', '경남 창원시', '경기 수원시', '서울 강남구', '서울 송파구', '경북 구미시', '충북 청주시', '울산 남구', '전북 전주시', '강원 원주시', '제주 제주시'];
+      const SURNAMES = ['김', '이', '박', '최', '정', '강', '조', '윤', '장', '임', '한', '오', '서', '신', '권', '황', '안', '송', '전', '홍'];
+      const MODELS = ['에어팟 2세대', '에어팟 3세대', '에어팟 4세대', '에어팟 프로 2세대', '에어팟 프로 3세대'];
+      const COLORS = ['아이보리', '스카이 블루', '네온 그린', '핑크', '코랄', '딥 블루', '블랙', '오렌지', '레드'];
+      let stopped = false;
+      let lastKey = '';
+      let showDelay = null, hideDelay = null, nextDelay = null;
+      let previewLive = false;
+      try { previewLive = new URLSearchParams(location.search).get('live') === '1'; } catch (_) {}
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      function positionToast() {
+        const hb = headerEl ? headerEl.getBoundingClientRect().bottom : 56;
+        const tb = topbarEl ? topbarEl.getBoundingClientRect().bottom : 0;
+        toast.style.top = Math.round(Math.max(hb, tb, 0) + 8) + 'px';
+      }
+      function nextOrderText() {
+        let region, sur, model, color, key;
+        for (let i = 0; i < 16; i += 1) {
+          region = pick(REGIONS); sur = pick(SURNAMES); model = pick(MODELS); color = pick(COLORS);
+          key = region + sur + model + color;
+          if (key !== lastKey) break;
+        }
+        lastKey = key;
+        return '방금 ' + region + ' ' + sur + '**님 · ' + model + ' (' + color + ') 주문 완료';
+      }
+      function showToast() {
+        if (stopped) return;
+        textEl.textContent = nextOrderText();
+        positionToast();
+        toast.classList.add('show');
+        hideDelay = setTimeout(() => {
+          toast.classList.remove('show');
+          if (!stopped) nextDelay = setTimeout(showToast, 7000 + Math.floor(Math.random() * 5000));
+        }, 5200);
+      }
+      function stopToast() {
+        stopped = true;
+        clearTimeout(showDelay); clearTimeout(hideDelay); clearTimeout(nextDelay);
+        toast.classList.remove('show');
+      }
+      closeBtn.addEventListener('click', stopToast);
+      window.addEventListener('resize', () => { if (toast.classList.contains('show')) positionToast(); });
+      showDelay = setTimeout(showToast, previewLive ? 350 : 3000);
+    })();
 
     // 푸터 약관 모달
     const POLICIES = {
