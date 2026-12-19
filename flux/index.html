@@ -4,9 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>FLUX 플럭스 — 야광 퀵샌드 에어팟 케이스</title>
-  <meta name="description" content="빛을 먹이면, 어둠에서 터진다. 야광 퀵샌드가 흐르는 에어팟 케이스. 볼체인 포함 · 9컬러 · 5기종." />
+  <meta name="description" content="낮엔 시크하게, 밤엔 선명하게. 야광 퀵샌드가 흐르는 에어팟 케이스. 볼체인 포함 · 9컬러 · 5기종." />
   <meta name="theme-color" content="#060608" />
   <style>
+    @font-face { font-family: "Pretendard FLUX"; src: url("Pretendard-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Pretendard FLUX"; src: url("Pretendard-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Pretendard FLUX"; src: url("Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Pretendard FLUX"; src: url("Pretendard-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
     :root {
       --bg: #060608;
       --bg-2: #0b0b10;
@@ -24,8 +28,8 @@
       --pink-2: #ff1e7a;
       --ok: #8dffa4;
       --err: #ff7a7a;
-      --f-display: "Black Han Sans", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
-      --f-sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+      --f-display: "Pretendard FLUX", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+      --f-sans: "Pretendard FLUX", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
       --f-cond: "Barlow Condensed", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
       --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -221,12 +225,12 @@
       margin-top: 14px;
       font-family: var(--f-display);
       font-size: clamp(38px, 5.6vw, 64px);
-      line-height: 1.06;
-      font-weight: 900;
-      letter-spacing: -0.045em;
+      line-height: 1.15;
+      font-weight: 400;
+      letter-spacing: -0.03em;
       text-transform: none;
     }
-    .hero-h1 em { font-style: normal; color: var(--ice); text-shadow: 0 0 30px rgba(165, 243, 252, 0.5), 0 0 80px rgba(165, 243, 252, 0.22); }
+    .hero-h1 em { font-style: normal; font-weight: 500; color: var(--ice); text-shadow: 0 0 30px rgba(165, 243, 252, 0.45), 0 0 80px rgba(165, 243, 252, 0.2); }
     .hero-sub {
       margin-top: 16px;
       font-size: 13.5px;
@@ -235,7 +239,7 @@
       max-width: 44ch;
     }
     .hero-sub b { color: var(--ink-2); font-weight: 600; }
-    .hero-prod { margin-top: 14px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .hero-prod { margin-top: 14px; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
     .hero-points { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .hero-points span {
       display: inline-flex;
@@ -298,7 +302,7 @@
       .hero-grid { gap: 14px; }
       .stage { aspect-ratio: 6 / 5; max-height: 300px; }
       .eyebrow { font-size: 9.5px; letter-spacing: 0.1em; }
-      .hero-h1 { margin-top: 6px; font-size: 34px; line-height: 1.05; }
+      .hero-h1 { margin-top: 6px; font-size: 34px; line-height: 1.15; }
       .hero-sub { margin-top: 8px; font-size: 12.5px; line-height: 1.7; }
       .hero-prod { margin-top: 8px; font-size: 15px; }
       .hero-points { margin-top: 7px; gap: 5px; }
@@ -575,11 +579,11 @@
     .sec-head h2 {
       font-family: var(--f-display);
       font-size: clamp(27px, 3.6vw, 42px);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1.16;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
-    .sec-head h2 em { font-style: normal; color: var(--ice); }
+    .sec-head h2 em { font-style: normal; font-weight: 500; color: var(--ice); }
     .sec-head p { margin-top: 12px; font-size: 13px; line-height: 1.8; color: var(--sub); max-width: 58ch; }
 
     /* ── 에디토리얼 벤토 ── */
@@ -601,21 +605,21 @@
       background: linear-gradient(to top, rgba(4, 4, 6, 0.92), rgba(4, 4, 6, 0.55) 42%, rgba(4, 4, 6, 0));
     }
     .bento-ov .label { color: var(--ice); }
-    .bento-ov h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; margin-top: 6px; line-height: 1.3; }
+    .bento-ov h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.03em; margin-top: 6px; line-height: 1.3; }
     .bento-ov p { font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, 0.76); margin-top: 5px; }
     .bento-cap .label { display: block; margin-bottom: 8px; }
-    .bento-cap h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; }
+    .bento-cap h3 { font-size: 17px; font-weight: 500; letter-spacing: -0.03em; }
     .bento-cap p { font-size: 12.5px; line-height: 1.78; color: var(--sub); margin-top: 7px; }
     .pull { border-left: 2px solid var(--pink); padding: 2px 0 2px 18px; }
     .pull p {
       font-family: var(--f-display);
       font-size: clamp(22px, 2.7vw, 30px);
-      font-weight: 900;
-      line-height: 1.22;
-      letter-spacing: -0.035em;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
       color: var(--ink);
     }
-    .pull p span { color: var(--muted); display: block; }
+    .pull p span { color: var(--muted); display: block; font-weight: 500; }
     .pull small { display: block; margin-top: 14px; font-size: 12px; line-height: 1.75; color: var(--sub); }
 
     @media (min-width: 900px) {
@@ -661,14 +665,14 @@
       margin-top: 12px;
       font-family: var(--f-display);
       font-size: clamp(28px, 4.6vw, 52px);
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1.1;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
       color: #fff;
       max-width: 20ch;
       text-wrap: balance;
     }
-    .night-ov h2 em { font-style: normal; color: var(--ice); }
+    .night-ov h2 em { font-style: normal; font-weight: 500; color: var(--ice); }
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1340,7 +1344,7 @@
     @media (min-width: 800px) { .problem-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
     .problem-card { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 20px 18px 22px; }
     .problem-card .pn { font-family: var(--f-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: var(--pink); }
-    .problem-card h3 { margin-top: 12px; font-family: var(--f-display); font-size: clamp(20px, 2.3vw, 25px); font-weight: 900; line-height: 1.2; letter-spacing: -0.035em; }
+    .problem-card h3 { margin-top: 12px; font-family: var(--f-display); font-size: clamp(20px, 2.3vw, 25px); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
     .problem-card p { margin-top: 9px; font-size: 12.5px; line-height: 1.75; color: var(--sub); }
     .problem-turn { margin-top: clamp(28px, 5vw, 48px); }
     .problem-turn .pull p span { color: var(--ice); }
@@ -1378,7 +1382,7 @@
 
     /* ── 배송·환불 안내 ── */
     .ship-head { display: grid; gap: 6px; margin-top: clamp(40px, 6vw, 66px); margin-bottom: 16px; }
-    .ship-head h3 { font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.2; }
+    .ship-head h3 { font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
     .ship-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
     @media (min-width: 700px) { .ship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
     @media (min-width: 1100px) { .ship-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -1432,7 +1436,7 @@
 
           <div class="hero-info">
             <p class="eyebrow">FLUX™ — Glow-in-the-dark Quicksand AirPods Case</p>
-            <h1 class="hero-h1">빛을 먹이면,<br /><em>어둠에서 터진다.</em></h1>
+            <h1 class="hero-h1">낮엔 시크하게,<br /><em>밤엔 선명하게.</em></h1>
             <p class="hero-prod">야광 퀵샌드 에어팟 케이스</p>
             <div class="hero-points">
               <span>빛 먹이면 어둠에서 발광</span>
@@ -1538,7 +1542,7 @@
         <div class="problem-turn" data-rv>
           <div class="pull">
             <p>그래서 케이스에<br /><span>빛을 넣었다.</span></p>
-            <small>빛을 먹이면 어둠에서 발광하는 야광 퀵샌드. 흔들면 모래가 흐르고, 볼체인이 가방에 걸려 있다.</small>
+            <small>낮엔 시크한 투명 케이스, 밤엔 선명하게 발광하는 야광 퀵샌드. 흔들면 모래가 흐르고, 볼체인이 가방에 걸려 있다.</small>
           </div>
         </div>
       </div>
