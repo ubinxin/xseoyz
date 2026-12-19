@@ -106,16 +106,9 @@
       color: var(--ink);
       min-width: 0;
     }
-    .brand-mark { width: 28px; height: 28px; flex: none; display: block; }
+    .brand-mark { width: 108px; height: 36px; flex: none; display: block; }
     .brand-mark svg { width: 100%; height: 100%; display: block; }
-    .brand-name {
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.26em;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .brand-reg { font-family: var(--f-mono); font-size: 8px; color: var(--lime); vertical-align: top; margin-left: -4px; }
+    @media (max-width: 520px) { .brand-mark { width: 94px; height: 32px; } }
     .nav-links { display: none; gap: 28px; }
     .nav-links a {
       position: relative;
@@ -241,6 +234,23 @@
       max-width: 44ch;
     }
     .hero-sub b { color: var(--ink-2); font-weight: 600; }
+    .hero-prod { margin-top: 14px; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .hero-points span {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      color: var(--ink-2);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 4px 9px;
+    }
+    .hero-points span:first-child { color: #050505; background: var(--lime); border-color: var(--lime); font-weight: 700; }
+    .hero-cta { margin-top: 18px; }
 
     .rating { display: flex; align-items: center; gap: 9px; margin-top: 16px; font-size: 12px; color: var(--sub); }
     .stars { color: var(--lime); letter-spacing: 1.5px; font-size: 11px; }
@@ -283,15 +293,23 @@
     .price-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
 
     @media (max-width: 899px) {
-      .hero { padding: 12px 0 34px; }
-      .hero-grid { gap: 18px; }
-      .hero-h1 { margin-top: 8px; font-size: 37px; line-height: 1.06; }
-      .hero-sub { margin-top: 9px; font-size: 12.5px; line-height: 1.7; }
-      .rating { margin-top: 10px; font-size: 11.5px; }
-      .price { margin-top: 14px; padding-top: 12px; }
-      .price-old { margin-top: 4px; }
+      .hero { padding: 10px 0 30px; }
+      .hero-grid { gap: 14px; }
+      .stage { aspect-ratio: 6 / 5; max-height: 300px; }
+      .eyebrow { font-size: 9.5px; letter-spacing: 0.1em; }
+      .hero-h1 { margin-top: 6px; font-size: 34px; line-height: 1.05; }
+      .hero-sub { margin-top: 8px; font-size: 12.5px; line-height: 1.7; }
+      .hero-prod { margin-top: 8px; font-size: 15px; }
+      .hero-points { margin-top: 7px; gap: 5px; }
+      .hero-points span { font-size: 10.5px; padding: 3px 7px; }
+      .rating { margin-top: 8px; font-size: 11px; }
+      .price { margin-top: 11px; padding-top: 10px; }
+      .price-main { font-size: 32px; }
+      .price-old { margin-top: 3px; }
       .price-note { display: none; }
-      .dots { margin-top: 7px; }
+      .hero-cta { margin-top: 12px; padding: 13px 16px; }
+      .dots { margin-top: 5px; }
+      .p-notes { margin-top: 12px; }
     }
 
     .opt-head {
@@ -1068,7 +1086,7 @@
       padding-bottom: 22px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.13);
     }
-    .foot-brand .brand-mark { width: 28px; height: 28px; }
+    .foot-brand .brand-mark { width: 96px; height: 32px; }
     .foot-brand strong { font-size: 14px; font-weight: 900; letter-spacing: 0.26em; }
     .foot-brand small { margin-left: auto; font-family: var(--f-mono); font-size: 9.5px; color: rgba(255, 255, 255, 0.4); letter-spacing: 0.08em; }
     .foot-top { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 0; }
@@ -1281,6 +1299,61 @@
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
+
+    /* ── 문제 상황 ── */
+    .problem-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 800px) { .problem-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+    .problem-card { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 20px 18px 22px; }
+    .problem-card .pn { font-family: var(--f-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: var(--lime); }
+    .problem-card h3 { margin-top: 12px; font-family: var(--f-display); font-size: clamp(20px, 2.3vw, 25px); font-weight: 900; line-height: 1.2; letter-spacing: -0.035em; }
+    .problem-card p { margin-top: 9px; font-size: 12.5px; line-height: 1.75; color: var(--sub); }
+    .problem-turn { margin-top: clamp(28px, 5vw, 48px); }
+    .problem-turn .pull p span { color: var(--lime); }
+
+    /* ── 텍스트 후기 ── */
+    .rev-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 6px; padding: 16px 2px 12px; border-top: 1px solid var(--line); }
+    .rev-subhead .t { font-family: var(--f-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sub); }
+    .rev-subhead .c { font-family: var(--f-mono); font-size: 10.5px; color: var(--lime); letter-spacing: 0.06em; }
+    .text-reviews { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+    @media (min-width: 700px) { .text-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+    .t-review { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 16px 16px 15px; }
+    .t-review .stars { color: var(--lime); font-size: 10px; letter-spacing: 0.5px; }
+    .t-review h4 { margin-top: 8px; font-size: 13px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.45; }
+    .t-review p { margin-top: 7px; font-size: 12px; line-height: 1.78; color: var(--ink-2); }
+    .t-review .rev-meta { margin-top: 10px; }
+    .rev-score-meta .stars { color: var(--lime); letter-spacing: 1.5px; }
+
+    /* ── 기종·컬러 선택 ── */
+    .pick { display: grid; gap: 12px; margin-bottom: 28px; }
+    @media (min-width: 900px) {
+      .pick { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 24px 28px; align-items: start; }
+      .pick-block.full { grid-column: 1 / -1; }
+    }
+    .pick-block { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 18px; }
+    .pick-block .opt-head { margin: 0 0 12px; }
+    .pick .color-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    @media (min-width: 700px) { .pick .color-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .pick .qty-row { margin-top: 0; }
+    .pick .total-line { margin: 12px 0 0; }
+    .pick-hint { margin-top: 10px; font-size: 11.5px; color: var(--sub); line-height: 1.65; }
+    @media (min-width: 900px) {
+      .pick-block.full { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: center; }
+      .pick-block.full .pick-hint { grid-column: 1 / -1; margin-top: 12px; }
+    }
+
+    /* ── 배송·환불 안내 ── */
+    .ship-head { display: grid; gap: 6px; margin-top: clamp(40px, 6vw, 66px); margin-bottom: 16px; }
+    .ship-head h3 { font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.2; }
+    .ship-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 700px) { .ship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+    @media (min-width: 1100px) { .ship-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .ship-card { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 17px 16px 18px; }
+    .ship-card .sn { font-family: var(--f-mono); font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--lime); }
+    .ship-card h4 { margin-top: 9px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+    .ship-card p { margin-top: 7px; font-size: 12px; line-height: 1.72; color: var(--sub); }
+    .ship-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn-line { background: transparent; border: 1px solid var(--line-2); color: var(--ink-2); border-radius: 2px; padding: 11px 14px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+    .btn-line:hover { border-color: var(--lime); color: var(--lime); }
   </style>
 </head>
 <body>
@@ -1292,19 +1365,14 @@
     <div class="nav">
       <a href="#top" class="brand" aria-label="FLUX 홈">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" focusable="false">
-            <rect x="1" y="1" width="30" height="30" rx="7" fill="#0b0b10" stroke="#c8ff1a" stroke-width="1.8"></rect>
-            <path d="M7.5 20.5 L12.4 11.5 L16 17.2 L19.6 11.5 L24.5 20.5" fill="none" stroke="#c8ff1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <circle cx="16" cy="24.6" r="1.5" fill="#3df2ff"></circle>
-          </svg>
+          <svg viewBox="91 386 926 312" focusable="false"><g fill="#F2F2F2"><path d="M97 392 L287 392 L287 450 L97 450 Z"/><path d="M97 392 L161 392 L161 581 L97 586.3 Z"/><path d="M97 514 L259 514 L259 572 L97 572 Z"/><path d="M321 392 L385 392 L385 562.7 L321 567.9 Z"/><path d="M515 392 L579 392 L579 546.8 L515 552 Z"/><path d="M657 392 L721 392 L721 535.1 L657 540.4 Z"/><path d="M755 392 L833 392 L897.3 520.6 L822.4 526.8 Z"/><path d="M905 392 L983 392 L919.6 518.8 L838.3 525.5 Z"/></g><g fill="#F2F2F2"><path d="M189 611.1 L189 692 L125 692 L125 616.4 Z"/><path d="M413 592.8 L413 692 L349 692 L349 598 Z"/><path d="M349 634 L509 634 L509 692 L349 692 Z"/><path d="M607 576.9 L607 692 L543 692 L543 582.1 Z"/><path d="M749 565.2 L749 692 L685 692 L685 570.5 Z"/><path d="M543 628 L749 628 L749 692 L543 692 Z"/><path d="M939.8 549.6 L1011 692 L933 692 L864.9 555.7 Z"/><path d="M931.9 550.2 L861 692 L783 692 L850.6 556.9 Z"/></g><line x1="95" y1="601.49" x2="985" y2="528.51" stroke="#C8FF1A" stroke-width="7" stroke-linecap="butt"/></svg>
         </span>
-        <span class="brand-name">FLUX</span><span class="brand-reg">®</span>
       </a>
       <nav class="nav-links" aria-label="제품 메뉴">
-        <a href="#features">Why FLUX</a>
-        <a href="#colors">Colors</a>
-        <a href="#charge">Charge</a>
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
         <a href="#reviews">Reviews</a>
+        <a href="#checkout-section">Order</a>
         <a href="#faq">FAQ</a>
       </nav>
       <span class="nav-region" aria-hidden="true">KR / KRW</span>
@@ -1326,21 +1394,22 @@
               <img src="glow-dark.jpg" alt="어둠 속에서 6가지 컬러가 발광하는 모습" />
               <img src="glow-six.jpg" alt="야광 퀵샌드 케이스 6종 발광" />
               <img src="glow-trio.jpg" alt="네온 그린과 퍼플 발광 클로즈업" />
-              <img src="day-set.jpg" alt="낮에 본 9컬러 퀵샌드 에어팟 케이스" />
-              <img src="day-colors.jpg" alt="데스크 위 컬러별 퀵샌드 케이스" />
             </div>
             <div class="dots" id="galDots" role="tablist" aria-label="제품 사진"></div>
           </div>
 
-          <div>
+          <div class="hero-info">
             <p class="eyebrow">FLUX™ — Glow-in-the-dark Quicksand AirPods Case</p>
             <h1 class="hero-h1">빛을 먹이면,<br /><em>어둠에서 터진다.</em></h1>
-            <p class="hero-sub">
-              어둠 속에서 스스로 빛나는 <b>야광 퀵샌드</b> 에어팟 케이스. 흔들면 모래가 흐르고, 불을 끄면 네가 어디 있는지 알게 된다.
-            </p>
+            <p class="hero-prod">야광 퀵샌드 에어팟 케이스</p>
+            <div class="hero-points">
+              <span>빛 먹이면 어둠에서 발광</span>
+              <span>볼체인 포함</span>
+              <span>9컬러 · 5기종</span>
+            </div>
             <div class="rating">
-              <span class="stars" aria-label="5점 만점에 4.8점">★★★★★</span>
-              <span><b>4.8</b> / 5.0 · 구매 인증 후기 3건</span>
+              <span class="stars" aria-label="5점 만점에 4.7점">★★★★★</span>
+              <span><b>4.7</b> / 5.0 · 후기 9건</span>
             </div>
 
             <div class="price">
@@ -1352,65 +1421,8 @@
               <p class="price-note">전 상품 무료배송 · 주문 즉시 해외 직발송 (영업일 5~9일)</p>
             </div>
 
-            <div class="opt-head">
-              <span class="label">에어팟 기종</span>
-              <span class="sel" id="modelSelLabel">에어팟 프로 2세대</span>
-            </div>
-            <div class="models" role="radiogroup" aria-label="에어팟 기종 선택">
-              <button type="button" class="opt" role="radio" aria-checked="false" data-model="에어팟 2세대">
-                <span class="opt-code">01</span>
-                <span class="opt-main"><span class="opt-name">에어팟 2세대</span><span class="opt-sub">AirPods 2nd Gen</span></span>
-              </button>
-              <button type="button" class="opt" role="radio" aria-checked="false" data-model="에어팟 3세대">
-                <span class="opt-code">02</span>
-                <span class="opt-main"><span class="opt-name">에어팟 3세대</span><span class="opt-sub">AirPods 3rd Gen</span></span>
-              </button>
-              <button type="button" class="opt" role="radio" aria-checked="false" data-model="에어팟 4세대">
-                <span class="opt-code">03</span>
-                <span class="opt-main"><span class="opt-name">에어팟 4세대</span><span class="opt-sub">AirPods 4th Gen</span></span>
-              </button>
-              <button type="button" class="opt active" role="radio" aria-checked="true" data-model="에어팟 프로 2세대">
-                <span class="opt-code">04</span>
-                <span class="opt-main"><span class="opt-name">에어팟 프로 2세대</span><span class="opt-sub">AirPods Pro 2nd Gen</span></span>
-              </button>
-              <button type="button" class="opt" role="radio" aria-checked="false" data-model="에어팟 프로 3세대">
-                <span class="opt-code">05</span>
-                <span class="opt-main"><span class="opt-name">에어팟 프로 3세대</span><span class="opt-sub">AirPods Pro 3rd Gen</span></span>
-              </button>
-            </div>
-
-            <div class="opt-head">
-              <span class="label">컬러 · 9 COLORS</span>
-              <span class="sel" id="colorSelLabel">아이보리</span>
-            </div>
-            <div class="swatches" role="radiogroup" aria-label="컬러 선택">
-              <button type="button" class="swatch active" role="radio" aria-checked="true" data-color="a" aria-label="아이보리"><img src="color-a.jpg" alt="아이보리" /><span>아이보리</span></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="b" aria-label="스카이 블루"><img src="color-b.jpg" alt="스카이 블루" /><span>스카이 블루</span></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="c" aria-label="네온 그린"><img src="color-c.jpg" alt="네온 그린" /><span>네온 그린</span></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="d" aria-label="핑크"><img src="color-d.jpg" alt="핑크" /><span>핑크</span></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="e" aria-label="코랄"><img src="color-e.jpg" alt="코랄" /><span>코랄</span></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="f" aria-label="딥 블루"><img src="color-f.jpg" alt="딥 블루" /><span>딥 블루</span></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="g" aria-label="블랙"><img src="color-g.jpg" alt="블랙" /><span>블랙</span></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="h" aria-label="오렌지"><img src="color-h.jpg" alt="오렌지" /><span>오렌지</span></button>
-              <button type="button" class="swatch" role="radio" aria-checked="false" data-color="i" aria-label="레드"><img src="color-i.jpg" alt="레드" /><span>레드</span></button>
-            </div>
-
-            <div class="qty-row">
-              <span>수량</span>
-              <div class="qty">
-                <button type="button" id="qtyMinus" aria-label="수량 줄이기">−</button>
-                <strong id="qtyVal">1</strong>
-                <button type="button" id="qtyPlus" aria-label="수량 늘리기">+</button>
-              </div>
-            </div>
-
-            <div class="total-line">
-              <span id="heroTotalLabel">총 상품금액</span>
-              <strong id="heroTotal">29,900원</strong>
-            </div>
-
-            <a href="#checkout-section" class="btn-buy">
-              <span>바로 주문하기<small>무료배송 · 볼체인 기본 포함 · 영업일 5~9일</small></span>
+            <a href="#checkout-section" class="btn-buy hero-cta">
+              <span>지금 구매하기<small>무료배송 · 볼체인 기본 포함 · 영업일 5~9일</small></span>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
 
@@ -1462,38 +1474,97 @@
       </div>
     </div>
 
-    <!-- ── 핵심 포인트 (에디토리얼 벤토) ── -->
-    <section class="block" id="features">
+    <!-- ── 02 문제 상황 ── -->
+    <section class="block tint" id="problem">
       <div class="wrap">
         <div class="sec-head" data-rv>
-          <div class="sec-kick"><span class="n">01</span><span class="t">Why FLUX</span></div>
+          <div class="sec-kick"><span class="n">02</span><span class="t">Problem</span></div>
           <div>
-            <h2>케이스가 어둠 속에서<br /><em>스스로 켜집니다</em></h2>
-            <p>빛을 머금은 야광 모래가 투명한 껍질 안에서 천천히 흐릅니다. 낮에는 말랑한 오브제, 밤에는 작은 램프.</p>
+            <h2>에어팟 케이스는<br /><em>매일 밤 사라진다</em></h2>
+            <p>어두운 방, 가방 속, 차 시트 사이. 찾을 때마다 없다. 꺼내서 확인해도 뻔한 투명·실리콘 케이스는 밋밋하다.</p>
           </div>
         </div>
 
-        <div class="bento">
-          <figure class="b-a">
+        <div class="problem-grid" data-rv>
+          <article class="problem-card">
+            <span class="pn">01 / DARK ROOM</span>
+            <h3>불 끄면<br />책상 위에서 사라진다</h3>
+            <p>충전기 옆에 둔 에어팟 케이스. 스탠드를 끄는 순간 어디 있는지 안 보여서 손으로 더듬어 찾게 된다.</p>
+          </article>
+          <article class="problem-card">
+            <span class="pn">02 / IN THE BAG</span>
+            <h3>가방을 다 뒤져도<br />안 잡힌다</h3>
+            <p>이어폰 케이스, 립밤, 동전 사이에 섞이면 작고 어두워서 꺼낼 때마다 한참 뒤진다.</p>
+          </article>
+          <article class="problem-card">
+            <span class="pn">03 / IN THE CAR</span>
+            <h3>시트 사이로 굴러가면<br />그날은 끝이다</h3>
+            <p>불 꺼진 차 안, 시트 밑까지 손전등을 켜야 한다. 그 와중에도 뻔한 케이스는 똑같이 투명하다.</p>
+          </article>
+        </div>
+
+        <div class="problem-turn" data-rv>
+          <div class="pull">
+            <p>그래서 케이스에<br /><span>빛을 넣었다.</span></p>
+            <small>빛을 먹이면 어둠에서 발광하는 야광 퀵샌드. 흔들면 모래가 흐르고, 볼체인이 가방에 걸려 있다.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03 해결 방식 (빛 10초 충전 → 야광 발광 + 퀵샌드 + 볼체인) ── -->
+    <section class="block" id="solution">
+      <div class="wrap">
+        <div class="sec-head" data-rv>
+          <div class="sec-kick"><span class="n">03</span><span class="t">Solution</span></div>
+          <div>
+            <h2>빛 10초면,<br /><em>어둠에서 켜진다</em></h2>
+            <p>빛 충전 → 흔들기 → 발광. 배터리 없이 빛으로만 켜지고, 흘러내리는 야광 퀵샌드와 분실 방지 볼체인이 기본으로 붙어 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step" data-rv>
+            <div class="step-media"><img src="day-colors.jpg" alt="빛 아래에서 충전 중인 FLUX 케이스" loading="lazy" /></div>
+            <span class="step-no">STEP 01 / CHARGE — 10 SEC</span>
+            <h3>빛에 10초 비추기</h3>
+            <p>햇빛·밝은 조명·UV 라이트에 10초만 비춰도 야광이 차기 시작합니다. 1~2분 비추면 더 선명하고 오래가고, UV 라이트로 충전하면 훨씬 밝게 켜집니다.</p>
+          </div>
+          <div class="step" data-rv>
+            <div class="step-media"><img src="glow-six.jpg" alt="흔들면 흐르는 야광 모래" loading="lazy" /></div>
+            <span class="step-no">STEP 02 / SHAKE — QUICKSAND</span>
+            <h3>흔들면 모래가 흐른다</h3>
+            <p>케이스를 좌우로 가볍게 흔들면 안의 야광 모래가 천천히 흘러내립니다. 고루 섞일수록 빛이 더 고르게 퍼집니다.</p>
+          </div>
+          <div class="step" data-rv>
+            <div class="step-media"><img src="glow-trio.jpg" alt="어둠 속에서 빛나는 FLUX 케이스" loading="lazy" /></div>
+            <span class="step-no">STEP 03 / GLOW — IN THE DARK</span>
+            <h3>불 끄고 보기</h3>
+            <p>어둠 속에서 은은하게 터집니다. 시간이 지나면 자연스럽게 옅어지고, 다시 빛에 비추면 언제든 다시 켜집니다. 볼체인에 걸어 두면 밤에도 바로 찾습니다.</p>
+          </div>
+        </div>
+
+        <div class="bento" style="margin-top: clamp(36px, 5vw, 64px);">
+          <figure class="b-a" data-rv>
             <div class="bento-media">
-              <img src="day-set.jpg" alt="낮에 본 FLUX 야광 퀵샌드 에어팟 케이스 컬러 세트" />
+              <img src="glow-closeup.jpg" alt="어둠 속에서 빛나는 FLUX 야광 퀵샌드 케이스 클로즈업" loading="lazy" />
               <div class="bento-ov">
                 <span class="label">Quicksand — Fill the light</span>
-                <h3>빛을 먹는 낮</h3>
+                <h3>빛을 머금은 모래</h3>
               </div>
             </div>
           </figure>
 
-          <div class="b-q">
+          <div class="b-q" data-rv>
             <div class="pull">
               <p>불 끄고 3초.<br /><span>책상 위에서 빛나는 걸 찾는다.</span></p>
-              <small>흔들면 모래가 흐르고, 빛을 충전하면 어둠 속에서 스스로 발광합니다. 솔직히, 찾을 일은 없지만 보는 맛이 있습니다.</small>
+              <small>흔들면 모래가 흐르고, 빛을 충전하면 어둠 속에서 스스로 발광합니다. 일반 케이스처럼 덮기만 하지 않습니다.</small>
             </div>
           </div>
 
-          <figure class="b-b">
+          <figure class="b-b" data-rv>
             <div class="bento-media">
-              <img src="glow-trio.jpg" alt="어둠 속 네온 그린과 퍼플 발광 클로즈업" />
+              <img src="glow-trio.jpg" alt="어둠 속 네온 그린과 퍼플 발광 클로즈업" loading="lazy" />
             </div>
             <figcaption class="bento-cap" style="margin-top:16px;">
               <span class="label">Glow in the dark</span>
@@ -1502,9 +1573,9 @@
             </figcaption>
           </figure>
 
-          <figure class="b-c">
+          <figure class="b-c" data-rv>
             <div class="bento-media">
-              <img src="glow-six.jpg" alt="여러 컬러 야광 퀵샌드 케이스 발광" />
+              <img src="glow-six.jpg" alt="여러 컬러 야광 퀵샌드 케이스 발광" loading="lazy" />
             </div>
             <figcaption class="bento-cap" style="margin-top:16px;">
               <span class="label">9 Colors — 9 Glows</span>
@@ -1513,9 +1584,9 @@
             </figcaption>
           </figure>
 
-          <figure class="b-d">
+          <figure class="b-d" data-rv>
             <div class="bento-media">
-              <img src="glow-dark.jpg" alt="어둠 속에서 빛나는 FLUX 케이스 6종" />
+              <img src="glow-dark.jpg" alt="어둠 속에서 빛나는 FLUX 케이스 6종" loading="lazy" />
               <div class="bento-ov">
                 <span class="label">Charge. Shake. Repeat.</span>
                 <h3>UV 라이트로 충전하면 더 선명하게, 더 오래.</h3>
@@ -1527,11 +1598,11 @@
       </div>
     </section>
 
-    <!-- ── 나이트 배너 + 스펙 ── -->
+    <!-- ── 나이트 배너 (해결 방식 中) ── -->
     <section class="night" id="night">
       <div class="night-wrap">
         <div class="night-media" data-rv>
-          <img src="glow-dark.jpg" alt="야간, 어둠 속에서 발광하는 FLUX 케이스" />
+          <img src="glow-dark.jpg" alt="야간, 어둠 속에서 발광하는 FLUX 케이스" loading="lazy" />
           <div class="night-ov">
             <span class="label">Night Test — 00:00</span>
             <h2>CHARGE IT. SHAKE IT.<br /><em>FIND IT IN THE DARK.</em></h2>
@@ -1546,11 +1617,11 @@
       </div>
     </section>
 
-    <!-- ── 비교 ── -->
+    <!-- ── 03 비교 (해결 방식 中) ── -->
     <section class="block" id="compare">
       <div class="wrap">
         <div class="sec-head" data-rv>
-          <div class="sec-kick"><span class="n">02</span><span class="t">Compare</span></div>
+          <div class="sec-kick"><span class="n">03</span><span class="t">Compare</span></div>
           <div>
             <h2>그냥 케이스와 무엇이 다른가</h2>
             <p>일반 케이스는 에어팟을 덮습니다. FLUX는 어둠 속에서 에어팟을 찾게 해 줍니다.</p>
@@ -1569,144 +1640,197 @@
       </div>
     </section>
 
-    <!-- ── 야광 충전 가이드 ── -->
-    <section class="block tint" id="charge">
-      <div class="wrap">
-        <div class="sec-head" data-rv>
-          <div class="sec-kick"><span class="n">03</span><span class="t">How to charge</span></div>
-          <div>
-            <h2>야광은 이렇게 켭니다</h2>
-            <p>배터리도, 충전 케이블도 필요 없습니다. 빛에 비추면 충전, 어둠에 두면 발광.</p>
-          </div>
-        </div>
-        <div class="steps">
-          <div class="step" data-rv>
-            <div class="step-media"><img src="day-colors.jpg" alt="빛 아래에서 충전 중인 FLUX 케이스" /></div>
-            <span class="step-no">STEP 01 / CHARGE</span>
-            <h3>빛에 비추기</h3>
-            <p>햇빛이나 밝은 조명, 또는 UV 라이트에 1~2분만 비춰 두세요. 특히 UV 라이트로 충전하면 야광이 훨씬 선명하고 오래갑니다.</p>
-          </div>
-          <div class="step" data-rv>
-            <div class="step-media"><img src="glow-six.jpg" alt="흔들면 흐르는 야광 모래" /></div>
-            <span class="step-no">STEP 02 / SHAKE</span>
-            <h3>가볍게 흔들기</h3>
-            <p>케이스를 좌우로 흔들면 안의 야광 모래가 천천히 흐릅니다. 모래가 고루 섞일수록 빛이 더 예쁘게 퍼집니다.</p>
-          </div>
-          <div class="step" data-rv>
-            <div class="step-media"><img src="glow-closeup.jpg" alt="어둠 속에서 빛나는 FLUX 케이스" /></div>
-            <span class="step-no">STEP 03 / GLOW</span>
-            <h3>불 끄고 보기</h3>
-            <p>어둠 속에서 은은하게 빛납니다. 시간이 지나면 자연스럽게 옅어지고, 다시 빛에 비추면 언제든 다시 켜집니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── 컬러 ── -->
-    <section class="block" id="colors">
-      <div class="wrap">
-        <div class="sec-head" data-rv>
-          <div class="sec-kick"><span class="n">04</span><span class="t">Colors</span></div>
-          <div>
-            <h2>9가지 컬러, <em>9가지 발광</em></h2>
-            <p>하나를 고르면 주문서에 바로 반영됩니다. 어떤 컬러든 볼체인은 기본 포함.</p>
-          </div>
-        </div>
-        <div class="color-cards" data-rv>
-          <button type="button" class="color-card active" data-color="a" aria-label="아이보리 선택"><img src="color-a.jpg" alt="아이보리 야광 퀵샌드 에어팟 케이스" /><span class="cc-meta"><b>아이보리</b><small>01 / IVORY</small></span></button>
-          <button type="button" class="color-card" data-color="b" aria-label="스카이 블루 선택"><img src="color-b.jpg" alt="스카이 블루 야광 퀵샌드 에어팟 케이스" /><span class="cc-meta"><b>스카이 블루</b><small>02 / SKY BLUE</small></span></button>
-          <button type="button" class="color-card" data-color="c" aria-label="네온 그린 선택"><img src="color-c.jpg" alt="네온 그린 야광 퀵샌드 에어팟 케이스" /><span class="cc-meta"><b>네온 그린</b><small>03 / NEON GREEN</small></span></button>
-          <button type="button" class="color-card" data-color="d" aria-label="핑크 선택"><img src="color-d.jpg" alt="핑크 야광 퀵샌드 에어팟 케이스" /><span class="cc-meta"><b>핑크</b><small>04 / PINK</small></span></button>
-          <button type="button" class="color-card" data-color="e" aria-label="코랄 선택"><img src="color-e.jpg" alt="코랄 야광 퀵샌드 에어팟 케이스" /><span class="cc-meta"><b>코랄</b><small>05 / CORAL</small></span></button>
-          <button type="button" class="color-card" data-color="f" aria-label="딥 블루 선택"><img src="color-f.jpg" alt="딥 블루 야광 퀵샌드 에어팟 케이스" /><span class="cc-meta"><b>딥 블루</b><small>06 / DEEP BLUE</small></span></button>
-          <button type="button" class="color-card" data-color="g" aria-label="블랙 선택"><img src="color-g.jpg" alt="블랙 야광 퀵샌드 에어팟 케이스" /><span class="cc-meta"><b>블랙</b><small>07 / BLACK</small></span></button>
-          <button type="button" class="color-card" data-color="h" aria-label="오렌지 선택"><img src="color-h.jpg" alt="오렌지 야광 퀵샌드 에어팟 케이스" /><span class="cc-meta"><b>오렌지</b><small>08 / ORANGE</small></span></button>
-          <button type="button" class="color-card" data-color="i" aria-label="레드 선택"><img src="color-i.jpg" alt="레드 야광 퀵샌드 에어팟 케이스" /><span class="cc-meta"><b>레드</b><small>09 / RED</small></span></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── 후기 ── -->
+    <!-- ── 04 실사용 근거 (포토 후기 3 + 텍스트 후기 6) ── -->
     <section class="block tint" id="reviews">
       <div class="wrap">
         <div class="sec-head" data-rv>
-          <div class="sec-kick"><span class="n">05</span><span class="t">Reviews</span></div>
+          <div class="sec-kick"><span class="n">04</span><span class="t">Reviews</span></div>
           <div>
-            <h2>구매자 포토후기</h2>
-            <p>실제로 구매하신 분들이 올려 주신 사진 후기입니다.</p>
+            <h2>실사용 근거,<br /><em>후기 9건</em></h2>
+            <p>실제로 켜 보고, 써 보고 남긴 후기입니다. 포토 후기 3건 + 텍스트 후기 6건.</p>
           </div>
         </div>
 
         <div class="rev-layout">
           <div class="rev-score-box" data-rv>
-            <div class="rev-score">4.8</div>
+            <div class="rev-score">4.7</div>
             <div class="rev-score-meta">
               <span class="stars" aria-hidden="true">★★★★★</span>
-              <span>포토후기 3건 · 구매 인증</span>
+              <span>후기 9건 · 포토 3건</span>
             </div>
           </div>
 
-          <div class="reviews">
-            <article class="review open">
-              <button type="button" class="rev-toggle" aria-expanded="true">
-                <span class="stars" aria-hidden="true">★★★★★</span>
-                <span class="rev-title">불 끄니까 진짜 빛남;;</span>
-                <span class="rev-name">김*연</span>
-                <span class="rev-caret" aria-hidden="true">▾</span>
-              </button>
-              <div class="rev-body">
-                <div class="rev-photos one">
-                  <img src="rev-1.jpg" alt="구매자 사진 — 핑크 야광 퀵샌드 케이스" />
+          <div>
+            <div class="reviews">
+              <article class="review open">
+                <button type="button" class="rev-toggle" aria-expanded="true">
+                  <span class="stars" aria-hidden="true">★★★★★</span>
+                  <span class="rev-title">불 끄니까 진짜 빛남;;</span>
+                  <span class="rev-name">김*연</span>
+                  <span class="rev-caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="rev-body">
+                  <div class="rev-photos one">
+                    <img src="rev-1.jpg" alt="구매자 사진 — 핑크 야광 퀵샌드 케이스" loading="lazy" />
+                  </div>
+                  <p>폰 후레시로 1분 정도 비춰놨다가 불 끄니까 진짜 빛나요. 은은한데 생각보다 잘 보여서 놀랐어요. 흔들면 안에 모래도 천천히 흐르고요.</p>
+                  <div class="rev-meta">2026.12.02 · 핑크 · 구매 인증</div>
                 </div>
-                <p>폰 후레시로 1분 정도 비춰놨다가 불 끄니까 진짜 빛나요. 은은한데 생각보다 밝아서 놀랐어요. 흔들면 안에 모래도 천천히 흐르고요.</p>
-                <div class="rev-meta">2026.12.02 · 핑크 · 구매 인증</div>
-              </div>
-            </article>
+              </article>
 
-            <article class="review">
-              <button type="button" class="rev-toggle" aria-expanded="false">
-                <span class="stars" aria-hidden="true">★★★★★</span>
-                <span class="rev-title">생각보다 예뻐요, 볼체인도 같이 와요</span>
-                <span class="rev-name">박*준</span>
-                <span class="rev-caret" aria-hidden="true">▾</span>
-              </button>
-              <div class="rev-body">
-                <div class="rev-photos one">
-                  <img src="rev-2.jpg" alt="구매자 사진 — 에어팟을 넣어 본 FLUX 케이스" />
+              <article class="review">
+                <button type="button" class="rev-toggle" aria-expanded="false">
+                  <span class="stars" aria-hidden="true">★★★★★</span>
+                  <span class="rev-title">에어팟 넣으니까 딱 맞아요</span>
+                  <span class="rev-name">박*준</span>
+                  <span class="rev-caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="rev-body">
+                  <div class="rev-photos one">
+                    <img src="rev-2.jpg" alt="구매자 사진 — 에어팟을 넣어 본 FLUX 케이스" loading="lazy" />
+                  </div>
+                  <p>에어팟 끼우고 뚜껑 열어보면 안쪽까지 투명이라 그냥 케이스인데도 예뻐요. 볼체인도 같이 들어 있어서 가방에 걸어뒀습니다. 포장도 꼼꼼해요.</p>
+                  <div class="rev-meta">2026.12.06 · 핑크 · 구매 인증</div>
                 </div>
-                <p>에어팟 끼우고 뚜껑 열어보면 안쪽까지 투명이라 그냥 케이스인데도 예뻐요. 볼체인도 같이 들어 있어서 가방에 걸어뒀습니다. 포장도 꼼꼼해요.</p>
-                <div class="rev-meta">2026.12.06 · 핑크 · 구매 인증</div>
-              </div>
-            </article>
+              </article>
 
-            <article class="review">
-              <button type="button" class="rev-toggle" aria-expanded="false">
+              <article class="review">
+                <button type="button" class="rev-toggle" aria-expanded="false">
+                  <span class="stars" aria-hidden="true">★★★★☆</span>
+                  <span class="rev-title">뚜껑 여니까 안에 모래가 보여요</span>
+                  <span class="rev-name">이*서</span>
+                  <span class="rev-caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="rev-body">
+                  <div class="rev-photos one">
+                    <img src="rev-3.jpg" alt="구매자 사진 — 책상 위에 올려 둔 FLUX 케이스" loading="lazy" />
+                  </div>
+                  <p>뚜껑까지 투명해서 에어팟 넣은 모습이 그대로 보입니다. 에어팟 프로 2세대 딱 맞게 들어가고 안 빠져요. 모래가 아래로 가라앉는 모습이 시간 지나면 더 예뻐집니다.</p>
+                  <div class="rev-meta">2026.12.10 · 핑크 · 구매 인증</div>
+                </div>
+              </article>
+            </div>
+
+            <div class="rev-subhead">
+              <span class="t">Text Reviews — 일반 텍스트 후기</span>
+              <span class="c">06</span>
+            </div>
+            <div class="text-reviews">
+              <article class="t-review">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <h4>밤에 가방에서 형광 초록으로 보여요</h4>
+                <p>낮에 책상에 30분 정도 둔 다음 저녁에 꺼봤는데 진짜 형광 초록으로 빛나요. 가방에 달아둔 볼체인 덕분에 손 안 대고 찾았습니다. 다음 날 아침에는 거의 꺼져 있긴 한데 밤에 쓰는 게 목적이니까 만족해요.</p>
+                <div class="rev-meta">에어팟 프로 2세대 · 네온 그린 · 2026.12.11</div>
+              </article>
+              <article class="t-review">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <h4>에어팟 4세대 뚜껑 안 뜨고 딱 맞아요</h4>
+                <p>에어팟 4세대인데 뚜껑이 안 뜨고 딱 맞아요. 하늘색인데 야광 충전하면 흰빛이 살짝 도는 하늘색으로 빛납니다. 케이스가 조금 두꺼워서 주머니에는 살짝 뭉툭해요.</p>
+                <div class="rev-meta">에어팟 4세대 · 스카이 블루 · 2026.12.12</div>
+              </article>
+              <article class="t-review">
                 <span class="stars" aria-hidden="true">★★★★☆</span>
-                <span class="rev-title">야광은 빛에 오래 둬야 확 오네요</span>
-                <span class="rev-name">이*서</span>
-                <span class="rev-caret" aria-hidden="true">▾</span>
-              </button>
-              <div class="rev-body">
-                <div class="rev-photos one">
-                  <img src="rev-3.jpg" alt="구매자 사진 — 책상 위에 올려 둔 FLUX 케이스" />
-                </div>
-                <p>어두운 방에서 은은하게 보입니다. 햇빛에 두면 더 확실하고, UV 라이트 있으면 진짜 밝아요. 에어팟 프로 2세대 딱 맞게 들어가요.</p>
-                <div class="rev-meta">2026.12.10 · 코랄 · 구매 인증</div>
-              </div>
-            </article>
+                <h4>블랙은 야광이 좀 은은해요</h4>
+                <p>3세대 딱 맞습니다. 검정 케이스를 좋아해서 블랙 골랐는데 모래가 은은하게 반짝이는 게 이쁘네요. 야광은 밝은 색상이 확실히 더 잘 보여요. 블랙은 밤에 은은한 편입니다.</p>
+                <div class="rev-meta">에어팟 3세대 · 블랙 · 2026.12.13</div>
+              </article>
+              <article class="t-review">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <h4>볼체인 가방에 걸어두니 편해요</h4>
+                <p>가방 지퍼에 볼체인으로 걸어놨는데 줄이 늘어나 있어서 가방 안을 안 뒤져도 돼요. 아이보리인데 빛 충전하면 연한 크림색으로 은은하게 빛납니다. 2세대인데 케이스가 이뻐서 오히려 자주 씀.</p>
+                <div class="rev-meta">에어팟 2세대 · 아이보리 · 2026.12.14</div>
+              </article>
+              <article class="t-review">
+                <span class="stars" aria-hidden="true">★★★★☆</span>
+                <h4>레드가 진짜 빨개요, 배송은 8일</h4>
+                <p>프로 3세대 넣으니 딱 맞아요. 사진보다 레드가 더 진하고 안에 모래가 있어서 평평하지 않아요. 주문하고 8일 만에 받았습니다. 배송은 안내대로 걸렸어요.</p>
+                <div class="rev-meta">에어팟 프로 3세대 · 레드 · 2026.12.15</div>
+              </article>
+              <article class="t-review">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <h4>UV 라이트 비추니까 금방 밝아져요</h4>
+                <p>화학 실험용 UV 라이트로 잠깐 비춰봤는데 금방 밝아져요. 폰 후레시보다 훨씬 밝습니다. 오렌지가 주황빛으로 잘 보여요. 자기 전에 비춰두면 방에서 위치가 바로 보입니다.</p>
+                <div class="rev-meta">에어팟 프로 2세대 · 오렌지 · 2026.12.17</div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── 주문서 ── -->
+    <!-- ── 05 기종·컬러 선택 및 주문 폼 ── -->
     <section class="block" id="checkout-section">
       <div class="wrap">
         <div class="sec-head" data-rv>
-          <div class="sec-kick"><span class="n">06</span><span class="t">Order</span></div>
+          <div class="sec-kick"><span class="n">05</span><span class="t">Order</span></div>
           <div>
-            <h2>주문서 작성</h2>
-            <p>기종과 컬러를 고르고 배송 정보를 입력한 뒤 결제하기를 누르면 입금 계좌와 주문확인서가 바로 표시됩니다.</p>
+            <h2>기종 · 컬러 선택<br /><em>주문서 작성</em></h2>
+            <p>에어팟 5기종 · 9컬러 중 고르고 배송 정보를 입력한 뒤 결제하기를 누르면 입금 계좌와 주문확인서가 바로 표시됩니다.</p>
+          </div>
+        </div>
+
+        <div class="pick" id="colors" data-rv>
+          <div class="pick-block">
+            <div class="opt-head">
+              <span class="label">에어팟 기종 · 5 MODELS</span>
+              <span class="sel" id="modelSelLabel">에어팟 프로 2세대</span>
+            </div>
+            <div class="models" role="radiogroup" aria-label="에어팟 기종 선택">
+              <button type="button" class="opt" role="radio" aria-checked="false" data-model="에어팟 2세대">
+                <span class="opt-code">01</span>
+                <span class="opt-main"><span class="opt-name">에어팟 2세대</span><span class="opt-sub">AirPods 2nd Gen</span></span>
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-model="에어팟 3세대">
+                <span class="opt-code">02</span>
+                <span class="opt-main"><span class="opt-name">에어팟 3세대</span><span class="opt-sub">AirPods 3rd Gen</span></span>
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-model="에어팟 4세대">
+                <span class="opt-code">03</span>
+                <span class="opt-main"><span class="opt-name">에어팟 4세대</span><span class="opt-sub">AirPods 4th Gen</span></span>
+              </button>
+              <button type="button" class="opt active" role="radio" aria-checked="true" data-model="에어팟 프로 2세대">
+                <span class="opt-code">04</span>
+                <span class="opt-main"><span class="opt-name">에어팟 프로 2세대</span><span class="opt-sub">AirPods Pro 2nd Gen</span></span>
+              </button>
+              <button type="button" class="opt" role="radio" aria-checked="false" data-model="에어팟 프로 3세대">
+                <span class="opt-code">05</span>
+                <span class="opt-main"><span class="opt-name">에어팟 프로 3세대</span><span class="opt-sub">AirPods Pro 3rd Gen</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pick-block">
+            <div class="opt-head">
+              <span class="label">컬러 · 9 COLORS</span>
+              <span class="sel" id="colorSelLabel">아이보리</span>
+            </div>
+            <div class="color-cards">
+              <button type="button" class="color-card active" data-color="a" aria-label="아이보리 선택"><img src="color-a.jpg" alt="아이보리 야광 퀵샌드 에어팟 케이스" loading="lazy" /><span class="cc-meta"><b>아이보리</b><small>01 / IVORY</small></span></button>
+              <button type="button" class="color-card" data-color="b" aria-label="스카이 블루 선택"><img src="color-b.jpg" alt="스카이 블루 야광 퀵샌드 에어팟 케이스" loading="lazy" /><span class="cc-meta"><b>스카이 블루</b><small>02 / SKY BLUE</small></span></button>
+              <button type="button" class="color-card" data-color="c" aria-label="네온 그린 선택"><img src="color-c.jpg" alt="네온 그린 야광 퀵샌드 에어팟 케이스" loading="lazy" /><span class="cc-meta"><b>네온 그린</b><small>03 / NEON GREEN</small></span></button>
+              <button type="button" class="color-card" data-color="d" aria-label="핑크 선택"><img src="color-d.jpg" alt="핑크 야광 퀵샌드 에어팟 케이스" loading="lazy" /><span class="cc-meta"><b>핑크</b><small>04 / PINK</small></span></button>
+              <button type="button" class="color-card" data-color="e" aria-label="코랄 선택"><img src="color-e.jpg" alt="코랄 야광 퀵샌드 에어팟 케이스" loading="lazy" /><span class="cc-meta"><b>코랄</b><small>05 / CORAL</small></span></button>
+              <button type="button" class="color-card" data-color="f" aria-label="딥 블루 선택"><img src="color-f.jpg" alt="딥 블루 야광 퀵샌드 에어팟 케이스" loading="lazy" /><span class="cc-meta"><b>딥 블루</b><small>06 / DEEP BLUE</small></span></button>
+              <button type="button" class="color-card" data-color="g" aria-label="블랙 선택"><img src="color-g.jpg" alt="블랙 야광 퀵샌드 에어팟 케이스" loading="lazy" /><span class="cc-meta"><b>블랙</b><small>07 / BLACK</small></span></button>
+              <button type="button" class="color-card" data-color="h" aria-label="오렌지 선택"><img src="color-h.jpg" alt="오렌지 야광 퀵샌드 에어팟 케이스" loading="lazy" /><span class="cc-meta"><b>오렌지</b><small>08 / ORANGE</small></span></button>
+              <button type="button" class="color-card" data-color="i" aria-label="레드 선택"><img src="color-i.jpg" alt="레드 야광 퀵샌드 에어팟 케이스" loading="lazy" /><span class="cc-meta"><b>레드</b><small>09 / RED</small></span></button>
+            </div>
+          </div>
+
+          <div class="pick-block full">
+            <div class="qty-row">
+              <span>수량</span>
+              <div class="qty">
+                <button type="button" id="qtyMinus" aria-label="수량 줄이기">−</button>
+                <strong id="qtyVal">1</strong>
+                <button type="button" id="qtyPlus" aria-label="수량 늘리기">+</button>
+              </div>
+            </div>
+            <div class="total-line">
+              <span id="heroTotalLabel">총 상품금액</span>
+              <strong id="heroTotal">29,900원</strong>
+            </div>
+            <p class="pick-hint">컬러를 고르면 주문서에 바로 반영됩니다. 어떤 컬러든 볼체인은 기본 포함.</p>
           </div>
         </div>
 
@@ -1839,19 +1963,20 @@
       </div>
     </section>
 
-    <!-- ── FAQ ── -->
+    <!-- ── 06 FAQ / 배송·환불 안내 ── -->
     <section class="block tint" id="faq">
       <div class="wrap">
         <div class="sec-head" data-rv>
-          <div class="sec-kick"><span class="n">07</span><span class="t">FAQ</span></div>
+          <div class="sec-kick"><span class="n">06</span><span class="t">FAQ</span></div>
           <div>
-            <h2>자주 묻는 질문</h2>
+            <h2>자주 묻는 질문<br /><em>배송 · 환불 안내</em></h2>
+            <p>야광 충전, 기종, 배송, 파손·환불까지 주문 전에 자주 묻는 것들.</p>
           </div>
         </div>
         <div class="faq" data-rv>
           <div class="faq-item">
             <button type="button" class="faq-q"><span class="qn">01</span><span>야광은 어떻게 충전하나요?</span><span class="pm" aria-hidden="true">+</span></button>
-            <div class="faq-a">햇빛이나 밝은 조명에 1~2분만 비춰 두면 충전됩니다. 특히 UV 라이트(자외선 라이트)로 충전하면 야광이 훨씬 선명하고 오래갑니다. 충전된 빛은 천천히 방출되고, 다시 빛에 노출하면 언제든 재충전됩니다. 배터리나 충전 케이블은 필요 없습니다.</div>
+            <div class="faq-a">햇빛이나 밝은 조명에 10초만 비춰도 야광이 차기 시작합니다. 1~2분 비추면 더 선명하고 오래가고, 특히 UV 라이트(자외선 라이트)로 충전하면 야광이 훨씬 선명하고 오래갑니다. 충전된 빛은 천천히 방출되고, 다시 빛에 노출하면 언제든 재충전됩니다. 배터리나 충전 케이블은 필요 없습니다.</div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q"><span class="qn">02</span><span>얼마나 오래 빛나나요?</span><span class="pm" aria-hidden="true">+</span></button>
@@ -1874,6 +1999,38 @@
             <div class="faq-a">수령 후 7일 이내에 제품 사진을 @f1uxkr DM으로 보내 주시면 추가 비용 없이 100% 재발송 또는 환불해 드립니다. 해외 발주 전에는 전액 취소도 가능합니다.</div>
           </div>
         </div>
+
+        <div class="ship-head" data-rv>
+          <div class="sec-kick"><span class="n">06</span><span class="t">Shipping &amp; Refund</span></div>
+          <h3>배송 · 환불 안내</h3>
+        </div>
+        <div class="ship-grid" data-rv>
+          <div class="ship-card">
+            <span class="sn">01 / SHIPPING</span>
+            <h4>전 상품 무료배송 · 해외 직발송</h4>
+            <p>주문 즉시 해외 직발송 (영업일 5~9일). 통관·현지 택배 사정에 따라 1~3일 더 걸릴 수 있습니다.</p>
+          </div>
+          <div class="ship-card">
+            <span class="sn">02 / CUSTOMS</span>
+            <h4>개인통관고유부호는 선택 입력</h4>
+            <p>모르시면 비워 두셔도 됩니다. 출고 전에 확인 연락드리고, 관세청 유니패스에서 바로 조회할 수 있습니다.</p>
+          </div>
+          <div class="ship-card">
+            <span class="sn">03 / DAMAGE</span>
+            <h4>파손 · 초기 불량 100% 재발송</h4>
+            <p>수령 후 7일 이내 제품 사진을 @f1uxkr DM으로 보내 주시면 추가 비용 없이 재발송 또는 환불해 드립니다.</p>
+          </div>
+          <div class="ship-card">
+            <span class="sn">04 / CANCEL</span>
+            <h4>입금 전 전액 취소 · 환불</h4>
+            <p>해외 발주 전에는 전액 취소가 가능합니다. 출고 이후 단순 변심 반품은 왕복 국제 배송비가 발생할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="ship-actions">
+          <button type="button" class="btn-line" data-policy="refund">교환 · 환불 안내 전문 보기</button>
+          <button type="button" class="btn-line" data-policy="terms">이용약관</button>
+          <button type="button" class="btn-line" data-policy="privacy">개인정보처리방침</button>
+        </div>
       </div>
     </section>
   </main>
@@ -1882,13 +2039,8 @@
     <div class="wrap">
       <div class="foot-brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" focusable="false">
-            <rect x="1" y="1" width="30" height="30" rx="7" fill="#0b0b10" stroke="#c8ff1a" stroke-width="1.8"></rect>
-            <path d="M7.5 20.5 L12.4 11.5 L16 17.2 L19.6 11.5 L24.5 20.5" fill="none" stroke="#c8ff1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-            <circle cx="16" cy="24.6" r="1.5" fill="#3df2ff"></circle>
-          </svg>
+          <svg viewBox="91 386 926 312" focusable="false"><g fill="#F2F2F2"><path d="M97 392 L287 392 L287 450 L97 450 Z"/><path d="M97 392 L161 392 L161 581 L97 586.3 Z"/><path d="M97 514 L259 514 L259 572 L97 572 Z"/><path d="M321 392 L385 392 L385 562.7 L321 567.9 Z"/><path d="M515 392 L579 392 L579 546.8 L515 552 Z"/><path d="M657 392 L721 392 L721 535.1 L657 540.4 Z"/><path d="M755 392 L833 392 L897.3 520.6 L822.4 526.8 Z"/><path d="M905 392 L983 392 L919.6 518.8 L838.3 525.5 Z"/></g><g fill="#F2F2F2"><path d="M189 611.1 L189 692 L125 692 L125 616.4 Z"/><path d="M413 592.8 L413 692 L349 692 L349 598 Z"/><path d="M349 634 L509 634 L509 692 L349 692 Z"/><path d="M607 576.9 L607 692 L543 692 L543 582.1 Z"/><path d="M749 565.2 L749 692 L685 692 L685 570.5 Z"/><path d="M543 628 L749 628 L749 692 L543 692 Z"/><path d="M939.8 549.6 L1011 692 L933 692 L864.9 555.7 Z"/><path d="M931.9 550.2 L861 692 L783 692 L850.6 556.9 Z"/></g><line x1="95" y1="601.49" x2="985" y2="528.51" stroke="#C8FF1A" stroke-width="7" stroke-linecap="butt"/></svg>
         </span>
-        <strong>FLUX</strong>
         <small>© 2026</small>
       </div>
       <div class="foot-top">
@@ -1917,7 +2069,7 @@
         <span class="float-opt" id="floatingOptText">에어팟 프로 2세대 · 아이보리 × 1</span>
         <span class="float-price" id="floatingPriceText">29,900원</span>
       </div>
-      <a href="#checkout-section" class="float-cta">바로 주문하기</a>
+      <a href="#checkout-section" class="float-cta">지금 구매하기</a>
     </div>
   </div>
 
@@ -2780,7 +2932,7 @@
     const policyModal = document.getElementById('policyModal');
     const policyTitle = document.getElementById('policyTitle');
     const policyBody = document.getElementById('policyBody');
-    document.querySelectorAll('.foot-top button[data-policy]').forEach((btn) => {
+    document.querySelectorAll('button[data-policy]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const p = POLICIES[btn.dataset.policy];
         if (!p) return;
