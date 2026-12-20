@@ -6,6 +6,23 @@
   <title>FLUX 플럭스 — 야광 퀵샌드 에어팟 케이스</title>
   <meta name="description" content="낮엔 시크하게, 밤엔 선명하게. 야광 퀵샌드가 흐르는 에어팟 케이스. 볼체인 포함 · 9컬러 · 5기종." />
   <meta name="theme-color" content="#060608" />
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FLUX" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://flux-kr.vercel.app/" />
+  <meta property="og:title" content="FLUX | 낮엔 시크하게, 밤엔 선명하게." />
+  <meta property="og:description" content="야광 퀵샌드 에어팟 케이스 · 프로필 링크 특가 19,900원 (무료배송 · 볼체인 기본 포함)" />
+  <meta property="og:image" content="https://flux-kr.vercel.app/glow-closeup.jpg" />
+  <meta property="og:image:width" content="1100" />
+  <meta property="og:image:height" content="1100" />
+  <meta property="og:image:alt" content="어둠 속에서 푸른빛으로 빛나는 FLUX 야광 퀵샌드 에어팟 케이스와 볼체인" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FLUX | 낮엔 시크하게, 밤엔 선명하게." />
+  <meta name="twitter:description" content="야광 퀵샌드 에어팟 케이스 · 프로필 링크 특가 19,900원 (무료배송 · 볼체인 기본 포함)" />
+  <meta name="twitter:image" content="https://flux-kr.vercel.app/glow-closeup.jpg" />
+  <meta name="twitter:image:alt" content="어둠 속에서 푸른빛으로 빛나는 FLUX 야광 퀵샌드 에어팟 케이스와 볼체인" />
   <style>
     @font-face { font-family: "Pretendard FLUX"; src: url("Pretendard-Regular.woff") format("woff"), url("Pretendard-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
     @font-face { font-family: "Pretendard FLUX"; src: url("Pretendard-Medium.woff") format("woff"), url("Pretendard-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -2126,7 +2143,7 @@
         <div class="small">계좌번호를 길게 눌러도 복사할 수 있습니다</div>
         <div class="modal-pay" id="modalPayRow"></div>
         <a class="btn-kakao" id="kakaoPayBtn" href="https://qr.kakaopay.com/FJaEd4cxx" target="_blank" rel="noopener">💛 카카오페이로 바로 송금하기</a>
-        <div class="kakao-note">모바일에서 누르면 카카오페이 송금 화면으로 바로 연결됩니다 (입금자명과 동일하게 보내주세요)</div>
+        <div class="kakao-note" id="kakaoNote">모바일에서 누르면 카카오페이 송금 화면으로 바로 연결됩니다 (입금자명과 동일하게 보내주세요)</div>
       </div>
       <div id="receiptSlot" style="display:none;"></div>
       <div class="pccc-notice" id="pcccNotice">
@@ -2233,11 +2250,17 @@
 
     // ── 카카오페이 바로 송금 링크 ────────────────────────
     // 최종 입금금액 기준으로 송금코드가 달라집니다. 목록에 없는 금액은 기본 송금 링크로 연결.
+    // 19,900원(비밀 쿠폰 적용 1개)은 19,900원 전용 송금 링크(금액 미리 입력)를 사용합니다.
     const KAKAOPAY_BASE = 'https://qr.kakaopay.com/FJaEd4cxx';
     const KAKAOPAY_BY_AMOUNT = {
+      19900: 'https://qr.kakaopay.com/FJaEd4cxx26de01865',
       29900: 'https://qr.kakaopay.com/FJaEd4cxx3a6601629',
       59800: 'https://qr.kakaopay.com/FJaEd4cxx74cc07478'
     };
+    const KAKAOPAY_BTN_DEFAULT = '💛 카카오페이로 바로 송금하기';
+    const KAKAOPAY_BTN_PRESET_19900 = '💛 금액 입력 없이 카카오페이로 바로 송금하기';
+    const KAKAOPAY_NOTE_DEFAULT = '모바일에서 누르면 카카오페이 송금 화면으로 바로 연결됩니다 (입금자명과 동일하게 보내주세요)';
+    const KAKAOPAY_NOTE_PRESET_19900 = '19,900원이 미리 입력된 송금 화면으로 바로 연결됩니다 (입금자명과 동일하게 보내주세요)';
     function kakaoPayLink(total) {
       const amount = Number(total) || 0;
       return KAKAOPAY_BY_AMOUNT[amount] || KAKAOPAY_BASE;
@@ -2246,9 +2269,14 @@
       return kakaoPayLink(total).replace(/^https?:\/\//, '');
     }
     function syncKakaoPay(total) {
+      const amount = Number(total) || 0;
       const btn = document.getElementById('kakaoPayBtn');
       if (!btn) return;
-      btn.href = kakaoPayLink(total);
+      btn.href = kakaoPayLink(amount);
+      const preset19900 = amount === 19900;
+      btn.textContent = preset19900 ? KAKAOPAY_BTN_PRESET_19900 : KAKAOPAY_BTN_DEFAULT;
+      const note = document.getElementById('kakaoNote');
+      if (note) note.textContent = preset19900 ? KAKAOPAY_NOTE_PRESET_19900 : KAKAOPAY_NOTE_DEFAULT;
     }
 
     function pad2(n) { return String(n).padStart(2, '0'); }
@@ -2307,7 +2335,7 @@
               <h5>입금 안내</h5>
               <div class="receipt-row"><span>입금 계좌</span><span>${FLUX_STORE.bank} ${FLUX_STORE.account}</span></div>
               <div class="receipt-row"><span>입금자명</span><span>${escapeHtml(o.depositor)}</span></div>
-              <div class="receipt-row"><span>카카오페이 송금</span><span><a href="${escapeHtml(kakaoPayLink(o.total))}" target="_blank" rel="noopener" style="color:#b45309; font-weight:700; text-decoration:underline;">바로 송금하기</a></span></div>
+              <div class="receipt-row"><span>카카오페이 송금</span><span><a href="${escapeHtml(kakaoPayLink(o.total))}" target="_blank" rel="noopener" style="color:#b45309; font-weight:700; text-decoration:underline;">${Number(o.total) === 19900 ? '금액 입력 없이 송금하기' : '바로 송금하기'}</a></span></div>
               <div class="receipt-row"><span>입금 상태</span><span><span class="receipt-status">입금 대기 · 확인 후 해외 직발송</span></span></div>
             </div>
           </div>
