@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e11">
+  <meta name="description" content="VANTA — 무료 ICT 자동 작도 차트. BOS/CHoCH, FVG, 오더블록, 유동성, 롱/숏 셋업, Pine Script v6 생성.">
+  <title>VANTA — AI 자동 작도 차트</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e11'/%3E%3Cpath d='M16 5l10 11-10 11L6 16z' fill='%2300d084'/%3E%3Cpath d='M16 5l10 11H6z' fill='%2338bdf8' opacity='.55'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/vendor/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" aria-label="VANTA">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="vg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#00d084"/><stop offset="1" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 3l12 13-12 13L4 16z" fill="url(#vg)"/>
+        <path d="M16 3l12 13H4z" fill="#ffffff" opacity=".16"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">VANTA</span>
+        <span class="brand-sub">AI AUTO CHART</span>
+      </div>
+    </div>
+
+    <div class="market-controls">
+      <div class="symbol-wrap">
+        <button id="symbolBtn" class="symbol-btn" aria-haspopup="listbox" aria-expanded="false">
+          <span class="sym-dot"></span>
+          <span id="symbolLabel">BTCUSDT</span>
+          <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="symbolMenu" class="symbol-menu" hidden>
+          <div class="menu-title">종목 선택</div>
+          <div id="symbolList" class="symbol-list" role="listbox"></div>
+          <form id="customSymbolForm" class="custom-symbol">
+            <input id="customSymbolInput" placeholder="직접 입력 (예: ADAUSDT)" autocomplete="off" spellcheck="false" maxlength="14">
+            <button type="submit">적용</button>
+          </form>
+        </div>
+      </div>
+      <div class="tf-group" id="tfGroup" role="tablist" aria-label="주기"></div>
+    </div>
+
+    <div class="top-actions">
+      <span id="liveBadge" class="live-badge" title="데이터 소스"><i></i><span id="liveLabel">LIVE</span></span>
+      <button id="refreshBtn" class="icon-btn" title="새로고침" aria-label="새로고침">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 4v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="settingsBtn" class="icon-btn" title="설정" aria-label="설정">
+        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 7.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm7 2.8c0-.5 0-.9-.1-1.3l1.5-1.2-1.4-2.4-1.8.7a6.6 6.6 0 0 0-2.2-1.3L12.7 3H7.3L7 4.5a6.6 6.6 0 0 0-2.2 1.3l-1.8-.7-1.4 2.4 1.5 1.2a7 7 0 0 0 0 2.6L1.6 12.5l1.4 2.4 1.8-.7a6.6 6.6 0 0 0 2.2 1.3l.3 1.5h5.4l.3-1.5a6.6 6.6 0 0 0 2.2-1.3l1.8.7 1.4-2.4-1.5-1.2c.1-.4.1-.8.1-1.3Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chart-col">
+      <div class="ticker-bar">
+        <div class="ticker-main">
+          <span id="tickerSymbol" class="t-sym">BTCUSDT</span>
+          <span id="tickerTf" class="t-tf">15m</span>
+          <span id="tickerPrice" class="t-price">—</span>
+          <span id="tickerChange" class="t-chg">—</span>
+        </div>
+        <div class="ticker-meta" id="tickerMeta">—</div>
+      </div>
+      <div class="setup-strip" id="setupStrip" hidden></div>
+      <div class="chart-wrap" id="chartWrap">
+        <div id="chart"></div>
+        <canvas id="overlay"></canvas>
+        <div id="chartStatus" class="chart-status" hidden>시장 데이터 불러오는 중…</div>
+      </div>
+      <div class="layer-bar" id="layerBar" role="toolbar" aria-label="레이어 표시"></div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="chat" role="tab" aria-selected="true">AI 채팅</button>
+        <button class="tab" data-tab="levels" role="tab" aria-selected="false">레벨</button>
+        <button class="tab" data-tab="pine" role="tab" aria-selected="false">Pine Script</button>
+      </nav>
+
+      <div class="tab-body active" id="tab-chat">
+        <div class="messages" id="messages"></div>
+        <div class="suggestions" id="suggestions"></div>
+        <form class="composer" id="chatForm">
+          <input id="chatInput" type="text" placeholder="예) ICT 분석하고 매매 시나리오 그려줘" autocomplete="off" spellcheck="false">
+          <button type="submit" class="send-btn" aria-label="전송">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 15V5m0 0-4 4m4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="tab-body" id="tab-levels">
+        <div class="levels" id="levelsBody"></div>
+      </div>
+
+      <div class="tab-body" id="tab-pine">
+        <div class="pine-head">
+          <div class="pine-title"><b>Pine Script v6</b><small id="pineMeta">TradingView용 · 레이어 연동</small></div>
+          <button id="copyPineBtn" class="copy-btn">코드 복사</button>
+        </div>
+        <pre class="pine-code"><code id="pineCode"></code></pre>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="disclaimer">차트 분석·교육용 도구 · 투자 자문 아님</footer>
+</div>
+
+<div class="modal-backdrop" id="settingsModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <b id="settingsTitle">설정</b>
+      <button class="icon-btn" id="settingsClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <label for="geminiKey">Gemini API 키 <em>(선택 · 무료 티어)</em></label>
+      <input id="geminiKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false">
+      <p class="hint">키 없이도 ICT 분석·자동 작도·Pine Script 생성은 전부 무료 로컬 엔진으로 동작합니다. 키를 넣으면 자유 질문의 서술형 답변에만 사용하고, 이 브라우저 localStorage에만 저장합니다. 발급: aistudio.google.com/apikey</p>
+      <div class="modal-actions">
+        <button id="settingsSave" class="btn-primary">저장</button>
+        <button id="settingsClear" class="btn-ghost">키 삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
